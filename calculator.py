@@ -46,11 +46,17 @@ class Calculator:
         self._validate(a, b)
         if b == 0:
             raise ValueError("Cannot divide by zero")
-        return a % b
-
+        return a % b 
+    
+    def power(self, a, b):
+        """Return a raised to the power of b."""
+        self._validate(a, b)
+        return a ** b
+    
 
 def format_number(value):
-    """Show whole numbers without a trailing .0 (8.0 -> 8)."""
+    """Show whole numbers without a 
+    trailing .0 (8.0 -> 8)."""
     if isinstance(value, float) and value.is_integer():
         return str(int(value))
     return str(value)
@@ -69,7 +75,7 @@ def format_history(history):
 
 def evaluate_expression(expression, calc=None):
     """Evaluate one expression such as '2 + 3'."""
-    pattern = r"\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*([+\-*/%])\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*"
+    pattern = r"\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*([+\-*/%^])\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*"
     match = re.fullmatch(pattern, expression)
 
     if not match:
@@ -85,6 +91,7 @@ def evaluate_expression(expression, calc=None):
         "*": calc.multiply,
         "/": calc.divide,
         "%": calc.modulo,
+        "^": calc.power,
     }
     result = operations[operator](a, b)
     if not math.isfinite(result):

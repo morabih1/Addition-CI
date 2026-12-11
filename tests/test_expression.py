@@ -34,6 +34,18 @@ class TestEvaluateExpression(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Number is too large"):
             evaluate_expression("9" * 400 + " * 1")
 
+    def test_supports_power_operation(self):
+            examples = {
+                "2 ^ 3": 8,
+                "5 ^ 0": 1,
+                "2 ^ -2": 0.25,
+            }
+
+            for expression, expected in examples.items():
+                with self.subTest(expression=expression):
+                    self.assertEqual(evaluate_expression(expression), expected)
+            
+
 
 if __name__ == "__main__":
     unittest.main()
