@@ -6,9 +6,9 @@ A simple command-line calculator built for the CSCI313 Software Engineering proj
 
 ## Features
 
-- A `Calculator` class with `add()`, `subtract()`, `multiply()`, `divide()` and `modulo()`
-- Type a full expression such as `2 + 3`, `10 / 4`, `6 * 7` or `10 % 3`
-- Supports `+`, `-`, `*`, `/` and `%`; invalid expressions, division by zero and modulo by zero show clear errors
+- A `Calculator` class with `add()`, `subtract()`, `multiply()`, `divide()`, `modulo()`, `power()` and `square_root()`
+- Type a full expression such as `2 + 3`, `10 / 4`, `6 * 7`, `10 % 3`, `2 ^ 3` or `sqrt 9`
+- Supports `+`, `-`, `*`, `/`, `%`, `^` and `sqrt`; invalid expressions and invalid calculations show clear errors
 - Keeps a history of the calculations you have made: type **h** to see them
 - Keeps running until you choose **q** to quit
 - Unit tests for every operation and expression input, run automatically by GitHub Actions
@@ -32,10 +32,16 @@ Enter expression (or h for history, q to quit): 2 + 3
 Result: 2 + 3 = 5
 Enter expression (or h for history, q to quit): 10 % 3
 Result: 10 % 3 = 1
+Enter expression (or h for history, q to quit): 2 ^ 3
+Result: 2 ^ 3 = 8
+Enter expression (or h for history, q to quit): sqrt 9
+Result: sqrt 9 = 3
 Enter expression (or h for history, q to quit): h
 History:
 1. 2 + 3 = 5
 2. 10 % 3 = 1
+3. 2 ^ 3 = 8
+4. sqrt 9 = 3
 Enter expression (or h for history, q to quit): q
 Goodbye!
 ```
