@@ -47,6 +47,13 @@ class Calculator:
         if b == 0:
             raise ValueError("Cannot divide by zero")
         return a % b
+    def square_root(self, a):
+        """Return the square root of a."""
+        if type(a) not in (int, float):
+            raise TypeError("Operand must be a number")
+        if a < 0:
+            raise ValueError("Cannot calculate square root of a negative number")
+        return math.sqrt(a)
 
 
 def format_number(value):
@@ -69,6 +76,18 @@ def format_history(history):
 
 def evaluate_expression(expression, calc=None):
     """Evaluate one expression such as '2 + 3'."""
+    sqrt_match = re.fullmatch(r"\s*sqrt\s+([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*", expression)
+
+    if sqrt_match:
+        a = float(sqrt_match.group(1))
+        calc = calc or Calculator()
+        result = calc.square_root(a)
+
+        if not math.isfinite(result):
+            raise ValueError("Number is too large")
+
+        calc.history.append((expression.strip(), result))
+        return result
     pattern = r"\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*([+\-*/%])\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*"
     match = re.fullmatch(pattern, expression)
 

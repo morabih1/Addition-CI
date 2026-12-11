@@ -34,6 +34,19 @@ class TestEvaluateExpression(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Number is too large"):
             evaluate_expression("9" * 400 + " * 1")
 
+    def test_supports_square_root(self):
+        examples = {
+            "sqrt 9": 3,
+            "sqrt 16": 4,
+            "sqrt 0": 0,
+        }
 
+        for expression, expected in examples.items():
+            with self.subTest(expression=expression):
+                self.assertEqual(evaluate_expression(expression), expected)
+
+    def test_rejects_negative_square_root(self):
+        with self.assertRaisesRegex(ValueError, "Cannot calculate square root of a negative number"):
+            evaluate_expression("sqrt -4")
 if __name__ == "__main__":
     unittest.main()
