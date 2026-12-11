@@ -46,17 +46,16 @@ class Calculator:
         self._validate(a, b)
         if b == 0:
             raise ValueError("Cannot divide by zero")
-        return a % b 
-    
+        return a % b
+
     def power(self, a, b):
         """Return a raised to the power of b."""
         self._validate(a, b)
         return a ** b
-    
+
 
 def format_number(value):
-    """Show whole numbers without a 
-    trailing .0 (8.0 -> 8)."""
+    """Show whole numbers without a trailing .0 (8.0 -> 8)."""
     if isinstance(value, float) and value.is_integer():
         return str(int(value))
     return str(value)
@@ -93,9 +92,19 @@ def evaluate_expression(expression, calc=None):
         "%": calc.modulo,
         "^": calc.power,
     }
-    result = operations[operator](a, b)
+    try:
+        result = operations[operator](a, b)
+    except ZeroDivisionError:
+        raise ValueError("Cannot divide by zero")
+    except OverflowError:
+        raise ValueError("Number is too large")
+
+    if isinstance(result, complex):
+        raise ValueError("Result is not a real number")
+
     if not math.isfinite(result):
         raise ValueError("Number is too large")
+
     calc.history.append((expression.strip(), result))
     return result
 
