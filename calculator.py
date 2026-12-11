@@ -37,6 +37,13 @@ class Calculator:
             raise ValueError("Cannot divide by zero")
         return a / b
 
+    def modulo(self, a, b):
+        """Return the remainder of a divided by b. Raise ValueError if b is zero."""
+        self._validate(a, b)
+        if b == 0:
+            raise ValueError("Cannot divide by zero")
+        return a % b
+
 
 def format_number(value):
     """Show whole numbers without a trailing .0 (8.0 -> 8)."""
@@ -48,7 +55,7 @@ def format_number(value):
 
 def evaluate_expression(expression, calc=None):
     """Evaluate one expression such as '2 + 3'."""
-    pattern = r"\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*([+\-*/])\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*"
+    pattern = r"\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*([+\-*/%])\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*"
     match = re.fullmatch(pattern, expression)
 
     if not match:
@@ -63,6 +70,7 @@ def evaluate_expression(expression, calc=None):
         "-": calc.subtract,
         "*": calc.multiply,
         "/": calc.divide,
+        "%": calc.modulo,
     }
     result = operations[operator](a, b)
     if not math.isfinite(result):
