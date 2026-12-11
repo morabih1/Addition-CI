@@ -55,6 +55,11 @@ class Calculator:
             raise ValueError("Cannot calculate square root of a negative number")
         return math.sqrt(a)
 
+    def power(self, a, b):
+        """Return a raised to the power of b."""
+        self._validate(a, b)
+        return a ** b
+
 
 def format_number(value):
     """Show whole numbers without a trailing .0 (8.0 -> 8)."""
@@ -88,7 +93,8 @@ def evaluate_expression(expression, calc=None):
 
         calc.history.append((expression.strip(), result))
         return result
-    pattern = r"\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*([+\-*/%])\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*"
+
+    pattern = r"\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*([+\-*/%^])\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*"
     match = re.fullmatch(pattern, expression)
 
     if not match:
@@ -104,10 +110,21 @@ def evaluate_expression(expression, calc=None):
         "*": calc.multiply,
         "/": calc.divide,
         "%": calc.modulo,
+        "^": calc.power,
     }
-    result = operations[operator](a, b)
+    try:
+        result = operations[operator](a, b)
+    except ZeroDivisionError:
+        raise ValueError("Cannot divide by zero")
+    except OverflowError:
+        raise ValueError("Number is too large")
+
+    if isinstance(result, complex):
+        raise ValueError("Result is not a real number")
+
     if not math.isfinite(result):
         raise ValueError("Number is too large")
+
     calc.history.append((expression.strip(), result))
     return result
 
