@@ -2,13 +2,14 @@
 
 ![Calculator CI](https://github.com/morabih1/Addition-CI/actions/workflows/ci.yml/badge.svg)
 
-A simple command-line calculator built for the CSCI313 Software Engineering project (Phase 1).
+A simple command-line calculator built for the CSCI313 Software Engineering project (Phases 1 and 2).
 
 ## Features
 
-- A `Calculator` class with `add()`, `subtract()`, `multiply()` and `divide()`
-- Type a full expression such as `2 + 3`, `10 / 4`, or `6 * 7`
-- Supports `+`, `-`, `*`, and `/`; invalid expressions and division by zero show clear errors
+- A `Calculator` class with `add()`, `subtract()`, `multiply()`, `divide()` and `modulo()`
+- Type a full expression such as `2 + 3`, `10 / 4`, `6 * 7` or `10 % 3`
+- Supports `+`, `-`, `*`, `/` and `%`; invalid expressions, division by zero and modulo by zero show clear errors
+- Keeps a history of the calculations you have made: type **h** to see them
 - Keeps running until you choose **q** to quit
 - Unit tests for every operation and expression input, run automatically by GitHub Actions
 
@@ -27,11 +28,19 @@ Example session:
 ```
 === Simple Calculator ===
 
-Enter expression (or q to quit): 2 + 3
+Enter expression (or h for history, q to quit): 2 + 3
 Result: 2 + 3 = 5
-Enter expression (or q to quit): q
+Enter expression (or h for history, q to quit): 10 % 3
+Result: 10 % 3 = 1
+Enter expression (or h for history, q to quit): h
+History:
+1. 2 + 3 = 5
+2. 10 % 3 = 1
+Enter expression (or h for history, q to quit): q
 Goodbye!
 ```
+
+Only successful calculations are added to the history, so a failed expression does not appear in it.
 
 ## Run the tests
 
@@ -48,9 +57,16 @@ python -m unittest discover -s tests -v
 | `tests/test_subtract.py` | Tests for `subtract` |
 | `tests/test_multiply.py` | Tests for `multiply` |
 | `tests/test_divide.py` | Tests for `divide`, including divide by zero |
+| `tests/test_modulo.py` | Tests for `modulo`, including modulo by zero |
+| `tests/test_history.py` | Tests for the calculation history and the **h** command |
 | `tests/test_cli.py` | Scenario tests for expression input (system / use-case testing) |
 | `tests/test_expression.py` | Tests for expression parsing, including invalid and too-large numbers |
+| `docs/SRS.md` | Software Requirements Specification for the calculator |
 | `.github/workflows/ci.yml` | GitHub Actions workflow that runs all tests |
+
+## Documentation
+
+The [Software Requirements Specification](docs/SRS.md) describes what the calculator must do, the requirements of each feature (FR-01 to FR-25), and the traceability between the requirements, the issues and the tests.
 
 ## Continuous integration
 
