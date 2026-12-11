@@ -33,6 +33,29 @@ class TestEvaluateExpression(unittest.TestCase):
     def test_rejects_numbers_too_large(self):
         with self.assertRaisesRegex(ValueError, "Number is too large"):
             evaluate_expression("9" * 400 + " * 1")
+    def test_power_zero_to_negative_exponent(self):
+        with self.assertRaisesRegex(ValueError, "Cannot divide by zero"):
+            evaluate_expression("0 ^ -1")
+
+    def test_power_negative_base_fractional_exponent(self):
+        with self.assertRaisesRegex(ValueError, "Result is not a real number"):
+            evaluate_expression("-8 ^ 0.5")
+
+    def test_power_result_too_large(self):
+        with self.assertRaisesRegex(ValueError, "Number is too large"):
+            evaluate_expression("10 ^ 400")
+
+    def test_supports_power_operation(self):
+        examples = {
+            "2 ^ 3": 8,
+            "5 ^ 0": 1,
+            "2 ^ -2": 0.25,
+        }
+
+        for expression, expected in examples.items():
+                with self.subTest(expression=expression):
+                    self.assertEqual(evaluate_expression(expression), expected)
+
 
 
 if __name__ == "__main__":
