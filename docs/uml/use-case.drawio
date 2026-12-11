@@ -1,0 +1,58 @@
+<mxfile host="app.diagrams.net" agent="Codex">
+  <diagram id="Use-cases" name="Use cases">
+    <mxGraphModel dx="1764" dy="1456" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;text;fillColor=none;strokeColor=none;fontSize=24;fontStyle=1;align=left;" value="Addition-CI · Use-case diagram" vertex="1">
+          <mxGeometry height="40" width="1140" x="30" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;text;fillColor=none;strokeColor=none;fontSize=12;align=left;" value="Verified: main a343429 + open PR #24 head 2caf49e • square_root is PR-only • 12 Dec 2026" vertex="1">
+          <mxGeometry height="35" width="1140" x="30" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fillColor=none;verticalAlign=top;fontStyle=1;align=left;spacing=15;" value="Addition-CI command-line calculator" vertex="1">
+          <mxGeometry height="650" width="900" x="240" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;shape=umlActor;fillColor=#ffffff;" value="User" vertex="1">
+          <mxGeometry height="100" width="70" x="65" y="325" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;ellipse;" value="Calculate expression&#xa;+, −, *, /, %, ^ or sqrt" vertex="1">
+          <mxGeometry height="90" width="270" x="330" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;ellipse;" value="View session history&#xa;h / H" vertex="1">
+          <mxGeometry height="75" width="270" x="330" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;ellipse;" value="Quit&#xa;q / Q" vertex="1">
+          <mxGeometry height="75" width="270" x="330" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;ellipse;" value="Record successful result" vertex="1">
+          <mxGeometry height="75" width="280" x="780" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;ellipse;fillColor=#fff1f2;" value="Show calculation error" vertex="1">
+          <mxGeometry height="75" width="280" x="780" y="355" as="geometry" />
+        </mxCell>
+        <mxCell id="11" edge="1" parent="1" source="5" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;endArrow=none;" target="6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="12" edge="1" parent="1" source="5" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;endArrow=none;" target="7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="13" edge="1" parent="1" source="5" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;endArrow=none;" target="8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="14" edge="1" parent="1" source="9" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;dashed=1;" target="6" value="«extend»&#xa;[successful calculation]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="15" edge="1" parent="1" source="10" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;dashed=1;" target="6" value="«extend»&#xa;[invalid expression or calculation]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;shape=note;fillColor=#fffbeb;align=left;spacing=12;" value="Calculation completes with either a result or an error.&#xa;Record step is reached only on success.&#xa;Power: a ^ b. Square root: sqrt a (PR #24)." vertex="1">
+          <mxGeometry height="115" width="390" x="710" y="485" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;shape=note;fillColor=#fffbeb;align=left;spacing=10;" value="History is ordered and session-local; empty history shows a message.&#xa;Failed expressions are excluded. Errors return to the input prompt.&#xa;No database, file persistence, authentication, or separate History class." vertex="1">
+          <mxGeometry height="80" width="850" x="270" y="790" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
