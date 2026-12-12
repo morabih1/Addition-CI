@@ -56,7 +56,7 @@ def read_json(environ):
     try:
         data = json.loads(environ["wsgi.input"].read(int(length)))
     except (ValueError, RecursionError):
-        raise ValueError("Invalid request")
+        raise ValueError("Invalid request") from None
     if not isinstance(data, dict):
         raise ValueError("Invalid request")
     return data
@@ -107,7 +107,7 @@ def read_matrix(data, name):
             try:
                 result[-1].append(read_number(text))
             except ValueError as error:
-                raise ValueError(f"{name.upper()}, row {r}, column {c}: {error}")
+                raise ValueError(f"{name.upper()}, row {r}, column {c}: {error}") from None
     return result
 
 
@@ -186,7 +186,7 @@ def api_vector(data):
     try:
         result = operations[operation]()
     except OverflowError:
-        raise ValueError("Number is too large")
+        raise ValueError("Number is too large") from None
     if operation == "angle":
         return {"degrees": format_number(math.degrees(result)), "radians": format_number(result)}
     if isinstance(result, list):
@@ -208,7 +208,7 @@ def api_equation(data):
         else:
             raise ValueError("Invalid request")
     except OverflowError:
-        raise ValueError("Number is too large")
+        raise ValueError("Number is too large") from None
     return {"solutions": list(zip(names, solutions))}
 
 

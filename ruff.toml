@@ -1,0 +1,9 @@
+# Code style checks, run by the lint job in GitHub Actions.
+line-length = 120
+target-version = "py310"
+
+[lint]
+# E: style, F: mistakes such as unused imports, I: import order, B: likely bugs
+select = ["E", "F", "I", "B"]
+# B905 wants zip(strict=...). The sizes are checked before zip is used.
+ignore = ["B905"]

@@ -127,7 +127,7 @@ A second kind of user is the developer: a team member who runs the tests, review
 ### 2.5 Constraints
 
 - **C1** - Single-file core. The calculator logic and the command line live in `calculator.py`, so a user can run it with one command.
-- **C2** - Standard library only. No package installation is allowed, so the project runs on a university lab machine without setup.
+- **C2** - Standard library only. No package installation is allowed, so the project runs on a university lab machine without setup. The tools that check the code in GitHub Actions are not needed to run or test the project.
 - **C3** - The test suite must pass with `python -m unittest discover -s tests` on Python 3.10 and newer.
 - **C4** - Every change reaches `main` through a branch, a pull request with `Closes #<issue>`, a teammate review, and a green CI run.
 - **C5** - Each team member writes and commits their own code from their own GitHub account, because each member explains their own work in the discussion.

@@ -192,13 +192,14 @@ Session, history, and exit:
 
 ## Continuous integration
 
-Every push and every pull request triggers the **Calculator CI** workflow (`.github/workflows/ci.yml`). It has three jobs:
+Every push and every pull request triggers the **Calculator CI** workflow (`.github/workflows/ci.yml`). It has four jobs:
 
 1. **test** sets up Python 3.12 and runs all unit tests.
-2. **demo** runs only if `test` passes, and runs the calculator with sample input to show it works end to end.
-3. **deploy** runs only on `main`, after `test` and `demo` pass, and publishes the web page to PythonAnywhere, then checks that the live page works.
+2. **lint** checks the Python code with Ruff (rules in `ruff.toml`) and the syntax of the JavaScript.
+3. **demo** runs only if `test` passes, and runs the calculator with sample input to show it works end to end.
+4. **deploy** runs only on `main`, after the other jobs pass, and publishes the web page to PythonAnywhere, then checks that the live page works.
 
-Because all tests run again on every change, this also acts as regression testing. A pull request should only be merged when `test` and `demo` are green.
+Because all tests run again on every change, this also acts as regression testing. A pull request should only be merged when `test`, `lint` and `demo` are green.
 
 ## Team workflow
 
