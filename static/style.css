@@ -13,6 +13,7 @@
   --operator-ink: #ffffff;
   --equals: #f5b90a;
   --error: #a3201a;
+  --curve: #1c62c4;
   --edge: rgb(23 25 28 / .22);
   --shadow: 0 1px 0 #fff inset, 0 24px 50px -18px rgb(23 25 28 / .38);
 }
@@ -30,6 +31,7 @@
   --operator: #68727c;
   --operator-ink: #ffffff;
   --error: #ff9a90;
+  --curve: #f5b90a;
   --edge: rgb(0 0 0 / .55);
   --shadow: 0 1px 0 #34393e inset, 0 24px 50px -18px #000;
 }
@@ -124,6 +126,20 @@ main {
 .history :focus-visible { outline-offset: -3px; }
 .history .empty { padding: .9rem .25rem; color: var(--muted); border: 0; }
 
+.graph { grid-column: 1 / -1; }
+.graph form { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .9rem; margin: .8rem 0; }
+.graph label { display: flex; align-items: center; gap: .45rem; white-space: nowrap; }
+.graph .function { flex: 1 1 15rem; font-size: 1.15rem; }
+.graph input { background: var(--body); border: 1px solid var(--muted); border-radius: 8px; padding: .55rem .7rem; width: 6.5rem; }
+.graph .function input { flex: 1; min-width: 0; width: 100%; }
+.graph button { background: var(--tool); border-radius: 8px; padding: .6rem .95rem; }
+.graph .draw { background: var(--equals); color: #17191c; font-weight: 700; }
+.plot { position: relative; background: var(--body); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.plot canvas { display: block; width: 100%; height: 24rem; cursor: crosshair; }
+.plot output { position: absolute; top: .7rem; right: .9rem; padding: .2rem .5rem; border-radius: 6px; background: var(--body); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.plot output:empty { display: none; }
+.plot output.error { color: var(--error); font-size: 1rem; left: .9rem; }
+
 /* Small laptops and tablets: the history goes under the calculator. */
 @media (max-width: 66rem) {
   header, footer, main { max-width: 48.5rem; }
@@ -135,6 +151,7 @@ main {
 @media (max-width: 42rem) {
   header, footer, main { max-width: 27.5rem; }
   .pads { grid-template-columns: minmax(0, 1fr); margin-top: .8rem; }
+  .plot canvas { height: 18rem; }
   .tabs { display: grid; grid-template-columns: 1fr 1fr; margin-top: .9rem; padding: 3px; border-radius: 10px; background: var(--tool); }
   .tabs button { background: none; padding: .55rem; border-radius: 8px; font-size: .9rem; }
   .tabs [aria-pressed="true"] { background: var(--body); font-weight: 700; }

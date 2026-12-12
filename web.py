@@ -6,19 +6,24 @@ and answers the calculator API that app.js calls:
     POST /api/calculate with {"expression": "sin 30", "angle": "deg"}
     returns {"result": "0.5"}. The angle is "deg" (the default) or "rad".
 
+    POST /api/graph with {"expression": "x ^ 2", "start": -10, "end": 10}
+    returns {"points": [[-10, 100], ...]}, with null where there is no value.
+
 Run this file, then open http://127.0.0.1:8000 in a browser:
 
     python web.py
 """
 import json
+import math
 from pathlib import Path
 from socketserver import ThreadingMixIn
 from wsgiref.simple_server import WSGIServer, make_server
 
-from calculator import Calculator, evaluate_expression, format_number
+from calculator import Calculator, evaluate_expression, format_number, graph_points
 
 MAX_EXPRESSION_LENGTH = 100
 MAX_BODY_BYTES = 2000
+MAX_GRAPH_X = 1_000_000
 
 STATIC = Path(__file__).parent / "static"
 # Only these files can be downloaded from the website.
@@ -26,11 +31,12 @@ FRONT_END = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/style.css": ("style.css", "text/css; charset=utf-8"),
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+    "/graph.js": ("graph.js", "text/javascript; charset=utf-8"),
 }
 
 
 def read_request(environ):
-    """Read the expression and the angle unit from the JSON that app.js sent."""
+    """Read the JSON that app.js sent. Check the expression and the angle unit."""
     length = environ.get("CONTENT_LENGTH") or ""
     if not length.isdecimal() or int(length) > MAX_BODY_BYTES:
         raise ValueError("Expression is too long")
@@ -40,12 +46,25 @@ def read_request(environ):
         raise ValueError("Invalid request")
     if not isinstance(data, dict) or not isinstance(data.get("expression"), str):
         raise ValueError("Invalid request")
-    angle = data.get("angle", "deg")
-    if angle not in ("deg", "rad"):
+    data.setdefault("angle", "deg")
+    if data["angle"] not in ("deg", "rad"):
         raise ValueError("Invalid request")
     if len(data["expression"]) > MAX_EXPRESSION_LENGTH:
         raise ValueError("Expression is too long")
-    return data["expression"], angle
+    return data
+
+
+def read_range(data):
+    """Return the first and last x of a graph."""
+    start, end = data.get("start"), data.get("end")
+    for number in (start, end):
+        if type(number) not in (int, float) or not math.isfinite(number):
+            raise ValueError("Invalid request")
+    if abs(start) > MAX_GRAPH_X or abs(end) > MAX_GRAPH_X:
+        raise ValueError("The range of x is too large")
+    if end - start < 0.001:
+        raise ValueError("The range of x must start before it ends")
+    return start, end
 
 
 def application(environ, start_response):
@@ -77,11 +96,20 @@ def application(environ, start_response):
 
     if method == "POST" and path == "/api/calculate":
         try:
-            expression, angle = read_request(environ)
-            result = evaluate_expression(expression, Calculator(angle))
+            data = read_request(environ)
+            result = evaluate_expression(data["expression"], Calculator(data["angle"]))
         except ValueError as error:
             return send_json("400 Bad Request", {"error": str(error)})
         return send_json("200 OK", {"result": format_number(result)})
+
+    if method == "POST" and path == "/api/graph":
+        try:
+            data = read_request(environ)
+            start, end = read_range(data)
+            points = graph_points(data["expression"], start, end, Calculator(data["angle"]))
+        except ValueError as error:
+            return send_json("400 Bad Request", {"error": str(error)})
+        return send_json("200 OK", {"points": points})
 
     return send_json("404 Not Found", {"error": "Page not found"})
 

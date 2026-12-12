@@ -217,7 +217,7 @@ FUNCTIONS = {
 CONSTANTS = {"pi": math.pi, "e": math.e}
 
 # One piece of an expression: a number, a name, an operator or a bracket.
-NAMES = "|".join([*FUNCTIONS, *CONSTANTS])
+NAMES = "|".join([*FUNCTIONS, *CONSTANTS, "x"])
 TOKEN = re.compile(rf"\s*(\d+(?:\.\d*)?|\.\d+|(?:{NAMES})\b|[-+*/%^!()])", re.IGNORECASE)
 
 
@@ -244,10 +244,11 @@ class ExpressionParser:
         add_subtract -> multiply_divide -> power -> operand -> factorials -> value
     """
 
-    def __init__(self, tokens, calc):
+    def __init__(self, tokens, calc, x=None):
         self.tokens = tokens
         self.position = 0
         self.calc = calc
+        self.x = x  # the value of x when drawing a graph, otherwise None
 
     def peek(self):
         """Return the next token without using it, or None at the end."""
@@ -336,7 +337,9 @@ class ExpressionParser:
             return self.apply(FUNCTIONS[token], self.calc, argument)
         if token in CONSTANTS:
             return CONSTANTS[token]
-        if token is None or token in "+-*/%^!)":
+        if token == "x" and self.x is not None:
+            return self.x
+        if token is None or token == "x" or token in "+-*/%^!)":
             raise ValueError("Invalid expression")
         return self.apply(float, token)
 
@@ -364,6 +367,32 @@ def evaluate_expression(expression, calc=None):
 
     calc.history.append((expression.strip(), result))
     return result
+
+
+def graph_points(expression, start, end, calc=None, count=601):
+    """Calculate y for many values of x between start and end, to draw a graph.
+
+    y is None where the expression has no value, such as 1 / x at x = 0.
+    """
+    calc = calc or Calculator()
+    try:
+        tokens = split_tokens(expression)
+        points = []
+        for step in range(count):
+            # 12 digits remove the small errors of computer arithmetic in x.
+            x = float(f"{start + (end - start) * step / (count - 1):.12g}")
+            try:
+                y = ExpressionParser(tokens, calc, x).parse()
+            except ValueError as error:
+                if str(error) == "Invalid expression":
+                    raise
+                y = None
+            points.append((x, y))
+    except RecursionError:
+        raise ValueError("Expression is too long")
+    except ValueError:
+        raise ValueError("Invalid expression. Example: sin(x)")
+    return points
 
 
 def main(input_func=input, output=print):
