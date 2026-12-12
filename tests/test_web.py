@@ -52,6 +52,7 @@ class TestWebsite(unittest.TestCase):
             "/app.js": ("text/javascript", "/api/calculate"),
             "/modes.js": ("text/javascript", "callApi"),
             "/sw.js": ("text/javascript", "caches"),
+            "/base-n.js": ("text/javascript", "/api/base-n"),
             "/graph.js": ("text/javascript", "/api/graph"),
             "/table.js": ("text/javascript", "/api/table"),
             "/matrix.js": ("text/javascript", "/api/matrix"),
@@ -122,6 +123,25 @@ class TestWebsite(unittest.TestCase):
         """Send a request to one mode of the API. Return the status and the answer."""
         status, _, text = self.send("POST", f"/api/{mode}", json.dumps(request).encode("utf-8"))
         return status, json.loads(text)
+
+    def test_base_n(self):
+        for base, value in (("2", "11111111"), ("10", " +0255 "), ("16", "fF")):
+            with self.subTest(base=base):
+                self.assertEqual(self.ask("base-n", base=base, value=value),
+                                 (200, {"binary": "11111111", "decimal": "255", "hex": "FF"}))
+
+    def test_base_n_sign_and_precision(self):
+        self.assertEqual(self.ask("base-n", base="16", value="-A")[1]["binary"], "-1010")
+        self.assertEqual(self.ask("base-n", base="2", value="-0")[1]["hex"], "0")
+        self.assertEqual(self.ask("base-n", base="16", value="20000000000001")[1]["decimal"], "9007199254740993")
+
+    def test_base_n_invalid(self):
+        for base, value in (("2", "102"), ("10", "1.5"), ("16", "0xFF"), ("8", "7"), ("2", ""),
+                            ("10", "1_2"), ("10", "9" * 101), ("16", None), ([], "1")):
+            with self.subTest(base=base, value=value):
+                status, answer = self.ask("base-n", base=base, value=value)
+                self.assertEqual(status, 400)
+                self.assertIn("error", answer)
 
     def test_graph(self):
         status, answer = self.ask("graph", expression="x ^ 2", start=-10, end=10)

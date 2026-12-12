@@ -18,6 +18,7 @@ A scientific and engineering calculator for the command line and the browser, bu
 - Makes a table of values of one or two functions
 - Calculates with matrices: add, subtract, multiply, determinant, inverse, transpose and rank
 - Calculates with vectors: add, subtract, dot product, cross product, magnitude, unit vector and angle
+- Base-N converts signed integers between binary, decimal and hexadecimal. Select the input base and enter up to 100 characters without a prefix. For example, hex `FF` gives decimal `255` and binary `11111111`.
 - Solves quadratic and cubic equations, and systems of up to 4 linear equations
 - Can be installed as an app on a phone or a computer
 - Shows the steps of the solution of equations, determinants and inverses
@@ -118,6 +119,7 @@ The front end is HTML, CSS and JavaScript in `static/`. It runs in the browser a
 | `POST /api/table` with `{"f": "x ^ 2", "g": "", "start": 0, "end": 5, "step": 1}` | Returns the rows of the table |
 | `POST /api/matrix` with `{"operation": "inverse", "a": [["1", "2"], ["3", "4"]]}` | Returns a matrix or a number |
 | `POST /api/vector` with `{"operation": "dot", "a": [["1", "2"]], "b": [["3", "4"]]}` | Returns a vector, a number or an angle |
+| `POST /api/base-n` with `{"base": "16", "value": "FF"}` | Returns binary, decimal and hex as exact strings |
 | `POST /api/equation` with `{"type": "polynomial", "a": [["1", "-5", "6"]]}` | Returns the solutions |
 
 The history of the website is kept in the browser tab (`sessionStorage`), so each visitor has their own.
@@ -141,6 +143,7 @@ python -m unittest discover -s tests -v
 | `static/style.css` | Front end: the design, the themes and the phone layout (CSS) |
 | `static/modes.js` | Front end: changes between the modes, and holds what they share (JavaScript) |
 | `static/manifest.webmanifest`, `static/sw.js` | Make the website installable as an app |
+| `static/base-n.js` | Base-N conversion form and results |
 | `static/equation.js` | Front end: the Equation mode (JavaScript) |
 | `static/vector.js` | Front end: the Vector mode (JavaScript) |
 | `static/matrix.js` | Front end: the Matrix mode (JavaScript) |

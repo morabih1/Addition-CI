@@ -13,6 +13,7 @@ Run this file, then open http://127.0.0.1:8000 in a browser:
 """
 import json
 import math
+import re
 from pathlib import Path
 from socketserver import ThreadingMixIn
 from wsgiref.simple_server import WSGIServer, make_server
@@ -129,6 +130,19 @@ def api_calculate(data):
     return {"result": format_number(result)}
 
 
+def api_base_n(data):
+    """Convert an integer without passing it through floating-point arithmetic."""
+    base = data.get("base")
+    digits = {"2": "01", "10": "0-9", "16": "0-9a-fA-F"}
+    if not isinstance(base, str) or base not in digits:
+        raise ValueError("Choose binary, decimal or hexadecimal")
+    value = read_expression(data, "value").strip()
+    if not re.fullmatch(rf"[+-]?[{digits[base]}]+", value):
+        raise ValueError(f"Enter a base-{base} integer without a prefix")
+    number = int(value, int(base))
+    return {"binary": format(number, "b"), "decimal": str(number), "hex": format(number, "X")}
+
+
 def api_graph(data):
     """Return the points of a graph."""
     start, end = read_x(data, "start"), read_x(data, "end")
@@ -220,6 +234,7 @@ def api_equation(data):
 
 API = {
     "/api/calculate": api_calculate,
+    "/api/base-n": api_base_n,
     "/api/graph": api_graph,
     "/api/table": api_table,
     "/api/matrix": api_matrix,
