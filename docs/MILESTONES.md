@@ -48,3 +48,4 @@ The last part of Phase 2 was planned on 12 December. GitHub shows when each pull
 | #49 | Install the website as an app | morabih1 | #51 |
 | #38 | Update the UML diagrams for the new features | morabih1 | #52 |
 | #50 | Write the technical documentation and the sprint log | morabih1 | #53 |
+| #54 | Show the steps of a solution | morabih1 | #55 |
