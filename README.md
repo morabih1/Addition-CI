@@ -2,7 +2,7 @@
 
 ![Calculator CI](https://github.com/morabih1/Addition-CI/actions/workflows/ci.yml/badge.svg)
 
-A simple command-line calculator built for the CSCI313 Software Engineering project (Phases 1 and 2).
+A simple calculator for the command line and the browser, built for the CSCI313 Software Engineering project (Phases 1 and 2).
 
 ## Features
 
@@ -11,7 +11,8 @@ A simple command-line calculator built for the CSCI313 Software Engineering proj
 - Supports `+`, `-`, `*`, `/`, `%`, `^` and `sqrt`; invalid expressions and invalid calculations show clear errors
 - Keeps a history of the calculations you have made: type **h** to see them
 - Keeps running until you choose **q** to quit
-- Unit tests for every operation and expression input, run automatically by GitHub Actions
+- A web page with the same operations, error messages and history
+- Unit tests for every operation, expression input and the web page, run automatically by GitHub Actions
 
 ## Requirements
 
@@ -48,6 +49,14 @@ Goodbye!
 
 Only successful calculations are added to the history, so a failed expression does not appear in it.
 
+## Run the web page
+
+```bash
+python web.py
+```
+
+Then open http://127.0.0.1:8000 in a browser. Each visitor has their own history, which keeps the last 10 calculations.
+
 ## Run the tests
 
 ```bash
@@ -59,6 +68,8 @@ python -m unittest discover -s tests -v
 | Path | What it contains |
 | --- | --- |
 | `calculator.py` | The `Calculator` class and expression-based command line |
+| `web.py` | The web page's server, which uses the same `evaluate_expression()` as the command line |
+| `page.html` | The HTML of the web page |
 | `tests/test_add.py` | Tests for `add` |
 | `tests/test_subtract.py` | Tests for `subtract` |
 | `tests/test_multiply.py` | Tests for `multiply` |
@@ -67,6 +78,7 @@ python -m unittest discover -s tests -v
 | `tests/test_history.py` | Tests for the calculation history and the **h** command |
 | `tests/test_cli.py` | Scenario tests for expression input (system / use-case testing) |
 | `tests/test_expression.py` | Tests for expression parsing, including invalid and too-large numbers |
+| `tests/test_web.py` | Tests for the web page |
 | `docs/SRS.md` | Software Requirements Specification for the calculator |
 | `.github/workflows/ci.yml` | GitHub Actions workflow that runs all tests |
 
