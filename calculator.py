@@ -270,9 +270,9 @@ class ExpressionParser:
         try:
             result = operation(*numbers)
         except ZeroDivisionError:
-            raise ValueError("Cannot divide by zero")
+            raise ValueError("Cannot divide by zero") from None
         except OverflowError:
-            raise ValueError("Number is too large")
+            raise ValueError("Number is too large") from None
         if isinstance(result, complex):
             raise ValueError("Result is not a real number")
         if not math.isfinite(result):
@@ -361,12 +361,12 @@ def evaluate_expression(expression, calc=None):
     try:
         result = ExpressionParser(split_tokens(expression), calc).parse()
     except RecursionError:
-        raise ValueError("Expression is too long")
+        raise ValueError("Expression is too long") from None
     except ValueError as error:
         if str(error) != "Invalid expression":
             raise
         example = "sqrt 9" if re.match(r"\s*sqrt\b", expression) else "2 + 3"
-        raise ValueError(f"Invalid expression. Example: {example}")
+        raise ValueError(f"Invalid expression. Example: {example}") from None
 
     calc.history.append((expression.strip(), result))
     return result
@@ -390,9 +390,9 @@ def function_values(expression, xs, calc=None):
                 value = None
             values.append(value)
     except RecursionError:
-        raise ValueError("Expression is too long")
+        raise ValueError("Expression is too long") from None
     except ValueError:
-        raise ValueError("Invalid expression. Example: sin(x)")
+        raise ValueError("Invalid expression. Example: sin(x)") from None
     return values
 
 
@@ -421,7 +421,7 @@ def format_exact(number):
     try:
         return format_number(float(number))
     except OverflowError:
-        raise ValueError("Number is too large")
+        raise ValueError("Number is too large") from None
 
 
 def graph_points(expression, start, end, calc=None, count=601):
