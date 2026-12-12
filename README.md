@@ -10,6 +10,7 @@ A simple calculator for the command line and the browser, built for the CSCI313 
 
 - A `Calculator` class with `add()`, `subtract()`, `multiply()`, `divide()`, `modulo()`, `power()` and `square_root()`
 - Type a full expression such as `2 + 3`, `10 / 4`, `6 * 7`, `10 % 3`, `2 ^ 3` or `sqrt 9`
+- Put several operations in one expression, with brackets: `2 * 3 / 2 + 5 - 1` or `2 * (3 + 4)`
 - Supports `+`, `-`, `*`, `/`, `%`, `^` and `sqrt`; invalid expressions and invalid calculations show clear errors
 - Keeps a history of the calculations you have made: type **h** to see them
 - Keeps running until you choose **q** to quit
@@ -51,6 +52,15 @@ Goodbye!
 
 Only successful calculations are added to the history, so a failed expression does not appear in it.
 
+### Order of operations
+
+1. Brackets, then `sqrt`
+2. `^`, from right to left
+3. `*`, `/` and `%`, from left to right
+4. `+` and `-`, from left to right
+
+A sign belongs to the value after it, so `-2 ^ 2` is `4`. The expression is read by the `ExpressionParser` class, one method for each level. It does not use Python's `eval()`, so typed text can never run as code.
+
 ## Run the web page
 
 ```bash
@@ -69,7 +79,7 @@ python -m unittest discover -s tests -v
 
 | Path | What it contains |
 | --- | --- |
-| `calculator.py` | The `Calculator` class and expression-based command line |
+| `calculator.py` | The `Calculator` class, the `ExpressionParser` class and the command line |
 | `web.py` | The web page's server, which uses the same `evaluate_expression()` as the command line |
 | `page.html` | The HTML of the web page |
 | `tests/test_add.py` | Tests for `add` |
@@ -80,6 +90,7 @@ python -m unittest discover -s tests -v
 | `tests/test_history.py` | Tests for the calculation history and the **h** command |
 | `tests/test_cli.py` | Scenario tests for expression input (system / use-case testing) |
 | `tests/test_expression.py` | Tests for expression parsing, including invalid and too-large numbers |
+| `tests/test_multi_operations.py` | Tests for several operations, their order, and brackets |
 | `tests/test_web.py` | Tests for the web page |
 | `docs/SRS.md` | Software Requirements Specification for the calculator |
 | `.github/workflows/ci.yml` | GitHub Actions workflow that runs all tests |

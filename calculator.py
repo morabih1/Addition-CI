@@ -1,12 +1,15 @@
-"""Simple Calculator - CSCI313 Software Engineering project, Phase 1.
+"""Simple Calculator - CSCI313 Software Engineering project.
 
-The Calculator class performs the four basic arithmetic operations.
+The Calculator class performs the arithmetic operations, and the
+ExpressionParser class calculates expressions with several operations.
 Run this file to use the calculator from the command line:
 
     python calculator.py
 """
 import re
 import math
+
+
 class Calculator:
     """Performs basic arithmetic on two numbers."""
 
@@ -80,56 +83,136 @@ def format_history(history):
     return "\n".join(lines)
 
 
-def evaluate_expression(expression, calc=None):
-    """Evaluate one expression such as '2 + 3'."""
-    sqrt_match = re.fullmatch(r"\s*sqrt\s+([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*", expression)
+# One piece of an expression: a number, the word sqrt, an operator or a bracket.
+TOKEN = re.compile(r"\s*(\d+(?:\.\d*)?|\.\d+|sqrt\b|[-+*/%^()])")
 
-    if sqrt_match:
-        a = float(sqrt_match.group(1))
-        calc = calc or Calculator()
-        result = calc.square_root(a)
 
+def split_tokens(expression):
+    """Split '2 * (3 + 4)' into ['2', '*', '(', '3', '+', '4', ')']."""
+    expression = expression.strip()
+    tokens = []
+    position = 0
+    while position < len(expression):
+        match = TOKEN.match(expression, position)
+        if not match:
+            raise ValueError("Invalid expression")
+        tokens.append(match.group(1))
+        position = match.end()
+    return tokens
+
+
+class ExpressionParser:
+    """Calculates an expression with several operations, in the right order.
+
+    Each method handles one level of priority and asks the next method for
+    the stronger level first:
+
+        add_subtract -> multiply_divide -> power -> operand
+    """
+
+    def __init__(self, tokens, calc):
+        self.tokens = tokens
+        self.position = 0
+        self.calc = calc
+
+    def peek(self):
+        """Return the next token without using it, or None at the end."""
+        if self.position < len(self.tokens):
+            return self.tokens[self.position]
+        return None
+
+    def take(self):
+        """Return the next token and move past it."""
+        token = self.peek()
+        self.position += 1
+        return token
+
+    def apply(self, operation, *numbers):
+        """Run one Calculator operation and check that its result is usable."""
+        try:
+            result = operation(*numbers)
+        except ZeroDivisionError:
+            raise ValueError("Cannot divide by zero")
+        except OverflowError:
+            raise ValueError("Number is too large")
+        if isinstance(result, complex):
+            raise ValueError("Result is not a real number")
         if not math.isfinite(result):
             raise ValueError("Number is too large")
-
-        calc.history.append((expression.strip(), result))
         return result
 
-    pattern = r"\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*([+\-*/%^])\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*"
-    match = re.fullmatch(pattern, expression)
+    def parse(self):
+        """Calculate the whole expression."""
+        result = self.add_subtract()
+        if self.peek() is not None:
+            raise ValueError("Invalid expression")
+        return result
 
-    if not match:
-        if re.match(r"\s*sqrt\b", expression):
-            raise ValueError("Invalid expression. Example: sqrt 9")
-        raise ValueError("Invalid expression. Example: 2 + 3")
+    def add_subtract(self):
+        """Handle + and -, from left to right."""
+        operations = {"+": self.calc.add, "-": self.calc.subtract}
+        result = self.multiply_divide()
+        while self.peek() in operations:
+            operation = operations[self.take()]
+            result = self.apply(operation, result, self.multiply_divide())
+        return result
 
-    left, operator, right = match.groups()
-    a, b = float(left), float(right)
+    def multiply_divide(self):
+        """Handle *, / and %, from left to right."""
+        operations = {"*": self.calc.multiply, "/": self.calc.divide, "%": self.calc.modulo}
+        result = self.power()
+        while self.peek() in operations:
+            operation = operations[self.take()]
+            result = self.apply(operation, result, self.power())
+        return result
+
+    def power(self):
+        """Handle ^, from right to left: 2 ^ 3 ^ 2 is 2 ^ (3 ^ 2)."""
+        base = self.operand()
+        if self.peek() == "^":
+            self.take()
+            return self.apply(self.calc.power, base, self.power())
+        return base
+
+    def operand(self):
+        """Read one value. A sign belongs to the value after it, so -2 ^ 2 is 4."""
+        if self.peek() in ("+", "-"):
+            sign = self.take()
+            value = self.unsigned_operand()
+            return -value if sign == "-" else value
+        return self.unsigned_operand()
+
+    def unsigned_operand(self):
+        """Read a number, a square root, or an expression in brackets."""
+        token = self.take()
+        if token == "sqrt":
+            return self.apply(self.calc.square_root, self.operand())
+        if token == "(":
+            result = self.add_subtract()
+            if self.take() != ")":
+                raise ValueError("Invalid expression")
+            return result
+        if token is None or token in "+-*/%^)":
+            raise ValueError("Invalid expression")
+        return self.apply(float, token)
+
+
+def evaluate_expression(expression, calc=None):
+    """Evaluate an expression such as '2 + 3' or '2 * (3 + 4) - sqrt 9'."""
     calc = calc or Calculator()
-
-    operations = {
-        "+": calc.add,
-        "-": calc.subtract,
-        "*": calc.multiply,
-        "/": calc.divide,
-        "%": calc.modulo,
-        "^": calc.power,
-    }
     try:
-        result = operations[operator](a, b)
-    except ZeroDivisionError:
-        raise ValueError("Cannot divide by zero")
-    except OverflowError:
-        raise ValueError("Number is too large")
-
-    if isinstance(result, complex):
-        raise ValueError("Result is not a real number")
-
-    if not math.isfinite(result):
-        raise ValueError("Number is too large")
+        result = ExpressionParser(split_tokens(expression), calc).parse()
+    except RecursionError:
+        raise ValueError("Expression is too long")
+    except ValueError as error:
+        if str(error) != "Invalid expression":
+            raise
+        example = "sqrt 9" if re.match(r"\s*sqrt\b", expression) else "2 + 3"
+        raise ValueError(f"Invalid expression. Example: {example}")
 
     calc.history.append((expression.strip(), result))
     return result
+
 
 def main(input_func=input, output=print):
     """Run the calculator until the user chooses to quit."""
