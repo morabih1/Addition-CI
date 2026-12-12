@@ -3,7 +3,8 @@
 It sends the front end (static/index.html, style.css and app.js) to the browser,
 and answers the calculator API that app.js calls:
 
-    POST /api/calculate with {"expression": "2 + 3"} returns {"result": "5"}
+    POST /api/calculate with {"expression": "sin 30", "angle": "deg"}
+    returns {"result": "0.5"}. The angle is "deg" (the default) or "rad".
 
 Run this file, then open http://127.0.0.1:8000 in a browser:
 
@@ -14,7 +15,7 @@ from pathlib import Path
 from socketserver import ThreadingMixIn
 from wsgiref.simple_server import WSGIServer, make_server
 
-from calculator import evaluate_expression, format_number
+from calculator import Calculator, evaluate_expression, format_number
 
 MAX_EXPRESSION_LENGTH = 100
 MAX_BODY_BYTES = 2000
@@ -28,8 +29,8 @@ FRONT_END = {
 }
 
 
-def read_expression(environ):
-    """Read the expression from the JSON that app.js sent."""
+def read_request(environ):
+    """Read the expression and the angle unit from the JSON that app.js sent."""
     length = environ.get("CONTENT_LENGTH") or ""
     if not length.isdecimal() or int(length) > MAX_BODY_BYTES:
         raise ValueError("Expression is too long")
@@ -39,9 +40,12 @@ def read_expression(environ):
         raise ValueError("Invalid request")
     if not isinstance(data, dict) or not isinstance(data.get("expression"), str):
         raise ValueError("Invalid request")
+    angle = data.get("angle", "deg")
+    if angle not in ("deg", "rad"):
+        raise ValueError("Invalid request")
     if len(data["expression"]) > MAX_EXPRESSION_LENGTH:
         raise ValueError("Expression is too long")
-    return data["expression"]
+    return data["expression"], angle
 
 
 def application(environ, start_response):
@@ -73,7 +77,8 @@ def application(environ, start_response):
 
     if method == "POST" and path == "/api/calculate":
         try:
-            result = evaluate_expression(read_expression(environ))
+            expression, angle = read_request(environ)
+            result = evaluate_expression(expression, Calculator(angle))
         except ValueError as error:
             return send_json("400 Bad Request", {"error": str(error)})
         return send_json("200 OK", {"result": format_number(result)})

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An online calculator with several operations, brackets, powers, square roots and history.">
-  <title>Simple Calculator</title>
+  <meta name="description" content="An online scientific calculator with trigonometry, logarithms, powers, memory and history.">
+  <title>Scientific Calculator</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317191c'/%3E%3Crect x='8' y='10' width='16' height='4' rx='2' fill='%23f5b90a'/%3E%3Crect x='8' y='18' width='16' height='4' rx='2' fill='%23f5b90a'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/style.css">
   <script>
@@ -20,47 +20,91 @@
 </head>
 <body>
   <header>
-    <h1>Simple Calculator</h1>
+    <h1>Scientific Calculator</h1>
     <button class="theme" type="button" hidden>Dark mode</button>
   </header>
 
   <main>
-    <form class="calculator" aria-label="Calculator">
+    <form class="calculator" data-pad="numbers" aria-label="Calculator">
       <div class="screen">
-        <input name="expression" placeholder="2 * (3 + 4)" maxlength="100"
+        <div class="status">
+          <button type="button" class="angle" data-unit="deg" aria-pressed="true" aria-label="Angles in degrees">DEG</button>
+          <button type="button" class="angle" data-unit="rad" aria-pressed="false" aria-label="Angles in radians">RAD</button>
+          <span class="memory" hidden></span>
+        </div>
+        <input name="expression" placeholder="2 * sin(30) + 5!" maxlength="100"
                aria-label="Expression" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
         <div class="answer" role="status"></div>
       </div>
 
-      <div class="keys">
-        <button type="button" class="tool" data-action="clear" aria-label="Clear">C</button>
-        <button type="button" class="tool" data-insert="(" aria-label="Open bracket">(</button>
-        <button type="button" class="tool" data-insert=")" aria-label="Close bracket">)</button>
-        <button type="button" class="tool" data-action="delete" aria-label="Delete">&#9003;</button>
+      <div class="tabs">
+        <button type="button" data-pad="numbers" aria-pressed="true">Numbers</button>
+        <button type="button" data-pad="functions" aria-pressed="false">Functions</button>
+      </div>
 
-        <button type="button" class="tool" data-insert="sqrt(" aria-label="Square root">&radic;</button>
-        <button type="button" class="tool" data-insert=" ^ " aria-label="Power">x<sup>y</sup></button>
-        <button type="button" class="tool" data-insert=" % " aria-label="Remainder">mod</button>
-        <button type="button" class="operator" data-insert=" / " aria-label="Divide">&divide;</button>
+      <div class="pads">
+        <div class="keys functions" role="group" aria-label="Functions">
+          <button type="button" class="tool" data-action="memory-clear" aria-label="Memory clear">MC</button>
+          <button type="button" class="tool" data-action="memory-recall" aria-label="Memory recall">MR</button>
+          <button type="button" class="tool" data-action="memory-add" aria-label="Memory add">M+</button>
+          <button type="button" class="tool" data-action="memory-subtract" aria-label="Memory subtract">M&minus;</button>
 
-        <button type="button" data-insert="7">7</button>
-        <button type="button" data-insert="8">8</button>
-        <button type="button" data-insert="9">9</button>
-        <button type="button" class="operator" data-insert=" * " aria-label="Multiply">&times;</button>
+          <button type="button" class="tool" data-insert="sin(" aria-label="Sine">sin</button>
+          <button type="button" class="tool" data-insert="cos(" aria-label="Cosine">cos</button>
+          <button type="button" class="tool" data-insert="tan(" aria-label="Tangent">tan</button>
+          <button type="button" class="tool" data-insert="pi" aria-label="Pi">&pi;</button>
 
-        <button type="button" data-insert="4">4</button>
-        <button type="button" data-insert="5">5</button>
-        <button type="button" data-insert="6">6</button>
-        <button type="button" class="operator" data-insert=" - " aria-label="Subtract">&minus;</button>
+          <button type="button" class="tool" data-insert="asin(" aria-label="Inverse sine">sin<sup>-1</sup></button>
+          <button type="button" class="tool" data-insert="acos(" aria-label="Inverse cosine">cos<sup>-1</sup></button>
+          <button type="button" class="tool" data-insert="atan(" aria-label="Inverse tangent">tan<sup>-1</sup></button>
+          <button type="button" class="tool" data-insert="e" aria-label="Euler number">e</button>
 
-        <button type="button" data-insert="1">1</button>
-        <button type="button" data-insert="2">2</button>
-        <button type="button" data-insert="3">3</button>
-        <button type="button" class="operator" data-insert=" + " aria-label="Add">+</button>
+          <button type="button" class="tool" data-insert="sinh(" aria-label="Hyperbolic sine">sinh</button>
+          <button type="button" class="tool" data-insert="cosh(" aria-label="Hyperbolic cosine">cosh</button>
+          <button type="button" class="tool" data-insert="tanh(" aria-label="Hyperbolic tangent">tanh</button>
+          <button type="button" class="tool" data-insert="abs(" aria-label="Absolute value">|x|</button>
 
-        <button type="button" class="wide" data-insert="0">0</button>
-        <button type="button" data-insert="." aria-label="Decimal point">.</button>
-        <button type="submit" class="equals" aria-label="Equals">=</button>
+          <button type="button" class="tool" data-insert="ln(" aria-label="Natural logarithm">ln</button>
+          <button type="button" class="tool" data-insert="log(" aria-label="Logarithm base 10">log</button>
+          <button type="button" class="tool" data-insert="exp(" aria-label="Exponential">e<sup>x</sup></button>
+          <button type="button" class="tool" data-insert="!" aria-label="Factorial">x!</button>
+
+          <button type="button" class="tool" data-insert=" ^ 2" aria-label="Square">x<sup>2</sup></button>
+          <button type="button" class="tool" data-insert=" ^ 3" aria-label="Cube">x<sup>3</sup></button>
+          <button type="button" class="tool" data-insert="cbrt(" aria-label="Cube root">&#8731;</button>
+          <button type="button" class="tool" data-insert=" ^ -1" aria-label="Reciprocal">1/x</button>
+        </div>
+
+        <div class="keys numbers" role="group" aria-label="Numbers and operations">
+          <button type="button" class="tool" data-action="clear" aria-label="Clear">C</button>
+          <button type="button" class="tool" data-insert="(" aria-label="Open bracket">(</button>
+          <button type="button" class="tool" data-insert=")" aria-label="Close bracket">)</button>
+          <button type="button" class="tool" data-action="delete" aria-label="Delete">&#9003;</button>
+
+          <button type="button" class="tool" data-insert="sqrt(" aria-label="Square root">&radic;</button>
+          <button type="button" class="tool" data-insert=" ^ " aria-label="Power">x<sup>y</sup></button>
+          <button type="button" class="tool" data-insert=" % " aria-label="Remainder">mod</button>
+          <button type="button" class="operator" data-insert=" / " aria-label="Divide">&divide;</button>
+
+          <button type="button" data-insert="7">7</button>
+          <button type="button" data-insert="8">8</button>
+          <button type="button" data-insert="9">9</button>
+          <button type="button" class="operator" data-insert=" * " aria-label="Multiply">&times;</button>
+
+          <button type="button" data-insert="4">4</button>
+          <button type="button" data-insert="5">5</button>
+          <button type="button" data-insert="6">6</button>
+          <button type="button" class="operator" data-insert=" - " aria-label="Subtract">&minus;</button>
+
+          <button type="button" data-insert="1">1</button>
+          <button type="button" data-insert="2">2</button>
+          <button type="button" data-insert="3">3</button>
+          <button type="button" class="operator" data-insert=" + " aria-label="Add">+</button>
+
+          <button type="button" class="wide" data-insert="0">0</button>
+          <button type="button" data-insert="." aria-label="Decimal point">.</button>
+          <button type="submit" class="equals" aria-label="Equals">=</button>
+        </div>
       </div>
     </form>
 
