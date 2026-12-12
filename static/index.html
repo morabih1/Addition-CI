@@ -20,6 +20,7 @@
   <script src="/modes.js" defer></script>
   <script src="/graph.js" defer></script>
   <script src="/table.js" defer></script>
+  <script src="/matrix.js" defer></script>
 </head>
 <body>
   <header>
@@ -35,6 +36,7 @@
     <a href="#calculate">Calculate</a>
     <a href="#graph">Graph</a>
     <a href="#table">Table</a>
+    <a href="#matrix">Matrix</a>
   </nav>
 
   <main id="calculate" class="mode">
@@ -155,6 +157,33 @@
       <label>step <input name="step" type="number" step="any" value="1" required></label>
       <button class="first">Make table</button>
     </form>
+    <div class="result" role="status"></div>
+  </section>
+
+  <section id="matrix" class="mode" aria-labelledby="matrix-title" hidden>
+    <h2 id="matrix-title">Matrices</h2>
+    <p class="hint">Write a number or an expression such as 1/2 or sqrt 2 in each box.</p>
+    <div class="cards">
+      <div class="card" data-matrix="A">
+        <h3>Matrix A</h3>
+        <label><select aria-label="Rows of matrix A"><option>1</option><option selected>2</option><option>3</option><option>4</option></select> rows</label>
+        <label><select aria-label="Columns of matrix A"><option>1</option><option selected>2</option><option>3</option><option>4</option></select> columns</label>
+      </div>
+      <div class="card" data-matrix="B">
+        <h3>Matrix B</h3>
+        <label><select aria-label="Rows of matrix B"><option>1</option><option selected>2</option><option>3</option><option>4</option></select> rows</label>
+        <label><select aria-label="Columns of matrix B"><option>1</option><option selected>2</option><option>3</option><option>4</option></select> columns</label>
+      </div>
+    </div>
+    <div class="operations">
+      <button type="button" class="second" data-operation="add">A + B</button>
+      <button type="button" class="second" data-operation="subtract">A &minus; B</button>
+      <button type="button" class="second" data-operation="multiply">A &times; B</button>
+      <button type="button" class="second" data-operation="determinant">det A</button>
+      <button type="button" class="second" data-operation="inverse">A&#8315;&#185;</button>
+      <button type="button" class="second" data-operation="transpose">A&#7488;</button>
+      <button type="button" class="second" data-operation="rank">rank A</button>
+    </div>
     <div class="result" role="status"></div>
   </section>
 

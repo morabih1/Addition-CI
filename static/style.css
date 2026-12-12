@@ -157,6 +157,21 @@ section.mode .function input { flex: 1; min-width: 0; width: 100%; }
 .plot output:empty { display: none; }
 .plot output.error { color: var(--error); font-size: 1rem; left: .9rem; }
 
+.hint { color: var(--muted); margin: -.5rem 0 1.1rem; }
+.cards { display: flex; flex-wrap: wrap; gap: 1.2rem; }
+.card { background: var(--body); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.2rem 1.2rem; }
+.card h3 { margin: 0 0 .7rem; font-size: 1.05rem; }
+section.mode .card label { display: inline-flex; margin-right: .8rem; }
+.card select { font: inherit; color: inherit; background: var(--desk); border: 1px solid var(--muted); border-radius: 8px; padding: .35rem .5rem; }
+.grid { display: grid; grid-template-columns: repeat(var(--columns), 5rem); gap: .5rem; margin-top: .9rem; }
+section.mode .grid input { width: 100%; text-align: center; background: var(--desk); }
+.operations { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; }
+.operations button { font-size: 1.05rem; min-width: 5rem; }
+.big { font-size: 1.15rem; margin: .4rem 0; }
+.big strong { font-size: 2rem; font-weight: 500; overflow-wrap: anywhere; }
+.result table.matrix { min-width: 0; margin: .4rem 0 1rem; border-radius: 4px; border: solid var(--ink); border-width: 0 2px; }
+.result .matrix td { border: 0; text-align: center; }
+
 /* Small laptops and tablets: the history goes under the calculator. */
 @media (max-width: 66rem) {
   header, footer, nav, .mode { max-width: 48.5rem; }
@@ -169,6 +184,8 @@ section.mode .function input { flex: 1; min-width: 0; width: 100%; }
   header, footer, nav, .mode { max-width: 27.5rem; }
   .pads { grid-template-columns: minmax(0, 1fr); margin-top: .8rem; }
   .plot canvas { height: 18rem; }
+  .card { width: 100%; }
+  .grid { grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); }
   .tabs { display: grid; grid-template-columns: 1fr 1fr; margin-top: .9rem; padding: 3px; border-radius: 10px; background: var(--tool); }
   .tabs button { background: none; padding: .55rem; border-radius: 8px; font-size: .9rem; }
   .tabs [aria-pressed="true"] { background: var(--body); font-weight: 700; }

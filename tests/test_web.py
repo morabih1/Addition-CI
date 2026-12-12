@@ -53,6 +53,7 @@ class TestWebsite(unittest.TestCase):
             "/modes.js": ("text/javascript", "callApi"),
             "/graph.js": ("text/javascript", "/api/graph"),
             "/table.js": ("text/javascript", "/api/table"),
+            "/matrix.js": ("text/javascript", "/api/matrix"),
         }
         for path, (content_type, text) in files.items():
             with self.subTest(path=path):
@@ -139,6 +140,34 @@ class TestWebsite(unittest.TestCase):
     def test_table_errors(self):
         status, answer = self.ask("table", f="x", g="", start=0, end=1, step=0)
         self.assertEqual((status, answer), (400, {"error": "The step must be above zero"}))
+
+    def test_matrix(self):
+        a, b = [["1", "2"], ["3", "4"]], [["1/2", ""], ["0", "1"]]
+        cases = {
+            "multiply": {"matrix": [["0.5", "2"], ["1.5", "4"]]},
+            "inverse": {"matrix": [["-2", "1"], ["1.5", "-0.5"]]},
+            "determinant": {"number": "-2"},
+            "rank": {"number": "2"},
+        }
+        for operation, expected in cases.items():
+            with self.subTest(operation=operation):
+                self.assertEqual(self.ask("matrix", operation=operation, a=a, b=b), (200, expected))
+
+    def test_matrix_errors(self):
+        cases = [
+            ("determinant", [["1", "x"], ["3", "4"]], "A, row 1, column 2: Invalid expression. Example: 2 + 3"),
+            ("determinant", [["1", "2"]], "The matrix must be square"),
+            ("determinant", [["10 ^ 300", "0"], ["0", "10 ^ 300"]], "Number is too large"),
+            ("determinant", [["1", "2"], ["3"]], "Invalid request"),
+            ("determinant", [[1]], "Invalid request"),
+            ("determinant", [], "Invalid request"),
+            ("determinant", [["1"]] * 5, "Invalid request"),
+            ("explode", [["1"]], "Invalid request"),
+            ([], [["1"]], "Invalid request"),
+        ]
+        for operation, a, message in cases:
+            with self.subTest(operation=operation, a=a):
+                self.assertEqual(self.ask("matrix", operation=operation, a=a), (400, {"error": message}))
 
     def test_wrong_requests_are_refused(self):
         for body in (b"not json", b"[]", b"{}", b'{"expression": 5}', b"\xff",
