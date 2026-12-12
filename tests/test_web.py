@@ -51,6 +51,7 @@ class TestWebsite(unittest.TestCase):
             "/style.css": ("text/css", ".calculator"),
             "/app.js": ("text/javascript", "/api/calculate"),
             "/modes.js": ("text/javascript", "callApi"),
+            "/sw.js": ("text/javascript", "caches"),
             "/graph.js": ("text/javascript", "/api/graph"),
             "/table.js": ("text/javascript", "/api/table"),
             "/matrix.js": ("text/javascript", "/api/matrix"),
@@ -63,6 +64,17 @@ class TestWebsite(unittest.TestCase):
                 self.assertEqual(status, 200)
                 self.assertIn(content_type, sent_type)
                 self.assertIn(text, content)
+
+    def test_the_website_can_be_installed(self):
+        status, content_type, text = self.send("GET", "/manifest.webmanifest")
+        self.assertEqual((status, content_type), (200, "application/manifest+json"))
+        manifest = json.loads(text)
+        self.assertEqual(manifest["display"], "standalone")
+        for icon in manifest["icons"]:
+            with self.subTest(icon=icon["src"]):
+                with urlopen(self.address + icon["src"], timeout=5) as response:
+                    self.assertEqual(response.headers["Content-Type"], "image/png")
+                    self.assertTrue(response.read().startswith(b"\x89PNG"))
 
     def test_other_files_cannot_be_downloaded(self):
         for path in ("/missing", "/web.py", "/static/../web.py", "/%2e%2e/web.py"):

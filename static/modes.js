@@ -85,3 +85,6 @@ async function showResult(box, task) {
     box.removeAttribute("aria-busy");
   }
 }
+
+// Make the website installable as an app. See sw.js.
+navigator.serviceWorker?.register("/sw.js").catch(() => { /* the website works without it */ });
