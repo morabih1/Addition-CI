@@ -163,11 +163,21 @@ python -m unittest discover -s tests -v
 | `tests/test_equations.py` | Tests for the equation solver |
 | `tests/test_web.py` | Tests for the website: the front end files and the API |
 | `docs/SRS.md` | Software Requirements Specification for the calculator |
-| `.github/workflows/ci.yml` | GitHub Actions workflow that runs all tests |
+| `docs/` | The documents listed below and the UML diagrams |
+| `ruff.toml`, `.coveragerc` | Settings of the code checks |
+| `.github/workflows/ci.yml` | GitHub Actions workflow that tests, checks and deploys |
 
 ## Documentation
 
-The [Software Requirements Specification](docs/SRS.md) describes what the calculator must do, the requirements of each feature (FR-01 to FR-25), and the traceability between the requirements, the issues and the tests.
+The [Software Requirements Specification](docs/SRS.md) describes what the calculator must do, the requirements of each feature (FR-01 to FR-36), and the traceability between the requirements, the issues and the tests.
+
+| Document | What it contains |
+| --- | --- |
+| [SRS](docs/SRS.md) | What the calculator must do |
+| [Technical documentation](docs/TECHNICAL.md) | How it is built: architecture, algorithms, API, tests and deployment |
+| [UML diagrams](docs/uml/) | Use cases, sequences and classes |
+| [Milestones](docs/MILESTONES.md) | The goals, tasks and owners of each phase |
+| [Sprint log](docs/SPRINT_LOG.md) | What was finished in each sprint, and the problems found |
 
 ### UML diagrams
 

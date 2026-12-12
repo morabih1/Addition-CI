@@ -66,7 +66,7 @@ jobs:
           python-version: "3.12"
 
       - name: Run the calculator with sample input
-        run: printf '2 + 3\n5 - 8\n4 * 0\n10 / 2\n4 / 0\nq\n' | python calculator.py
+        run: printf '2 + 3\n4 / 0\n2 * 3 / 2 + 5 - 1\n2 * sin(30) + 5!\nrad\ncos pi\nh\nq\n' | python calculator.py
 
   badge:
     # Saves the coverage number in the badges branch, where the README badge reads it
