@@ -166,6 +166,9 @@ section.mode .choice { margin-bottom: 1rem; }
 section.mode select { font: inherit; color: inherit; background: var(--desk); border: 1px solid var(--muted); border-radius: 8px; padding: .35rem .5rem; }
 .grid { display: grid; grid-template-columns: repeat(var(--columns), 5rem); gap: .5rem; margin-top: .9rem; }
 section.mode .grid input { width: 100%; text-align: center; background: var(--desk); }
+.equations { flex: 1 0 100%; display: grid; gap: .7rem; }
+.equation { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: 1.15rem; }
+section.mode .equation input { width: 5rem; text-align: center; }
 .operations { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; }
 .operations button { font-size: 1.05rem; min-width: 5rem; }
 .big { font-size: 1.15rem; margin: .4rem 0; }

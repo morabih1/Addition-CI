@@ -17,6 +17,7 @@ from pathlib import Path
 from socketserver import ThreadingMixIn
 from wsgiref.simple_server import WSGIServer, make_server
 
+import equations
 import matrix
 import vector
 from calculator import (
@@ -193,12 +194,31 @@ def api_vector(data):
     return {"number": format_exact(result)}
 
 
+def api_equation(data):
+    """Solve a quadratic or cubic equation, or a system of linear equations."""
+    rows = read_matrix(data, "a")
+    try:
+        if data.get("type") == "system":
+            names = ["x", "y", "z", "t"]
+            solutions = [format_exact(number) for number in equations.solve_system(rows)]
+        elif data.get("type") == "polynomial" and len(rows) == 1 and len(rows[0]) in (3, 4):
+            names = ["x\u2081", "x\u2082", "x\u2083"]
+            solve = equations.solve_quadratic if len(rows[0]) == 3 else equations.solve_cubic
+            solutions = [equations.format_solution(number) for number in solve(*rows[0])]
+        else:
+            raise ValueError("Invalid request")
+    except OverflowError:
+        raise ValueError("Number is too large")
+    return {"solutions": list(zip(names, solutions))}
+
+
 API = {
     "/api/calculate": api_calculate,
     "/api/graph": api_graph,
     "/api/table": api_table,
     "/api/matrix": api_matrix,
     "/api/vector": api_vector,
+    "/api/equation": api_equation,
 }
 
 
