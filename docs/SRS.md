@@ -37,7 +37,7 @@ Out of scope for this version:
 - Storing history between sessions, or saving results to a file or database.
 - User accounts, login, or personal data of any kind.
 - Complex numbers, matrices and equation solving.
-- Variables in expressions, except `x` in a graph.
+- Variables in expressions, except `x` in a graph or a table.
 
 ### 1.3 Definitions and abbreviations
 
@@ -104,6 +104,7 @@ Because the core logic is separate from the command line, the same operations se
 | F11 | Calculate expressions with several operations and brackets | 2 |
 | F12 | Calculate scientific functions, with angles in degrees or radians | 2 |
 | F13 | Use the web page with calculator keys, the keyboard, a memory and a history, on a computer or a phone | 2 |
+| F15 | Make a table of values of one or two functions of `x` | 2 |
 | F14 | Draw the graph of a function of `x` on the web page | 2 |
 
 ### 2.3 User characteristics
@@ -174,6 +175,7 @@ Notes:
 | FR-27 | The system shall calculate `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `sinh`, `cosh`, `tanh`, `log` (base 10), `ln`, `exp`, `abs`, `cbrt` and the factorial `!`, and shall accept the constants `pi` and `e`: `2 * sin(30) + 5!` returns `121`. | S | Scientific functions |
 | FR-28 | The system shall use degrees at the start, and shall let the user change between degrees and radians for `sin`, `cos`, `tan` and their inverses. | S | Scientific functions |
 | FR-29 | The system shall show a clear error when a function has no result for a number, such as `tan 90`, `log 0`, `asin 2` or `2.5!`. | S | Scientific functions |
+| FR-31 | The web page shall make a table of `f(x)`, and of `g(x)` if the user gives it, from a start to an end with a step, with 200 rows at most. | C | Table mode |
 | FR-30 | The web page shall draw the graph of a function of `x`, such as `sin(x)`, for a range of `x` that the user chooses. Where the function has no value, such as `1 / x` at `x = 0`, the curve shall have a gap. | C | Function graph |
 
 ### 3.3 Command-line behaviour
@@ -266,7 +268,7 @@ quit       = "q" | "Q" ;
 
 ### 5.3 Web interface
 
-The web page looks like a calculator: a screen with the expression and the result or the error, keys for every digit, operator, bracket and function, memory keys, a switch between degrees and radians, and a list of the latest calculations. Under the calculator, the user can draw the graph of a function, zoom, and read the value of any point. The user can press the keys or type on the keyboard. Pressing an operator after a result continues from that result. The page has a light and a dark theme and fits phone screens. The front end is HTML, CSS and JavaScript (`static/`). It sends each expression to the Python back end (`web.py`) as JSON, and the back end does every calculation. It uses the same messages as section 5.2. The address is published in the README once Issue #9 is merged.
+The web page looks like a calculator: a screen with the expression and the result or the error, keys for every digit, operator, bracket and function, memory keys, a switch between degrees and radians, and a list of the latest calculations. A bar at the top changes between the modes of the calculator. In the Graph mode the user can draw a function, zoom, and read the value of any point. In the Table mode the user sees the values of a function in rows. The user can press the keys or type on the keyboard. Pressing an operator after a result continues from that result. The page has a light and a dark theme and fits phone screens. The front end is HTML, CSS and JavaScript (`static/`). It sends each expression to the Python back end (`web.py`) as JSON, and the back end does every calculation. It uses the same messages as section 5.2. The address is published in the README once Issue #9 is merged.
 
 ---
 
@@ -318,6 +320,7 @@ The web page looks like a calculator: a screen with the expression and the resul
 | FR-25 | #9 | the deployment workflow run in the Actions tab |
 | FR-26 | Multi-operation expressions | `tests/test_multi_operations.py` |
 | FR-27, FR-28, FR-29 | Scientific functions | `tests/test_scientific.py`, `tests/test_web.py` |
+| FR-31 | Table mode | `tests/test_table.py`, `tests/test_web.py` |
 | FR-30 | Function graph | `tests/test_graph.py`, `tests/test_web.py` |
 | NFR-02 | #1, #3 | `tests/test_cli.py` (every scenario ends with the calculator still running) |
 | NFR-04 | all | `.github/workflows/ci.yml` (job `test`) |

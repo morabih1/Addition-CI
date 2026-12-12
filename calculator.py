@@ -216,6 +216,8 @@ FUNCTIONS = {
 }
 CONSTANTS = {"pi": math.pi, "e": math.e}
 
+MAX_TABLE_ROWS = 200
+
 # One piece of an expression: a number, a name, an operator or a bracket.
 NAMES = "|".join([*FUNCTIONS, *CONSTANTS, "x"])
 TOKEN = re.compile(rf"\s*(\d+(?:\.\d*)?|\.\d+|(?:{NAMES})\b|[-+*/%^!()])", re.IGNORECASE)
@@ -369,30 +371,53 @@ def evaluate_expression(expression, calc=None):
     return result
 
 
-def graph_points(expression, start, end, calc=None, count=601):
-    """Calculate y for many values of x between start and end, to draw a graph.
+def function_values(expression, xs, calc=None):
+    """Calculate a function of x, such as sin(x), for every x in the list xs.
 
-    y is None where the expression has no value, such as 1 / x at x = 0.
+    The value is None where the function has none, such as 1 / x at x = 0.
     """
     calc = calc or Calculator()
     try:
         tokens = split_tokens(expression)
-        points = []
-        for step in range(count):
-            # 12 digits remove the small errors of computer arithmetic in x.
-            x = float(f"{start + (end - start) * step / (count - 1):.12g}")
+        values = []
+        for x in xs:
             try:
-                y = ExpressionParser(tokens, calc, x).parse()
+                value = ExpressionParser(tokens, calc, x).parse()
             except ValueError as error:
                 if str(error) == "Invalid expression":
                     raise
-                y = None
-            points.append((x, y))
+                value = None
+            values.append(value)
     except RecursionError:
         raise ValueError("Expression is too long")
     except ValueError:
         raise ValueError("Invalid expression. Example: sin(x)")
-    return points
+    return values
+
+
+def tidy(number):
+    """Remove the small errors of computer arithmetic: 0.30000000000000004 -> 0.3."""
+    return float(f"{number:.12g}")
+
+
+def graph_points(expression, start, end, calc=None, count=601):
+    """Return many points (x, y) between start and end, to draw a graph."""
+    xs = [tidy(start + (end - start) * step / (count - 1)) for step in range(count)]
+    return list(zip(xs, function_values(expression, xs, calc)))
+
+
+def function_table(expressions, start, end, step, calc=None):
+    """Return rows [x, f(x), g(x), ...] for x = start, start + step, ... up to end."""
+    if step <= 0:
+        raise ValueError("The step must be above zero")
+    if end < start:
+        raise ValueError("The start must not be after the end")
+    count = math.floor(tidy((end - start) / step)) + 1
+    if count > MAX_TABLE_ROWS:
+        raise ValueError(f"The table can have {MAX_TABLE_ROWS} rows at most")
+    xs = [tidy(start + step * row) for row in range(count)]
+    columns = [function_values(expression, xs, calc) for expression in expressions]
+    return [list(row) for row in zip(xs, *columns)]
 
 
 def main(input_func=input, output=print):

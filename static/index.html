@@ -17,20 +17,30 @@
     })();
   </script>
   <script src="/app.js" defer></script>
+  <script src="/modes.js" defer></script>
   <script src="/graph.js" defer></script>
+  <script src="/table.js" defer></script>
 </head>
 <body>
   <header>
     <h1>Scientific Calculator</h1>
-    <button class="theme" type="button" hidden>Dark mode</button>
+    <div class="settings">
+      <button type="button" class="angle" data-unit="deg" aria-pressed="true" aria-label="Angles in degrees">DEG</button>
+      <button type="button" class="angle" data-unit="rad" aria-pressed="false" aria-label="Angles in radians">RAD</button>
+      <button class="theme" type="button" hidden>Dark mode</button>
+    </div>
   </header>
 
-  <main>
+  <nav aria-label="Modes">
+    <a href="#calculate">Calculate</a>
+    <a href="#graph">Graph</a>
+    <a href="#table">Table</a>
+  </nav>
+
+  <main id="calculate" class="mode">
     <form class="calculator" data-pad="numbers" aria-label="Calculator">
       <div class="screen">
         <div class="status">
-          <button type="button" class="angle" data-unit="deg" aria-pressed="true" aria-label="Angles in degrees">DEG</button>
-          <button type="button" class="angle" data-unit="rad" aria-pressed="false" aria-label="Angles in radians">RAD</button>
           <span class="memory" hidden></span>
         </div>
         <input name="expression" placeholder="2 * sin(30) + 5!" maxlength="100"
@@ -116,24 +126,37 @@
       </div>
       <ul></ul>
     </section>
-
-    <section class="graph" aria-labelledby="graph-title">
-      <h2 id="graph-title">Graph</h2>
-      <form>
-        <label class="function">y = <input name="expression" value="sin(x)" maxlength="100" aria-label="Function of x"
-               autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
-        <label>x from <input name="start" type="number" step="any" required></label>
-        <label>to <input name="end" type="number" step="any" required></label>
-        <button class="draw">Draw</button>
-        <button type="button" data-zoom="0.5">Zoom in</button>
-        <button type="button" data-zoom="2">Zoom out</button>
-      </form>
-      <div class="plot">
-        <canvas role="img"></canvas>
-        <output></output>
-      </div>
-    </section>
   </main>
+
+  <section id="graph" class="mode graph" aria-labelledby="graph-title" hidden>
+    <h2 id="graph-title">Graph of a function</h2>
+    <form>
+      <label class="function">y = <input name="expression" value="sin(x)" maxlength="100" aria-label="Function of x"
+             autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+      <label>x from <input name="start" type="number" step="any" required></label>
+      <label>to <input name="end" type="number" step="any" required></label>
+      <button class="first">Draw</button>
+      <button type="button" class="second" data-zoom="0.5">Zoom in</button>
+      <button type="button" class="second" data-zoom="2">Zoom out</button>
+    </form>
+    <div class="plot">
+      <canvas role="img"></canvas>
+      <output></output>
+    </div>
+  </section>
+
+  <section id="table" class="mode" aria-labelledby="table-title" hidden>
+    <h2 id="table-title">Table of values</h2>
+    <form>
+      <label class="function">f(x) = <input name="f" value="x ^ 2" maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+      <label class="function">g(x) = <input name="g" placeholder="optional" maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <label>start <input name="start" type="number" step="any" value="-5" required></label>
+      <label>end <input name="end" type="number" step="any" value="5" required></label>
+      <label>step <input name="step" type="number" step="any" value="1" required></label>
+      <button class="first">Make table</button>
+    </form>
+    <div class="result" role="status"></div>
+  </section>
 
   <footer>CSCI313 Software Engineering project. <a href="https://github.com/morabih1/Addition-CI">Source code on GitHub</a></footer>
 

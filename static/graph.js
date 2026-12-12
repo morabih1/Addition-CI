@@ -94,7 +94,7 @@
     canvas.width = canvas.clientWidth * scale;
     canvas.height = canvas.clientHeight * scale;
     pen.scale(scale, scale);
-    if (!view) return;
+    if (!view || canvas.clientWidth === 0) return; // nothing to draw, or another mode is open
 
     const style = getComputedStyle(document.documentElement);
     const color = (name) => style.getPropertyValue(name).trim();
@@ -114,22 +114,16 @@
     const start = Number(form.elements.start.value);
     const end = Number(form.elements.end.value);
     try {
-      const response = await fetch("/api/graph", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ expression, start, end, angle: unit }),
-      });
-      const answer = await response.json();
+      const answer = await callApi("/api/graph", { expression, start, end, angle: unit });
       if (request !== latestRequest) return; // a newer graph was asked for
-      if (answer.error) return showMessage(`Error: ${answer.error}`, true);
       if (answer.points.every(([, y]) => y === null)) return showMessage("Error: This function has no values in this range", true);
       points = answer.points;
       view = { left: start, right: end, ...heightOfView() };
       canvas.setAttribute("aria-label", `Graph of y = ${expression} for x from ${start} to ${end}`);
       showMessage("");
       draw();
-    } catch {
-      if (request === latestRequest) showMessage("Cannot reach the server. Check your connection and try again.", true);
+    } catch (error) {
+      if (request === latestRequest) showMessage(error.message, true);
     }
   }
 

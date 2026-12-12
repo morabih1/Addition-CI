@@ -13,6 +13,7 @@ A scientific calculator for the command line and the browser, built for the CSCI
 - Put several operations in one expression, with brackets: `2 * 3 / 2 + 5 - 1` or `2 * (3 + 4)`
 - Scientific functions, with angles in degrees or radians: `2 * sin(30) + 5!`
 - Draws the graph of a function such as `sin(x)` on the website, with zoom
+- Makes a table of values of one or two functions
 - Supports `+`, `-`, `*`, `/`, `%`, `^` and `sqrt`; invalid expressions and invalid calculations show clear errors
 - Keeps a history of the calculations you have made: type **h** to see them
 - Keeps running until you choose **q** to quit
@@ -103,6 +104,7 @@ The front end is HTML, CSS and JavaScript in `static/`. It runs in the browser a
 | --- | --- |
 | `POST /api/calculate` with `{"expression": "sin 30", "angle": "deg"}` | Returns `{"result": "0.5"}`, or `{"error": "..."}` with status 400 |
 | `POST /api/graph` with `{"expression": "x ^ 2", "start": -10, "end": 10}` | Returns the points to draw |
+| `POST /api/table` with `{"f": "x ^ 2", "g": "", "start": 0, "end": 5, "step": 1}` | Returns the rows of the table |
 
 The history of the website is kept in the browser tab (`sessionStorage`), so each visitor has their own.
 
@@ -120,6 +122,8 @@ python -m unittest discover -s tests -v
 | `web.py` | The back end of the website: sends the front end files and answers the calculator API |
 | `static/index.html` | Front end: the structure of the page (HTML) |
 | `static/style.css` | Front end: the design, the themes and the phone layout (CSS) |
+| `static/modes.js` | Front end: changes between the modes, and holds what they share (JavaScript) |
+| `static/table.js` | Front end: the Table mode (JavaScript) |
 | `static/graph.js` | Front end: draws function graphs on a canvas (JavaScript) |
 | `static/app.js` | Front end: the keys, the keyboard, and the calls to the API (JavaScript) |
 | `tests/test_add.py` | Tests for `add` |
@@ -133,6 +137,7 @@ python -m unittest discover -s tests -v
 | `tests/test_multi_operations.py` | Tests for several operations, their order, and brackets |
 | `tests/test_scientific.py` | Tests for the functions, the constants, the angle units and the display |
 | `tests/test_graph.py` | Tests for the points of a graph |
+| `tests/test_table.py` | Tests for the table of values |
 | `tests/test_web.py` | Tests for the website: the front end files and the API |
 | `docs/SRS.md` | Software Requirements Specification for the calculator |
 | `.github/workflows/ci.yml` | GitHub Actions workflow that runs all tests |
