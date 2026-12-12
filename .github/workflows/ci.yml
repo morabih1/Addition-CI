@@ -52,7 +52,7 @@ jobs:
 
       - name: Upload the files to PythonAnywhere
         run: |
-          for file in calculator.py web.py page.html; do
+          for file in calculator.py web.py static/index.html static/style.css static/app.js; do
             curl --fail --silent --show-error \
               --header "Authorization: Token $TOKEN" \
               --form "content=@$file" \
@@ -68,4 +68,5 @@ jobs:
       - name: Check that the live page works
         run: |
           curl --fail --silent --show-error --retry 5 --retry-all-errors \
-            --data-urlencode "expression=2 + 3" "https://$SITE/" | grep "2 + 3 = <strong>5</strong>"
+            --json '{"expression": "2 * 3 / 2 + 5 - 1"}' "https://$SITE/api/calculate" | grep '"result": "7"'
+          curl --fail --silent --show-error "https://$SITE/" | grep "<title>Simple Calculator</title>"

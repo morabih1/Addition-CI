@@ -1,16 +1,15 @@
-"""Tests for the calculator web page (issue #8).
+"""Tests for the calculator website: the front end files and the API.
 
 A real server runs on a free port, and each test visits it like a browser would.
 """
+import json
 import threading
 import unittest
-from http.cookiejar import CookieJar
 from urllib.error import HTTPError
-from urllib.parse import urlencode
-from urllib.request import HTTPCookieProcessor, build_opener
+from urllib.request import Request, urlopen
 from wsgiref.simple_server import WSGIRequestHandler, make_server
 
-from web import MAX_HISTORY, ThreadingServer, application
+from web import ThreadingServer, application
 
 
 class QuietHandler(WSGIRequestHandler):
@@ -18,24 +17,7 @@ class QuietHandler(WSGIRequestHandler):
         """Do not print every request while the tests run."""
 
 
-class Visitor:
-    """A small fake browser that remembers its own cookies."""
-
-    def __init__(self, address):
-        self.address = address
-        self.opener = build_opener(HTTPCookieProcessor(CookieJar()))
-
-    def get(self, path="/"):
-        with self.opener.open(self.address + path, timeout=5) as response:
-            return response.read().decode("utf-8")
-
-    def post(self, path="/", **form):
-        data = urlencode(form).encode("utf-8")
-        with self.opener.open(self.address + path, data=data, timeout=5) as response:
-            return response.read().decode("utf-8")
-
-
-class TestWebPage(unittest.TestCase):
+class TestWebsite(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.server = make_server("127.0.0.1", 0, application, ThreadingServer, QuietHandler)
@@ -47,29 +29,39 @@ class TestWebPage(unittest.TestCase):
         cls.server.shutdown()
         cls.server.server_close()
 
-    def setUp(self):
-        self.visitor = Visitor(self.address)
+    def send(self, method, path, body=None):
+        """Send one request. Return the status, the content type and the text."""
+        request = Request(self.address + path, data=body, method=method)
+        try:
+            response = urlopen(request, timeout=5)
+        except HTTPError as error:
+            response = error
+        with response:
+            return response.status, response.headers["Content-Type"], response.read().decode("utf-8")
 
     def calculate(self, expression):
-        """Send the form and return the page as text."""
-        return self.visitor.post(expression=expression)
+        """Ask the API to calculate. Return the status and the answer."""
+        body = json.dumps({"expression": expression}).encode("utf-8")
+        status, _, text = self.send("POST", "/api/calculate", body)
+        return status, json.loads(text)
 
-    def test_page_opens(self):
-        page = self.visitor.get()
-        self.assertIn("Simple Calculator", page)
-        self.assertIn("No calculations yet.", page)
+    def test_front_end_files(self):
+        files = {
+            "/": ("text/html", "Simple Calculator"),
+            "/style.css": ("text/css", ".calculator"),
+            "/app.js": ("text/javascript", "/api/calculate"),
+        }
+        for path, (content_type, text) in files.items():
+            with self.subTest(path=path):
+                status, sent_type, content = self.send("GET", path)
+                self.assertEqual(status, 200)
+                self.assertIn(content_type, sent_type)
+                self.assertIn(text, content)
 
-    def test_unknown_page_is_not_found(self):
-        with self.assertRaises(HTTPError) as caught:
-            self.visitor.get("/missing")
-        self.assertEqual(caught.exception.code, 404)
-        caught.exception.close()
-
-    def test_too_large_form_is_refused(self):
-        with self.assertRaises(HTTPError) as caught:
-            self.calculate("1" * 3000)
-        self.assertEqual(caught.exception.code, 400)
-        caught.exception.close()
+    def test_other_files_cannot_be_downloaded(self):
+        for path in ("/missing", "/web.py", "/static/../web.py", "/%2e%2e/web.py"):
+            with self.subTest(path=path):
+                self.assertEqual(self.send("GET", path)[0], 404)
 
     def test_every_operation(self):
         cases = {
@@ -80,50 +72,32 @@ class TestWebPage(unittest.TestCase):
             "10 % 3": "1",
             "2 ^ 3": "8",
             "sqrt 9": "3",
+            "2 * 3 / 2 + 5 - 1": "7",
+            "2 * (3 + 4)": "14",
         }
-        for expression, answer in cases.items():
+        for expression, result in cases.items():
             with self.subTest(expression=expression):
-                self.assertIn(f"{expression} = <strong>{answer}</strong>", self.calculate(expression))
+                status, answer = self.calculate(expression)
+                self.assertEqual((status, answer), (200, {"result": result}))
 
-    def test_errors_are_shown(self):
+    def test_errors(self):
         cases = {
             "4 / 0": "Cannot divide by zero",
             "sqrt -1": "Cannot calculate square root of a negative number",
-            "hello": "Invalid expression",
-            "": "Invalid expression",
-            "1" * 60 + " + 1": "Expression is too long",
+            "hello": "Invalid expression. Example: 2 + 3",
+            "": "Invalid expression. Example: 2 + 3",
+            "1" * 120 + " + 1": "Expression is too long",
+            "1" * 3000: "Expression is too long",
         }
         for expression, message in cases.items():
-            with self.subTest(expression=expression):
-                self.assertIn(f"Error: {message}", self.calculate(expression))
+            with self.subTest(expression=expression[:20]):
+                self.assertEqual(self.calculate(expression), (400, {"error": message}))
 
-    def test_history_is_kept_without_failed_expressions(self):
-        self.calculate("2 + 3")
-        self.calculate("4 / 0")
-        page = self.visitor.get()
-        self.assertIn("<li>2 + 3 = 5</li>", page)
-        self.assertNotIn("4 / 0", page)
-
-    def test_history_keeps_only_the_latest(self):
-        for number in range(MAX_HISTORY + 1):
-            self.calculate(f"{number} + 100")
-        page = self.visitor.get()
-        self.assertEqual(page.count("<li>"), MAX_HISTORY)
-        self.assertNotIn("<li>0 + 100 = 100</li>", page)
-
-    def test_clear_history(self):
-        self.calculate("2 + 3")
-        page = self.visitor.post("/clear")
-        self.assertNotIn("2 + 3 = 5", page)
-        self.assertNotIn("2 + 3 = 5", self.visitor.get())
-
-    def test_visitors_do_not_share_history(self):
-        self.calculate("2 + 3")
-        other_page = Visitor(self.address).get()
-        self.assertNotIn("2 + 3 = 5", other_page)
-
-    def test_html_in_input_is_escaped(self):
-        self.assertNotIn("<script>", self.calculate("<script>alert(1)</script>"))
+    def test_wrong_requests_are_refused(self):
+        for body in (b"not json", b"[]", b"{}", b'{"expression": 5}', b"\xff"):
+            with self.subTest(body=body):
+                status, _, text = self.send("POST", "/api/calculate", body)
+                self.assertEqual((status, json.loads(text)), (400, {"error": "Invalid request"}))
 
 
 if __name__ == "__main__":

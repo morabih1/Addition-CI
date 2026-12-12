@@ -247,7 +247,7 @@ quit       = "q" | "Q" ;
 
 ### 5.3 Web interface
 
-The web page offers one text field for the expression, one button to evaluate, and one area for the result or the error. It uses the same messages as section 5.2. The address is published in the README once Issue #9 is merged.
+The web page looks like a calculator: a screen with the expression and the result or the error, keys for every digit, operator and bracket, and a list of the latest calculations. The user can press the keys or type on the keyboard. Pressing an operator after a result continues from that result. The page has a light and a dark theme and fits phone screens. The front end is HTML, CSS and JavaScript (`static/`). It sends each expression to the Python back end (`web.py`) as JSON, and the back end does every calculation. It uses the same messages as section 5.2. The address is published in the README once Issue #9 is merged.
 
 ---
 
