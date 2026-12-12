@@ -19,6 +19,7 @@ A scientific and engineering calculator for the command line and the browser, bu
 - Calculates with matrices: add, subtract, multiply, determinant, inverse, transpose and rank
 - Calculates with vectors: add, subtract, dot product, cross product, magnitude, unit vector and angle
 - Solves quadratic and cubic equations, and systems of up to 4 linear equations
+- Can be installed as an app on a phone or a computer
 - Supports `+`, `-`, `*`, `/`, `%`, `^` and `sqrt`; invalid expressions and invalid calculations show clear errors
 - Keeps a history of the calculations you have made: type **h** to see them
 - Keeps running until you choose **q** to quit
@@ -101,6 +102,10 @@ Then open http://127.0.0.1:8000 in a browser.
 
 Click a calculation in the history to use it again.
 
+### Install it as an app
+
+Open the live website. On Android choose **Install app** or **Add to Home screen** in the menu of Chrome. On an iPhone use **Share**, then **Add to Home Screen** in Safari. On a computer use the install button in the address bar. The app opens without a connection, but calculations need one.
+
 ### Front end and back end
 
 The front end is HTML, CSS and JavaScript in `static/`. It runs in the browser and shows the calculator. The back end is Python in `web.py`. It does every calculation with the same `evaluate_expression()` as the command line. They talk in JSON:
@@ -134,6 +139,7 @@ python -m unittest discover -s tests -v
 | `static/index.html` | Front end: the structure of the page (HTML) |
 | `static/style.css` | Front end: the design, the themes and the phone layout (CSS) |
 | `static/modes.js` | Front end: changes between the modes, and holds what they share (JavaScript) |
+| `static/manifest.webmanifest`, `static/sw.js` | Make the website installable as an app |
 | `static/equation.js` | Front end: the Equation mode (JavaScript) |
 | `static/vector.js` | Front end: the Vector mode (JavaScript) |
 | `static/matrix.js` | Front end: the Matrix mode (JavaScript) |

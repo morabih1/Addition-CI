@@ -104,6 +104,7 @@ Because the core logic is separate from the command line, the same operations se
 | F11 | Calculate expressions with several operations and brackets | 2 |
 | F12 | Calculate scientific functions, with angles in degrees or radians | 2 |
 | F13 | Use the web page with calculator keys, the keyboard, a memory and a history, on a computer or a phone | 2 |
+| F19 | Install the website as an app on a phone or a computer | 2 |
 | F18 | Solve quadratic and cubic equations, and systems of linear equations | 2 |
 | F17 | Calculate with vectors in 2 or 3 dimensions | 2 |
 | F16 | Calculate with matrices up to 4 x 4 | 2 |
@@ -178,6 +179,7 @@ Notes:
 | FR-27 | The system shall calculate `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `sinh`, `cosh`, `tanh`, `log` (base 10), `ln`, `exp`, `abs`, `cbrt` and the factorial `!`, and shall accept the constants `pi` and `e`: `2 * sin(30) + 5!` returns `121`. | S | Scientific functions |
 | FR-28 | The system shall use degrees at the start, and shall let the user change between degrees and radians for `sin`, `cos`, `tan` and their inverses. | S | Scientific functions |
 | FR-29 | The system shall show a clear error when a function has no result for a number, such as `tan 90`, `log 0`, `asin 2` or `2.5!`. | S | Scientific functions |
+| FR-35 | The user shall be able to install the website as an app. The app shall open without a connection, and shall say that a calculation needs the server. | C | Installable app |
 | FR-34 | The web page shall solve quadratic and cubic equations, with complex solutions, and systems of 2, 3 or 4 linear equations. It shall say when a system has no solution or infinitely many. | C | Equation mode |
 | FR-33 | The web page shall add and subtract two vectors with 2 or 3 components, and shall find their dot product, cross product and angle, and the magnitude and unit vector of a vector. | C | Vector mode |
 | FR-32 | The web page shall add, subtract and multiply two matrices of up to 4 rows and 4 columns, and shall find the determinant, inverse, transpose and rank of a matrix. It shall show a clear error when the sizes do not fit or when there is no inverse. | C | Matrix mode |
@@ -326,6 +328,7 @@ The web page looks like a calculator: a screen with the expression and the resul
 | FR-25 | #9 | the deployment workflow run in the Actions tab |
 | FR-26 | Multi-operation expressions | `tests/test_multi_operations.py` |
 | FR-27, FR-28, FR-29 | Scientific functions | `tests/test_scientific.py`, `tests/test_web.py` |
+| FR-35 | Installable app | `tests/test_web.py`, manual test on a phone |
 | FR-34 | Equation mode | `tests/test_equations.py`, `tests/test_web.py` |
 | FR-33 | Vector mode | `tests/test_vector.py`, `tests/test_web.py` |
 | FR-32 | Matrix mode | `tests/test_matrix.py`, `tests/test_web.py` |

@@ -39,6 +39,8 @@ CONTENT_TYPES = {
     ".html": "text/html; charset=utf-8",
     ".css": "text/css; charset=utf-8",
     ".js": "text/javascript; charset=utf-8",
+    ".webmanifest": "application/manifest+json",
+    ".png": "image/png",
 }
 # Only the files in static/ can be downloaded from the website.
 STATIC = Path(__file__).parent / "static"
