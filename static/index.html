@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An online scientific calculator with trigonometry, logarithms, powers, memory and history.">
+  <meta name="description" content="An online engineering calculator with scientific functions, graphs, tables, matrices, vectors and equations.">
   <title>Scientific Calculator</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317191c'/%3E%3Crect x='8' y='10' width='16' height='4' rx='2' fill='%23f5b90a'/%3E%3Crect x='8' y='18' width='16' height='4' rx='2' fill='%23f5b90a'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/style.css">
@@ -22,6 +22,7 @@
   <script src="/table.js" defer></script>
   <script src="/matrix.js" defer></script>
   <script src="/vector.js" defer></script>
+  <script src="/equation.js" defer></script>
 </head>
 <body>
   <header>
@@ -39,6 +40,7 @@
     <a href="#table">Table</a>
     <a href="#matrix">Matrix</a>
     <a href="#vector">Vector</a>
+    <a href="#equation">Equation</a>
   </nav>
 
   <main id="calculate" class="mode">
@@ -205,6 +207,24 @@
       <button type="button" class="second" data-operation="unit">Unit vector of A</button>
       <button type="button" class="second" data-operation="angle">Angle between A and B</button>
     </div>
+    <div class="result" role="status"></div>
+  </section>
+
+  <section id="equation" class="mode" aria-labelledby="equation-title" hidden>
+    <h2 id="equation-title">Equations</h2>
+    <label class="choice">Solve
+      <select>
+        <option value="quadratic">a quadratic equation</option>
+        <option value="cubic">a cubic equation</option>
+        <option value="system2">2 equations, 2 unknowns</option>
+        <option value="system3">3 equations, 3 unknowns</option>
+        <option value="system4">4 equations, 4 unknowns</option>
+      </select>
+    </label>
+    <form>
+      <div class="equations"></div>
+      <button class="first">Solve</button>
+    </form>
     <div class="result" role="status"></div>
   </section>
 

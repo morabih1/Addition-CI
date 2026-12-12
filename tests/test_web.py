@@ -55,6 +55,7 @@ class TestWebsite(unittest.TestCase):
             "/table.js": ("text/javascript", "/api/table"),
             "/matrix.js": ("text/javascript", "/api/matrix"),
             "/vector.js": ("text/javascript", "/api/vector"),
+            "/equation.js": ("text/javascript", "/api/equation"),
         }
         for path, (content_type, text) in files.items():
             with self.subTest(path=path):
@@ -195,6 +196,24 @@ class TestWebsite(unittest.TestCase):
         for operation, a, b, message in cases:
             with self.subTest(operation=operation, a=a, b=b):
                 self.assertEqual(self.ask("vector", operation=operation, a=a, b=b), (400, {"error": message}))
+
+    def test_equation(self):
+        answer = self.ask("equation", type="polynomial", a=[["1", "-5", "6"]])
+        self.assertEqual(answer, (200, {"solutions": [["x\u2081", "2"], ["x\u2082", "3"]]}))
+        answer = self.ask("equation", type="system", a=[["2", "1", "5"], ["1", "-1", "1"]])
+        self.assertEqual(answer, (200, {"solutions": [["x", "2"], ["y", "1"]]}))
+
+    def test_equation_errors(self):
+        cases = [
+            ("polynomial", [["0", "1", "2"]], "a must not be 0"),
+            ("polynomial", [["1", "2"]], "Invalid request"),
+            ("polynomial", [["1", "10 ^ 200", "1"]], "Number is too large"),
+            ("system", [["1", "1", "2"], ["1", "1", "3"]], "These equations have no solution"),
+            ("riddle", [["1", "2", "3"]], "Invalid request"),
+        ]
+        for kind, a, message in cases:
+            with self.subTest(kind=kind, a=a):
+                self.assertEqual(self.ask("equation", type=kind, a=a), (400, {"error": message}))
 
     def test_wrong_requests_are_refused(self):
         for body in (b"not json", b"[]", b"{}", b'{"expression": 5}', b"\xff",
