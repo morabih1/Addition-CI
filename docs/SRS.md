@@ -25,6 +25,7 @@ In scope:
 
 - A `Calculator` class that performs the arithmetic operations.
 - A command line that reads one expression at a time, prints the result, and keeps running until the user quits.
+- Expressions with several operations and brackets, calculated in the standard order of priority.
 - Clear error messages instead of crashes for bad input.
 - A calculation history that the user can display.
 - A web page that offers the same calculator in a browser, deployed automatically by CI.
@@ -35,14 +36,14 @@ Out of scope for this version:
 - Storing history between sessions, or saving results to a file or database.
 - User accounts, login, or personal data of any kind.
 - Scientific functions beyond the ones listed in section 3 (trigonometry, logarithms, factorials).
-- Multi-operator expressions with precedence, brackets, or variables.
+- Variables in expressions.
 
 ### 1.3 Definitions and abbreviations
 
 | Term | Meaning |
 | --- | --- |
-| Expression | One line the user types, in the form `number operator number`, for example `2 + 3`. |
-| Operand | One of the two numbers in an expression. |
+| Expression | One line the user types, with one or more operations, for example `2 + 3` or `2 * (3 + 4) - 1`. |
+| Operand | A value that an operator works on: a number, a square root, or an expression in brackets. |
 | Operator | One of `+`, `-`, `*`, `/`, `%` (and `^` for power in Phase 2). |
 | History | The list of calculations that succeeded during the current session. |
 | CI | Continuous Integration: GitHub Actions running the test suite on every push and pull request. |
@@ -159,11 +160,12 @@ Notes:
 
 | ID | Requirement | Priority | Source |
 | --- | --- | --- | --- |
-| FR-10 | The system shall accept an expression of the form `number operator number`, with optional spaces before and after the operator, for example `2 + 3`, `10%3`, `  -2 + 5  `. | M | Issue #2 |
-| FR-11 | The system shall accept a sign on either operand and decimal numbers, for example `-2 + 5` and `0.5 * 4`. | M | Issue #2 |
-| FR-12 | The system shall reject any input that does not match that form with `Invalid expression. Example: 2 + 3`, and shall keep running. | M | Issue #2 |
+| FR-10 | The system shall accept an expression with one or more operations, brackets and `sqrt`, following the grammar in section 5.1, with optional spaces, for example `2 + 3`, `10%3`, `2 * 3 / 2 + 5 - 1`, `(2 + 3) * 4`. | M | Issue #2 |
+| FR-11 | The system shall accept a sign on any operand and decimal numbers, for example `-2 + 5` and `0.5 * 4`. | M | Issue #2 |
+| FR-12 | The system shall reject any input that does not match that grammar with `Invalid expression. Example: 2 + 3`, and shall keep running. | M | Issue #2 |
 | FR-13 | The system shall reject operands that are not numbers, such as `nan` or `inf`, as invalid expressions. | M | Issue #3 |
 | FR-14 | The system shall reject a result that overflows to infinity with `Number is too large`. | M | Issue #3 |
+| FR-26 | The system shall calculate brackets first, then `sqrt`, then `^` (from right to left), then `*`, `/` and `%` (from left to right), then `+` and `-` (from left to right): `2 * 3 / 2 + 5 - 1` returns `7`. A sign belongs to the value after it, so `-2 ^ 2` returns `4`. | S | Multi-operation expressions |
 
 ### 3.3 Command-line behaviour
 
@@ -222,9 +224,11 @@ Input grammar:
 
 ```
 line       = expression | history | quit ;
-expression = number , operator , number ;
-number     = [ "+" | "-" ] , digit , { digit } , [ "." , { digit } ] ;
-operator   = "+" | "-" | "*" | "/" | "%" ;
+expression = term , { ( "+" | "-" ) , term } ;
+term       = power , { ( "*" | "/" | "%" ) , power } ;
+power      = operand , [ "^" , power ] ;
+operand    = [ "+" | "-" ] , ( number | "sqrt" , operand | "(" , expression , ")" ) ;
+number     = digit , { digit } , [ "." , { digit } ] | "." , digit , { digit } ;
 history    = "h" | "H" ;
 quit       = "q" | "Q" ;
 ```
@@ -233,7 +237,8 @@ quit       = "q" | "Q" ;
 
 | Situation | Message | Requirement |
 | --- | --- | --- |
-| Input does not match the grammar | `Invalid expression. Example: 2 + 3` | FR-12 |
+| Input does not match the grammar | `Invalid expression. Example: 2 + 3` (or `Example: sqrt 9` when it starts with `sqrt`) | FR-12 |
+| Too many brackets inside each other | `Expression is too long` | FR-12 |
 | Division by zero | `Cannot divide by zero` | FR-05 |
 | Modulo by zero | `Cannot divide by zero` | FR-07 |
 | Result overflows to infinity | `Number is too large` | FR-14 |
@@ -322,4 +327,4 @@ python -m unittest discover -s tests -v
 | 1 | The exact input form and error wording for power and square root are fixed in the pull requests for Issues #5 and #6. | Power and square root owner |
 | 2 | The web page has to keep the same error messages as the command line; the page's test is added with the page. | Web page owner |
 | 3 | A future version could keep the history between sessions by writing it to a file. It is out of scope now. | Whole team |
-| 4 | Scientific notation (`1e5`), brackets and multi-operator expressions with precedence are out of scope; a future version could add them with a proper parser. | Whole team |
+| 4 | Scientific notation (`1e5`) is out of scope; a future version could add it. | Whole team |
