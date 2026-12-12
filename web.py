@@ -4,13 +4,13 @@ Run this file, then open http://127.0.0.1:8000 in a browser:
 
     python web.py
 """
-import os
 from html import escape
 from http.cookies import CookieError, SimpleCookie
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from socketserver import ThreadingMixIn
 from string import Template
 from urllib.parse import parse_qs, quote, unquote
+from wsgiref.simple_server import WSGIServer, make_server
 
 from calculator import Calculator, evaluate_expression, format_number
 
@@ -63,61 +63,62 @@ def render_page(history, expression="", message=""):
     )
 
 
-class CalculatorPage(BaseHTTPRequestHandler):
-    """Answers the browser's requests."""
+def application(environ, start_response):
+    """Answer one request from the browser.
 
-    timeout = 10  # seconds to wait for a slow browser
+    This is a WSGI function: the standard way for any Python web server, on this
+    computer or on PythonAnywhere, to call a Python web page (issue #9).
+    """
 
-    def do_GET(self):
-        """Show the page."""
-        if self.path != "/":
-            self.send_error(404)
-            return
-        calc = load_history(self.headers.get("Cookie", ""))
-        self.send_page(render_page(calc.history))
+    def send(status, page, cookie=None):
+        """Send the HTML, and the history cookie if there is one."""
+        content = page.encode("utf-8")
+        headers = [
+            ("Content-Type", "text/html; charset=utf-8"),
+            ("Content-Length", str(len(content))),
+        ]
+        if cookie is not None:
+            headers.append(("Set-Cookie", cookie))
+        start_response(status, headers)
+        return [content]
 
-    def do_POST(self):
-        """Calculate the expression from the form, or clear the history."""
-        length = self.headers.get("Content-Length", "")
+    method = environ["REQUEST_METHOD"]
+    path = environ.get("PATH_INFO") or "/"
+    calc = load_history(environ.get("HTTP_COOKIE", ""))
+
+    if method == "GET" and path == "/":
+        return send("200 OK", render_page(calc.history))
+
+    if method == "POST" and path == "/clear":
+        return send("200 OK", render_page([]), history_cookie([]))
+
+    if method == "POST" and path == "/":
+        length = environ.get("CONTENT_LENGTH") or ""
         if not length.isdecimal() or int(length) > MAX_FORM_BYTES:
-            self.send_error(400)
-            return
-        body = self.rfile.read(int(length)).decode("utf-8", errors="replace")
-
-        if self.path == "/clear":
-            self.send_page(render_page([]), history_cookie([]))
-            return
-        if self.path != "/":
-            self.send_error(404)
-            return
-
-        calc = load_history(self.headers.get("Cookie", ""))
+            return send("400 Bad Request", "Bad request")
+        body = environ["wsgi.input"].read(int(length)).decode("utf-8", errors="replace")
         expression = parse_qs(body).get("expression", [""])[0].strip()
         try:
             answer = format_number(calculate(expression, calc))
             message = f'<p class="result">{escape(expression)} = <strong>{answer}</strong></p>'
         except ValueError as error:
             message = f'<p class="error">Error: {escape(str(error))}</p>'
-        self.send_page(render_page(calc.history, expression, message), history_cookie(calc.history))
+        page = render_page(calc.history, expression, message)
+        return send("200 OK", page, history_cookie(calc.history))
 
-    def send_page(self, page, cookie=None):
-        """Send the HTML, and the history cookie if there is one."""
-        content = page.encode("utf-8")
-        self.send_response(200)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
-        self.send_header("Content-Length", str(len(content)))
-        if cookie is not None:
-            self.send_header("Set-Cookie", cookie)
-        self.end_headers()
-        self.wfile.write(content)
+    return send("404 Not Found", "Page not found")
+
+
+class ThreadingServer(ThreadingMixIn, WSGIServer):
+    """A local web server that can answer several browsers at once."""
+
+    daemon_threads = True
 
 
 def main():
-    """Start the web server. A hosting service sets HOST and PORT itself."""
-    host = os.environ.get("HOST", "127.0.0.1")
-    port = int(os.environ.get("PORT", "8000"))
-    print(f"Calculator page: http://{host}:{port} (Ctrl+C to stop)", flush=True)
-    ThreadingHTTPServer((host, port), CalculatorPage).serve_forever()
+    """Start the web server on this computer."""
+    print("Calculator page: http://127.0.0.1:8000 (Ctrl+C to stop)", flush=True)
+    make_server("127.0.0.1", 8000, application, ThreadingServer).serve_forever()
 
 
 if __name__ == "__main__":

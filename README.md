@@ -4,6 +4,8 @@
 
 A simple calculator for the command line and the browser, built for the CSCI313 Software Engineering project (Phases 1 and 2).
 
+**Live website:** https://amrrabie.pythonanywhere.com
+
 ## Features
 
 - A `Calculator` class with `add()`, `subtract()`, `multiply()`, `divide()`, `modulo()`, `power()` and `square_root()`
@@ -117,12 +119,13 @@ Session, history, and exit:
 
 ## Continuous integration
 
-Every push and every pull request triggers the **Calculator CI** workflow (`.github/workflows/ci.yml`). It has two jobs:
+Every push and every pull request triggers the **Calculator CI** workflow (`.github/workflows/ci.yml`). It has three jobs:
 
 1. **test** sets up Python 3.12 and runs all unit tests.
 2. **demo** runs only if `test` passes, and runs the calculator with sample input to show it works end to end.
+3. **deploy** runs only on `main`, after `test` and `demo` pass, and publishes the web page to PythonAnywhere, then checks that the live page works.
 
-Because all tests run again on every change, this also acts as regression testing. A pull request should only be merged when both jobs are green.
+Because all tests run again on every change, this also acts as regression testing. A pull request should only be merged when `test` and `demo` are green.
 
 ## Team workflow
 
