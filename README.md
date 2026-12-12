@@ -68,6 +68,35 @@ python -m unittest discover -s tests -v
 
 The [Software Requirements Specification](docs/SRS.md) describes what the calculator must do, the requirements of each feature (FR-01 to FR-25), and the traceability between the requirements, the issues and the tests.
 
+### UML diagrams
+
+Editable Draw.io sources and PNG previews are stored in [`docs/uml/`](docs/uml/).
+Square root reflects the implementation in [PR #24](https://github.com/morabih1/Addition-CI/pull/24), which is pending merge.
+
+#### Use-case diagram
+
+[Edit in Draw.io](docs/uml/use-case.drawio)
+
+![Calculator use-case diagram](docs/uml/use-case.png)
+
+#### Sequence diagram
+
+[Edit both pages in Draw.io](docs/uml/sequence.drawio)
+
+Expression evaluation:
+
+![Expression evaluation sequence](docs/uml/sequence.png)
+
+Session, history, and exit:
+
+![Session and history sequence](docs/uml/sequence-history.png)
+
+#### Class diagram
+
+[Edit in Draw.io](docs/uml/class.drawio)
+
+![Calculator class and module structure](docs/uml/class.png)
+
 ## Continuous integration
 
 Every push and every pull request triggers the **Calculator CI** workflow (`.github/workflows/ci.yml`). It has two jobs:

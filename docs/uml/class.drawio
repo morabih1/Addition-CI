@@ -1,3 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" agent="Codex" pages="2">
   <diagram id="Structure" name="Structure">
     <mxGraphModel dx="1200" dy="1050" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1050" math="0" shadow="0">
@@ -16,39 +17,31 @@
         <mxCell id="5" value="Calculator" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="90" y="180" width="400" height="45" />
         </mxCell>
-        <mxCell id="6" value="+ history: list[tuple[str, number]]&#xa;Initialized as [] in __init__" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;align=left;spacing=12;" vertex="1" parent="1">
+        <mxCell id="6" value="+ history: list[tuple[str, number]]&#10;Initialized as [] in __init__" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;align=left;spacing=12;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="90" y="225" width="400" height="70" />
         </mxCell>
-        <mxCell id="7" value="+ __init__(self)&#xa;− _validate(self, a, b)&#xa;+ add(self, a, b)&#xa;+ subtract(self, a, b)&#xa;+ multiply(self, a, b)&#xa;+ divide(self, a, b)&#xa;+ modulo(self, a, b)&#xa;+ power(self, a, b)&#xa;+ square_root(self, a)  [PR #24]" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;align=left;spacing=12;" vertex="1" parent="1">
+        <mxCell id="7" value="+ __init__(self)&#10;− _validate(self, a, b)&#10;+ add(self, a, b)&#10;+ subtract(self, a, b)&#10;+ multiply(self, a, b)&#10;+ divide(self, a, b)&#10;+ modulo(self, a, b)&#10;+ power(self, a, b)&#10;+ square_root(self, a)  [PR #24]" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;align=left;spacing=12;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="90" y="295" width="400" height="295" />
         </mxCell>
-        <mxCell id="8" value="«module functions»&#xa;calculator.py" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fontStyle=1;fillColor=#ecfdf5;" vertex="1" parent="1">
+        <mxCell id="8" value="«module functions»&#10;calculator.py" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fontStyle=1;fillColor=#ecfdf5;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="700" y="180" width="410" height="65" />
         </mxCell>
-        <mxCell id="9" value="main(input_func=input, output=print)&#xa;evaluate_expression(expression, calc=None)&#xa;format_number(value)&#xa;format_history(history)" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;align=left;spacing=12;fillColor=#ecfdf5;" vertex="1" parent="1">
+        <mxCell id="9" value="main(input_func=input, output=print)&#10;evaluate_expression(expression, calc=None)&#10;format_number(value)&#10;format_history(history)" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;align=left;spacing=12;fillColor=#ecfdf5;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="700" y="245" width="410" height="165" />
         </mxCell>
-        <mxCell id="10" value="«use»&#xa;creates / invokes / accesses history" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;dashed=1;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="8" target="5">
+        <mxCell id="10" value="«use»&#10;creates / invokes / accesses history" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;dashed=1;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="8" target="5">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="11" value="main owns the session Calculator reference.&#xa;evaluate_expression parses, dispatches, validates&#xa;the result, and appends (expression.strip(), result).&#xa;Direct arithmetic method calls do not record history.&#xa;format_history calls format_number." style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;shape=note;fillColor=#fffbeb;align=left;spacing=12;" vertex="1" parent="1">
+        <mxCell id="11" value="main owns the session Calculator reference.&#10;evaluate_expression parses, dispatches, validates&#10;the result, and appends (expression.strip(), result).&#10;Direct arithmetic method calls do not record history.&#10;format_history calls format_number." style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;shape=note;fillColor=#fffbeb;align=left;spacing=12;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="670" y="475" width="450" height="160" />
         </mxCell>
-        <mxCell id="12" value="Imported modules: re (fullmatch), math (sqrt, isfinite).&#xa;No inheritance or separate parser/history classes.&#xa;Signatures reflect source; displayed types are descriptive, not source annotations." style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;shape=note;fillColor=#fffbeb;align=left;spacing=12;" vertex="1" parent="1">
+        <mxCell id="12" value="Imported modules: re (fullmatch), math (sqrt, isfinite).&#10;No inheritance or separate parser/history classes.&#10;Signatures reflect source; displayed types are descriptive, not source annotations." style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;shape=note;fillColor=#fffbeb;align=left;spacing=12;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="85" y="665" width="1025" height="85" />
         </mxCell>
-        <mxCell id="13" value="Error responsibilities&#xa;Calculator: numeric type checks → TypeError; divide/modulo by zero and negative sqrt → ValueError.&#xa;power uses a ** b; evaluate_expression translates binary ZeroDivisionError / OverflowError to ValueError,&#xa;and rejects complex or non-finite results. Invalid syntax also raises ValueError.&#xa;main catches ValueError, prints the error, and continues; it does not catch TypeError.&#xa;The module entry-point catches KeyboardInterrupt / EOFError and prints Goodbye." style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;shape=note;fillColor=#fff1f2;align=left;spacing=12;" vertex="1" parent="1">
+        <mxCell id="13" value="Error responsibilities&#10;Calculator: numeric type checks → TypeError; divide/modulo by zero and negative sqrt → ValueError.&#10;power uses a ** b; evaluate_expression translates binary ZeroDivisionError / OverflowError to ValueError,&#10;and rejects complex or non-finite results. Invalid syntax also raises ValueError.&#10;main catches ValueError, prints the error, and continues; it does not catch TypeError.&#10;The module entry-point catches KeyboardInterrupt / EOFError and prints Goodbye." style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;shape=note;fillColor=#fff1f2;align=left;spacing=12;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="50" y="825" width="1100" height="170" />
         </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="XhbWzzDVHMjATryjHhtM" name="Page-2">
-    <mxGraphModel dx="794" dy="655" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
-      <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-      </root>
-    </mxGraphModel>
-  </diagram>
-</mxfile>
+  </mxfile>
