@@ -17,11 +17,21 @@ from pathlib import Path
 from socketserver import ThreadingMixIn
 from wsgiref.simple_server import WSGIServer, make_server
 
-from calculator import Calculator, evaluate_expression, format_number, function_table, graph_points
+import matrix
+from calculator import (
+    Calculator,
+    evaluate_expression,
+    format_exact,
+    format_number,
+    function_table,
+    graph_points,
+    read_number,
+)
 
 MAX_EXPRESSION_LENGTH = 100
 MAX_BODY_BYTES = 4000
 MAX_X = 1_000_000
+MAX_MATRIX_SIZE = 4
 
 CONTENT_TYPES = {
     ".html": "text/html; charset=utf-8",
@@ -78,6 +88,27 @@ def read_x(data, name):
     return number
 
 
+def read_matrix(data, name):
+    """Return a matrix. Each box can hold an expression, such as 1/2."""
+    rows = data.get(name)
+    if not isinstance(rows, list) or not 1 <= len(rows) <= MAX_MATRIX_SIZE:
+        raise ValueError("Invalid request")
+    for row in rows:
+        if not isinstance(row, list) or not 1 <= len(row) <= MAX_MATRIX_SIZE + 1 or len(row) != len(rows[0]):
+            raise ValueError("Invalid request")
+        if not all(isinstance(text, str) for text in row):
+            raise ValueError("Invalid request")
+    result = []
+    for r, row in enumerate(rows, start=1):
+        result.append([])
+        for c, text in enumerate(row, start=1):
+            try:
+                result[-1].append(read_number(text))
+            except ValueError as error:
+                raise ValueError(f"{name.upper()}, row {r}, column {c}: {error}")
+    return result
+
+
 # The API: one function for each mode of the calculator.
 
 def api_calculate(data):
@@ -104,10 +135,32 @@ def api_table(data):
     return {"rows": [[None if value is None else format_number(value) for value in row] for row in rows]}
 
 
+def api_matrix(data):
+    """Do one matrix operation. The result is a matrix or a number."""
+    two_matrices = {"add": matrix.add, "subtract": matrix.subtract, "multiply": matrix.multiply}
+    one_matrix = {
+        "transpose": matrix.transpose,
+        "inverse": matrix.inverse,
+        "determinant": matrix.determinant,
+        "rank": matrix.rank,
+    }
+    operation = str(data.get("operation"))
+    if operation in two_matrices:
+        result = two_matrices[operation](read_matrix(data, "a"), read_matrix(data, "b"))
+    elif operation in one_matrix:
+        result = one_matrix[operation](read_matrix(data, "a"))
+    else:
+        raise ValueError("Invalid request")
+    if isinstance(result, list):
+        return {"matrix": [[format_exact(number) for number in row] for row in result]}
+    return {"number": format_exact(result)}
+
+
 API = {
     "/api/calculate": api_calculate,
     "/api/graph": api_graph,
     "/api/table": api_table,
+    "/api/matrix": api_matrix,
 }
 
 

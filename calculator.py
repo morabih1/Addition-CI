@@ -6,8 +6,9 @@ Run this file to use the calculator from the command line:
 
     python calculator.py
 """
-import re
 import math
+import re
+from fractions import Fraction
 
 
 class Calculator:
@@ -398,6 +399,29 @@ def function_values(expression, xs, calc=None):
 def tidy(number):
     """Remove the small errors of computer arithmetic: 0.30000000000000004 -> 0.3."""
     return float(f"{number:.12g}")
+
+
+def exact(number):
+    """Return the fraction a float stands for: 0.1 -> 1/10 and 0.3333333333333333 -> 1/3.
+
+    Matrices and equations use fractions, because floats have small errors that
+    can turn a zero determinant into 0.0000000000000001.
+    """
+    simple = Fraction(number).limit_denominator(10000)
+    return simple if float(simple) == number else Fraction(str(number))
+
+
+def read_number(text):
+    """Return the exact value of a box the user filled, such as 3, 1/2 or sqrt 2. Empty is 0."""
+    return exact(evaluate_expression(text)) if text.strip() else Fraction(0)
+
+
+def format_exact(number):
+    """Show a fraction the way the calculator shows every result."""
+    try:
+        return format_number(float(number))
+    except OverflowError:
+        raise ValueError("Number is too large")
 
 
 def graph_points(expression, start, end, calc=None, count=601):

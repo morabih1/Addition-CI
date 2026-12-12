@@ -42,6 +42,38 @@ function element(tag, text = "", className = "") {
   return made;
 }
 
+function makeGrid(rows, columns, name, old = []) {
+  // Make a grid of number boxes, and keep the numbers of the old grid.
+  const grid = element("div", "", "grid");
+  grid.style.setProperty("--columns", columns);
+  for (let row = 0; row < rows; row++) {
+    for (let column = 0; column < columns; column++) {
+      const box = element("input");
+      box.value = old[row]?.[column] ?? "";
+      box.placeholder = "0";
+      box.maxLength = 30;
+      box.autocomplete = "off";
+      box.setAttribute("aria-label", `${name}, row ${row + 1}, column ${column + 1}`);
+      grid.append(box);
+    }
+  }
+  return grid;
+}
+
+function readGrid(grid) {
+  // Return the text of the boxes as a list of rows.
+  const columns = Number(grid.style.getPropertyValue("--columns"));
+  const texts = [...grid.children].map((box) => box.value);
+  return Array.from({ length: texts.length / columns }, (_, row) => texts.slice(row * columns, (row + 1) * columns));
+}
+
+function bigNumber(name, value) {
+  // Show a result such as det A = -2.
+  const line = element("p", `${name} = `, "big");
+  line.append(element("strong", value));
+  return line;
+}
+
 async function showResult(box, task) {
   // Run a task that returns HTML elements, and show them or the error in the box.
   box.setAttribute("aria-busy", "true");
