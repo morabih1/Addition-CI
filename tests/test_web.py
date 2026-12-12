@@ -54,6 +54,7 @@ class TestWebsite(unittest.TestCase):
             "/graph.js": ("text/javascript", "/api/graph"),
             "/table.js": ("text/javascript", "/api/table"),
             "/matrix.js": ("text/javascript", "/api/matrix"),
+            "/vector.js": ("text/javascript", "/api/vector"),
         }
         for path, (content_type, text) in files.items():
             with self.subTest(path=path):
@@ -168,6 +169,32 @@ class TestWebsite(unittest.TestCase):
         for operation, a, message in cases:
             with self.subTest(operation=operation, a=a):
                 self.assertEqual(self.ask("matrix", operation=operation, a=a), (400, {"error": message}))
+
+    def test_vector(self):
+        cases = {
+            "add": {"vector": ["1", "1"]},
+            "subtract": {"vector": ["1", "-1"]},
+            "dot": {"number": "0"},
+            "magnitude": {"number": "1"},
+            "unit": {"vector": ["1", "0"]},
+            "angle": {"degrees": "90", "radians": "1.5707963267949"},
+        }
+        for operation, expected in cases.items():
+            with self.subTest(operation=operation):
+                answer = self.ask("vector", operation=operation, a=[["1", "0"]], b=[["0", "1"]])
+                self.assertEqual(answer, (200, expected))
+
+    def test_vector_errors(self):
+        cases = [
+            ("cross", [["1", "2"]], [["1", "2"]], "The cross product needs vectors with 3 components"),
+            ("unit", [["0", "0"]], [["1", "2"]], "The zero vector has no direction"),
+            ("dot", [["1", "2"]], [["1", "2", "3"]], "Invalid request"),
+            ("dot", [["1"]], [["1"]], "Invalid request"),
+            ("jump", [["1", "2"]], [["1", "2"]], "Invalid request"),
+        ]
+        for operation, a, b, message in cases:
+            with self.subTest(operation=operation, a=a, b=b):
+                self.assertEqual(self.ask("vector", operation=operation, a=a, b=b), (400, {"error": message}))
 
     def test_wrong_requests_are_refused(self):
         for body in (b"not json", b"[]", b"{}", b'{"expression": 5}', b"\xff",

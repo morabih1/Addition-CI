@@ -162,7 +162,8 @@ section.mode .function input { flex: 1; min-width: 0; width: 100%; }
 .card { background: var(--body); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.2rem 1.2rem; }
 .card h3 { margin: 0 0 .7rem; font-size: 1.05rem; }
 section.mode .card label { display: inline-flex; margin-right: .8rem; }
-.card select { font: inherit; color: inherit; background: var(--desk); border: 1px solid var(--muted); border-radius: 8px; padding: .35rem .5rem; }
+section.mode .choice { margin-bottom: 1rem; }
+section.mode select { font: inherit; color: inherit; background: var(--desk); border: 1px solid var(--muted); border-radius: 8px; padding: .35rem .5rem; }
 .grid { display: grid; grid-template-columns: repeat(var(--columns), 5rem); gap: .5rem; margin-top: .9rem; }
 section.mode .grid input { width: 100%; text-align: center; background: var(--desk); }
 .operations { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; }
