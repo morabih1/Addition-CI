@@ -47,6 +47,7 @@ class Calculator:
         if b == 0:
             raise ValueError("Cannot divide by zero")
         return a % b
+
     def square_root(self, a):
         """Return the square root of a."""
         if type(a) not in (int, float):
@@ -98,6 +99,8 @@ def evaluate_expression(expression, calc=None):
     match = re.fullmatch(pattern, expression)
 
     if not match:
+        if re.match(r"\s*sqrt\b", expression):
+            raise ValueError("Invalid expression. Example: sqrt 9")
         raise ValueError("Invalid expression. Example: 2 + 3")
 
     left, operator, right = match.groups()

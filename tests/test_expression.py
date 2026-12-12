@@ -71,5 +71,13 @@ class TestEvaluateExpression(unittest.TestCase):
     def test_rejects_negative_square_root(self):
         with self.assertRaisesRegex(ValueError, "Cannot calculate square root of a negative number"):
             evaluate_expression("sqrt -4")
+
+    def test_missing_square_root_operand_shows_sqrt_example(self):
+        for expression in ("sqrt", "  sqrt  "):
+            with self.subTest(expression=expression):
+                with self.assertRaisesRegex(ValueError, "Example: sqrt 9"):
+                    evaluate_expression(expression)
+
+
 if __name__ == "__main__":
     unittest.main()
