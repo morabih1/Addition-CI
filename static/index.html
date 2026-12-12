@@ -25,6 +25,7 @@
   <script src="/table.js" defer></script>
   <script src="/matrix.js" defer></script>
   <script src="/vector.js" defer></script>
+  <script src="/base-n.js" defer></script>
   <script src="/equation.js" defer></script>
 </head>
 <body>
@@ -44,6 +45,7 @@
     <a href="#matrix">Matrix</a>
     <a href="#vector">Vector</a>
     <a href="#equation">Equation</a>
+    <a href="#base-n">Base-N</a>
   </nav>
 
   <main id="calculate" class="mode">
@@ -227,6 +229,25 @@
     <form>
       <div class="equations"></div>
       <button class="first">Solve</button>
+    </form>
+    <div class="result" role="status"></div>
+  </section>
+
+  <section id="base-n" class="mode" aria-labelledby="base-title" hidden>
+    <h2 id="base-title">Base-N conversion</h2>
+    <p id="base-help">Enter a signed or unsigned integer without a prefix. For example, FF in hex is 255 in decimal.</p>
+    <form>
+      <label>From
+        <select name="base">
+          <option value="10">Decimal (10)</option>
+          <option value="2">Binary (2)</option>
+          <option value="16">Hexadecimal (16)</option>
+        </select>
+      </label>
+      <label class="function">Integer
+        <input name="value" value="255" aria-describedby="base-help" autocomplete="off" spellcheck="false" required>
+      </label>
+      <button class="first">Convert</button>
     </form>
     <div class="result" role="status"></div>
   </section>
