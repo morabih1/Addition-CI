@@ -165,7 +165,10 @@ class TestWebsite(unittest.TestCase):
         }
         for operation, expected in cases.items():
             with self.subTest(operation=operation):
-                self.assertEqual(self.ask("matrix", operation=operation, a=a, b=b), (200, expected))
+                status, answer = self.ask("matrix", operation=operation, a=a, b=b)
+                steps = answer.pop("steps")
+                self.assertEqual((status, answer), (200, expected))
+                self.assertEqual(bool(steps), operation != "multiply")
 
     def test_matrix_errors(self):
         cases = [
@@ -209,10 +212,16 @@ class TestWebsite(unittest.TestCase):
             with self.subTest(operation=operation, a=a, b=b):
                 self.assertEqual(self.ask("vector", operation=operation, a=a, b=b), (400, {"error": message}))
 
+    def ask_without_steps(self, **request):
+        """Solve an equation, check that the steps were sent, and leave them out."""
+        status, answer = self.ask("equation", **request)
+        self.assertTrue(answer.pop("steps"))
+        return status, answer
+
     def test_equation(self):
-        answer = self.ask("equation", type="polynomial", a=[["1", "-5", "6"]])
+        answer = self.ask_without_steps(type="polynomial", a=[["1", "-5", "6"]])
         self.assertEqual(answer, (200, {"solutions": [["x\u2081", "2"], ["x\u2082", "3"]]}))
-        answer = self.ask("equation", type="system", a=[["2", "1", "5"], ["1", "-1", "1"]])
+        answer = self.ask_without_steps(type="system", a=[["2", "1", "5"], ["1", "-1", "1"]])
         self.assertEqual(answer, (200, {"solutions": [["x", "2"], ["y", "1"]]}))
 
     def test_equation_errors(self):

@@ -54,6 +54,7 @@ Two choices to know:
 | Determinant, inverse, rank, linear systems | Gauss-Jordan elimination in `matrix.reduce_rows()` |
 | Quadratic equations | The quadratic formula, in a form that does not lose digits when one solution is very small |
 | Cubic equations | Halve a range around one solution until it is tiny, divide the cubic by it, then solve the quadratic that is left |
+| Steps of a solution | The same functions that solve also explain: they add each step to a list called `steps`, so the steps always match the result |
 | Graph | Calculate 601 points, then join them. The line is broken where there is no value. |
 
 Computers store decimals with small errors. `0.1 + 0.2` is really `0.30000000000000004`. The calculator handles this in three ways:
@@ -71,15 +72,17 @@ The front end sends a `POST` request with JSON. The answer is JSON with status 2
 | `/api/calculate` | `{"expression": "sin 30", "angle": "deg"}` | `{"result": "0.5"}` |
 | `/api/graph` | `{"expression": "x ^ 2", "start": -10, "end": 10, "angle": "deg"}` | `{"points": [[-10, 100], ...]}`, with `null` where there is no value |
 | `/api/table` | `{"f": "x ^ 2", "g": "", "start": 0, "end": 2, "step": 1, "angle": "deg"}` | `{"rows": [["0", "0"], ["1", "1"], ["2", "4"]]}` |
-| `/api/matrix` | `{"operation": "inverse", "a": [["1", "2"], ["3", "4"]]}` | `{"matrix": [["-2", "1"], ["1.5", "-0.5"]]}` or `{"number": "-2"}` |
+| `/api/matrix` | `{"operation": "inverse", "a": [["1", "2"], ["3", "4"]]}` | `{"matrix": [["-2", "1"], ["1.5", "-0.5"]], "steps": [...]}` or `{"number": "-2", "steps": [...]}` |
 | `/api/vector` | `{"operation": "dot", "a": [["1", "2"]], "b": [["3", "4"]]}` | `{"number": "11"}`, `{"vector": [...]}`, or `{"degrees": "...", "radians": "..."}` |
-| `/api/equation` | `{"type": "polynomial", "a": [["1", "-5", "6"]]}` or `{"type": "system", "a": [...]}` | `{"solutions": [["x\u2081", "2"], ["x\u2082", "3"]]}` |
+| `/api/equation` | `{"type": "polynomial", "a": [["1", "-5", "6"]]}` or `{"type": "system", "a": [...]}` | `{"solutions": [["x₁", "2"], ["x₂", "3"]], "steps": [...]}` |
 
-Operations: `add`, `subtract`, `multiply`, `determinant`, `inverse`, `transpose`, `rank` for matrices, and `add`, `subtract`, `dot`, `cross`, `magnitude`, `unit`, `angle` for vectors.
+Operations: `add`, `subtract`, `multiply`, `determinant`, `inverse`, `transpose`, `rank` for matrices (`determinant`, `inverse` and `rank` also send their steps), and `add`, `subtract`, `dot`, `cross`, `magnitude`, `unit`, `angle` for vectors.
 
 `web.py` is a WSGI application: one function, `application(environ, start_response)`, that any Python web server can call.
 
 Security: the server reads at most 4000 bytes, an expression has at most 100 characters, only the files in `static/` can be downloaded, and the front end shows text with `textContent`, so typed HTML does not run.
+
+A step is `{"text": "Divide row 1 by 2.", "matrix": [...], "split": 2}`. `matrix` is sent only when there is one to show, and `split` is the column where the line is drawn.
 
 ## Front end
 

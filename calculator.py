@@ -424,6 +424,12 @@ def format_exact(number):
         raise ValueError("Number is too large") from None
 
 
+def show_exact(number):
+    """Show a number inside the steps of a solution: 1/3 stays 1/3, not 0.33333333333333."""
+    number = Fraction(number)
+    return str(number) if number.denominator <= 10000 else format_exact(number)
+
+
 def graph_points(expression, start, end, calc=None, count=601):
     """Return many points (x, y) between start and end, to draw a graph."""
     xs = [tidy(start + (end - start) * step / (count - 1)) for step in range(count)]

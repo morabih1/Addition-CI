@@ -20,6 +20,7 @@ A scientific and engineering calculator for the command line and the browser, bu
 - Calculates with vectors: add, subtract, dot product, cross product, magnitude, unit vector and angle
 - Solves quadratic and cubic equations, and systems of up to 4 linear equations
 - Can be installed as an app on a phone or a computer
+- Shows the steps of the solution of equations, determinants and inverses
 - Supports `+`, `-`, `*`, `/`, `%`, `^` and `sqrt`; invalid expressions and invalid calculations show clear errors
 - Keeps a history of the calculations you have made: type **h** to see them
 - Keeps running until you choose **q** to quit
@@ -161,6 +162,7 @@ python -m unittest discover -s tests -v
 | `tests/test_matrix.py` | Tests for the matrix operations |
 | `tests/test_vector.py` | Tests for the vector operations |
 | `tests/test_equations.py` | Tests for the equation solver |
+| `tests/test_steps.py` | Tests for the steps of the solutions |
 | `tests/test_web.py` | Tests for the website: the front end files and the API |
 | `docs/SRS.md` | Software Requirements Specification for the calculator |
 | `docs/` | The documents listed below and the UML diagrams |
@@ -169,7 +171,7 @@ python -m unittest discover -s tests -v
 
 ## Documentation
 
-The [Software Requirements Specification](docs/SRS.md) describes what the calculator must do, the requirements of each feature (FR-01 to FR-36), and the traceability between the requirements, the issues and the tests.
+The [Software Requirements Specification](docs/SRS.md) describes what the calculator must do, the requirements of each feature (FR-01 to FR-37), and the traceability between the requirements, the issues and the tests.
 
 | Document | What it contains |
 | --- | --- |
