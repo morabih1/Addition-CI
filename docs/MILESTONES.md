@@ -45,6 +45,6 @@ The last part of Phase 2 was planned on 12 December. GitHub shows when each pull
 | #35 | Solve equations | morabih1 | #46 |
 | #36 | Check the code style in GitHub Actions | morabih1 | #47 |
 | #37 | Measure test coverage and show it in the README | morabih1 | #48 |
-| #49 | Install the website as an app | morabih1 | `feature/installable-app` |
-| #38 | Update the UML diagrams for the new features | morabih1 | `docs/uml-update` |
-| #50 | Write the technical documentation and the sprint log | morabih1 | `docs/technical-docs` |
+| #49 | Install the website as an app | morabih1 | #51 |
+| #38 | Update the UML diagrams for the new features | morabih1 | #52 |
+| #50 | Write the technical documentation and the sprint log | morabih1 | #53 |
