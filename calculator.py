@@ -48,6 +48,14 @@ class Calculator:
             raise ValueError("Cannot divide by zero")
         return a % b
 
+    def square_root(self, a):
+        """Return the square root of a."""
+        if type(a) not in (int, float):
+            raise TypeError("Operand must be a number")
+        if a < 0:
+            raise ValueError("Cannot calculate square root of a negative number")
+        return math.sqrt(a)
+
     def power(self, a, b):
         """Return a raised to the power of b."""
         self._validate(a, b)
@@ -74,10 +82,25 @@ def format_history(history):
 
 def evaluate_expression(expression, calc=None):
     """Evaluate one expression such as '2 + 3'."""
+    sqrt_match = re.fullmatch(r"\s*sqrt\s+([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*", expression)
+
+    if sqrt_match:
+        a = float(sqrt_match.group(1))
+        calc = calc or Calculator()
+        result = calc.square_root(a)
+
+        if not math.isfinite(result):
+            raise ValueError("Number is too large")
+
+        calc.history.append((expression.strip(), result))
+        return result
+
     pattern = r"\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*([+\-*/%^])\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*"
     match = re.fullmatch(pattern, expression)
 
     if not match:
+        if re.match(r"\s*sqrt\b", expression):
+            raise ValueError("Invalid expression. Example: sqrt 9")
         raise ValueError("Invalid expression. Example: 2 + 3")
 
     left, operator, right = match.groups()
