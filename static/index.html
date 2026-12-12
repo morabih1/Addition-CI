@@ -21,6 +21,7 @@
   <script src="/graph.js" defer></script>
   <script src="/table.js" defer></script>
   <script src="/matrix.js" defer></script>
+  <script src="/vector.js" defer></script>
 </head>
 <body>
   <header>
@@ -37,6 +38,7 @@
     <a href="#graph">Graph</a>
     <a href="#table">Table</a>
     <a href="#matrix">Matrix</a>
+    <a href="#vector">Vector</a>
   </nav>
 
   <main id="calculate" class="mode">
@@ -183,6 +185,25 @@
       <button type="button" class="second" data-operation="inverse">A&#8315;&#185;</button>
       <button type="button" class="second" data-operation="transpose">A&#7488;</button>
       <button type="button" class="second" data-operation="rank">rank A</button>
+    </div>
+    <div class="result" role="status"></div>
+  </section>
+
+  <section id="vector" class="mode" aria-labelledby="vector-title" hidden>
+    <h2 id="vector-title">Vectors</h2>
+    <label class="choice">Components <select><option>2</option><option selected>3</option></select></label>
+    <div class="cards">
+      <div class="card" data-vector="A"><h3>Vector A</h3></div>
+      <div class="card" data-vector="B"><h3>Vector B</h3></div>
+    </div>
+    <div class="operations">
+      <button type="button" class="second" data-operation="add">A + B</button>
+      <button type="button" class="second" data-operation="subtract">A &minus; B</button>
+      <button type="button" class="second" data-operation="dot">A &middot; B</button>
+      <button type="button" class="second" data-operation="cross">A &times; B</button>
+      <button type="button" class="second" data-operation="magnitude">|A|</button>
+      <button type="button" class="second" data-operation="unit">Unit vector of A</button>
+      <button type="button" class="second" data-operation="angle">Angle between A and B</button>
     </div>
     <div class="result" role="status"></div>
   </section>

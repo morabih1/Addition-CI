@@ -18,6 +18,7 @@ from socketserver import ThreadingMixIn
 from wsgiref.simple_server import WSGIServer, make_server
 
 import matrix
+import vector
 from calculator import (
     Calculator,
     evaluate_expression,
@@ -109,6 +110,14 @@ def read_matrix(data, name):
     return result
 
 
+def read_vector(data, name):
+    """Return a vector of 2 or 3 numbers, sent as a matrix with one row."""
+    rows = read_matrix(data, name)
+    if len(rows) != 1 or len(rows[0]) not in (2, 3):
+        raise ValueError("Invalid request")
+    return rows[0]
+
+
 # The API: one function for each mode of the calculator.
 
 def api_calculate(data):
@@ -156,11 +165,40 @@ def api_matrix(data):
     return {"number": format_exact(result)}
 
 
+def api_vector(data):
+    """Do one vector operation. The result is a vector, a number or an angle."""
+    a, b = read_vector(data, "a"), read_vector(data, "b")
+    if len(a) != len(b):
+        raise ValueError("Invalid request")
+    operations = {
+        "add": lambda: vector.add(a, b),
+        "subtract": lambda: vector.subtract(a, b),
+        "dot": lambda: vector.dot(a, b),
+        "cross": lambda: vector.cross(a, b),
+        "magnitude": lambda: vector.magnitude(a),
+        "unit": lambda: vector.unit(a),
+        "angle": lambda: vector.angle(a, b),
+    }
+    operation = str(data.get("operation"))
+    if operation not in operations:
+        raise ValueError("Invalid request")
+    try:
+        result = operations[operation]()
+    except OverflowError:
+        raise ValueError("Number is too large")
+    if operation == "angle":
+        return {"degrees": format_number(math.degrees(result)), "radians": format_number(result)}
+    if isinstance(result, list):
+        return {"vector": [format_exact(number) for number in result]}
+    return {"number": format_exact(result)}
+
+
 API = {
     "/api/calculate": api_calculate,
     "/api/graph": api_graph,
     "/api/table": api_table,
     "/api/matrix": api_matrix,
+    "/api/vector": api_vector,
 }
 
 
