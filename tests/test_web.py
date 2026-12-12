@@ -5,15 +5,15 @@ A real server runs on a free port, and each test visits it like a browser would.
 import threading
 import unittest
 from http.cookiejar import CookieJar
-from http.server import ThreadingHTTPServer
 from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import HTTPCookieProcessor, build_opener
+from wsgiref.simple_server import WSGIRequestHandler, make_server
 
-from web import MAX_HISTORY, CalculatorPage
+from web import MAX_HISTORY, ThreadingServer, application
 
 
-class QuietPage(CalculatorPage):
+class QuietHandler(WSGIRequestHandler):
     def log_message(self, *args):
         """Do not print every request while the tests run."""
 
@@ -38,7 +38,7 @@ class Visitor:
 class TestWebPage(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), QuietPage)
+        cls.server = make_server("127.0.0.1", 0, application, ThreadingServer, QuietHandler)
         cls.address = f"http://127.0.0.1:{cls.server.server_port}"
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()
 
@@ -63,6 +63,12 @@ class TestWebPage(unittest.TestCase):
         with self.assertRaises(HTTPError) as caught:
             self.visitor.get("/missing")
         self.assertEqual(caught.exception.code, 404)
+        caught.exception.close()
+
+    def test_too_large_form_is_refused(self):
+        with self.assertRaises(HTTPError) as caught:
+            self.calculate("1" * 3000)
+        self.assertEqual(caught.exception.code, 400)
         caught.exception.close()
 
     def test_every_operation(self):

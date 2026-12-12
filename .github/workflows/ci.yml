@@ -36,3 +36,36 @@ jobs:
 
       - name: Run the calculator with sample input
         run: printf '2 + 3\n5 - 8\n4 * 0\n10 / 2\n4 / 0\nq\n' | python calculator.py
+
+  deploy:
+    # Publishes the web page, only from main and only after the tests and demo pass (issue #9)
+    needs: [test, demo]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      API: https://www.pythonanywhere.com/api/v0/user/amrrabie
+      SITE: amrrabie.pythonanywhere.com
+      TOKEN: ${{ secrets.PYTHONANYWHERE_TOKEN }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Upload the files to PythonAnywhere
+        run: |
+          for file in calculator.py web.py page.html; do
+            curl --fail --silent --show-error \
+              --header "Authorization: Token $TOKEN" \
+              --form "content=@$file" \
+              "$API/files/path/home/amrrabie/addition-ci/$file"
+          done
+
+      - name: Restart the website
+        run: |
+          curl --fail --silent --show-error --request POST \
+            --header "Authorization: Token $TOKEN" \
+            "$API/webapps/$SITE/reload/"
+
+      - name: Check that the live page works
+        run: |
+          curl --fail --silent --show-error --retry 5 --retry-all-errors \
+            --data-urlencode "expression=2 + 3" "https://$SITE/" | grep "2 + 3 = <strong>5</strong>"
