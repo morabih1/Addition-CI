@@ -50,7 +50,9 @@ class TestWebsite(unittest.TestCase):
             "/": ("text/html", "Scientific Calculator"),
             "/style.css": ("text/css", ".calculator"),
             "/app.js": ("text/javascript", "/api/calculate"),
+            "/modes.js": ("text/javascript", "callApi"),
             "/graph.js": ("text/javascript", "/api/graph"),
+            "/table.js": ("text/javascript", "/api/table"),
         }
         for path, (content_type, text) in files.items():
             with self.subTest(path=path):
@@ -95,19 +97,19 @@ class TestWebsite(unittest.TestCase):
             "hello": "Invalid expression. Example: 2 + 3",
             "": "Invalid expression. Example: 2 + 3",
             "1" * 120 + " + 1": "Expression is too long",
-            "1" * 3000: "Expression is too long",
+            "1" * 5000: "Expression is too long",
         }
         for expression, message in cases.items():
             with self.subTest(expression=expression[:20]):
                 self.assertEqual(self.calculate(expression), (400, {"error": message}))
 
-    def graph(self, **request):
-        """Ask the API for the points of a graph. Return the status and the answer."""
-        status, _, text = self.send("POST", "/api/graph", json.dumps(request).encode("utf-8"))
+    def ask(self, mode, **request):
+        """Send a request to one mode of the API. Return the status and the answer."""
+        status, _, text = self.send("POST", f"/api/{mode}", json.dumps(request).encode("utf-8"))
         return status, json.loads(text)
 
     def test_graph(self):
-        status, answer = self.graph(expression="x ^ 2", start=-10, end=10)
+        status, answer = self.ask("graph", expression="x ^ 2", start=-10, end=10)
         self.assertEqual(status, 200)
         self.assertEqual(answer["points"][0], [-10, 100])
         self.assertEqual(answer["points"][-1], [10, 100])
@@ -125,8 +127,18 @@ class TestWebsite(unittest.TestCase):
         ]
         for expression, start, end, message in cases:
             with self.subTest(expression=expression, start=start, end=end):
-                answer = self.graph(expression=expression, start=start, end=end)
+                answer = self.ask("graph", expression=expression, start=start, end=end)
                 self.assertEqual(answer, (400, {"error": message}))
+
+    def test_table(self):
+        answer = self.ask("table", f="1 / x", g="", start=0, end=1, step=0.5)
+        self.assertEqual(answer, (200, {"rows": [["0", None], ["0.5", "2"], ["1", "1"]]}))
+        _, answer = self.ask("table", f="x", g="x ^ 2", start=3, end=3, step=1)
+        self.assertEqual(answer, {"rows": [["3", "3", "9"]]})
+
+    def test_table_errors(self):
+        status, answer = self.ask("table", f="x", g="", start=0, end=1, step=0)
+        self.assertEqual((status, answer), (400, {"error": "The step must be above zero"}))
 
     def test_wrong_requests_are_refused(self):
         for body in (b"not json", b"[]", b"{}", b'{"expression": 5}', b"\xff",

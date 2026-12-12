@@ -51,13 +51,16 @@ button, input { font: inherit; color: inherit; }
 button { cursor: pointer; border: 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 3px solid #2f7de1; outline-offset: 2px; }
 
-header, footer, main { width: 100%; max-width: 72rem; margin: 0 auto; padding: 1rem 1.25rem; }
+header, footer, nav, .mode { width: 100%; max-width: 72rem; margin: 0 auto; padding: 1rem 1.25rem; }
 header { display: flex; align-items: center; justify-content: space-between; }
 h1 { font-size: 1.125rem; margin: 0; }
 h2 { font-size: 1rem; margin: 0; }
-.theme { background: none; border: 1px solid var(--muted); border-radius: 8px; padding: .5rem .8rem; font-size: .875rem; }
+.settings { display: flex; align-items: center; gap: .3rem; font-size: .875rem; }
+.theme { margin-left: .5rem; background: none; border: 1px solid var(--muted); border-radius: 8px; padding: .5rem .8rem; font-size: .875rem; }
 footer { color: var(--muted); font-size: .875rem; }
 footer a { color: inherit; }
+
+[hidden] { display: none !important; }
 
 main {
   flex: 1;
@@ -80,9 +83,9 @@ main {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
-.status { display: flex; align-items: center; gap: .25rem; font-size: .8rem; }
+.status { display: flex; min-height: 1.4rem; font-size: .8rem; }
 .angle { background: none; color: var(--muted); padding: .3rem .55rem; border-radius: 6px; }
-.angle[aria-pressed="true"] { background: var(--ink); color: var(--screen); font-weight: 700; }
+.angle[aria-pressed="true"] { background: var(--ink); color: var(--desk); font-weight: 700; }
 .memory { margin-left: auto; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .screen:focus-within { border-color: var(--muted); }
 .screen input { width: 100%; background: none; border: 0; padding: .25rem 0; text-align: right; font-size: 1.25rem; outline: 0; }
@@ -126,14 +129,28 @@ main {
 .history :focus-visible { outline-offset: -3px; }
 .history .empty { padding: .9rem .25rem; color: var(--muted); border: 0; }
 
-.graph { grid-column: 1 / -1; }
-.graph form { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .9rem; margin: .8rem 0; }
-.graph label { display: flex; align-items: center; gap: .45rem; white-space: nowrap; }
-.graph .function { flex: 1 1 15rem; font-size: 1.15rem; }
-.graph input { background: var(--body); border: 1px solid var(--muted); border-radius: 8px; padding: .55rem .7rem; width: 6.5rem; }
-.graph .function input { flex: 1; min-width: 0; width: 100%; }
-.graph button { background: var(--tool); border-radius: 8px; padding: .6rem .95rem; }
-.graph .draw { background: var(--equals); color: #17191c; font-weight: 700; }
+nav { display: flex; gap: .35rem; overflow-x: auto; padding-block: 0; scrollbar-width: none; }
+nav a { color: var(--muted); text-decoration: none; padding: .6rem .9rem; border-radius: 10px; white-space: nowrap; }
+nav a:hover { color: var(--ink); }
+nav a[aria-current] { background: var(--body); color: var(--ink); font-weight: 700; }
+
+/* Every mode except Calculate: a form, then its result. */
+section.mode { flex: 1; }
+section.mode h2 { font-size: 1.4rem; margin: .6rem 0 1.1rem; }
+.result { margin-top: 1.2rem; font-variant-numeric: tabular-nums; }
+.result[aria-busy] { opacity: .5; }
+.result .error { color: var(--error); font-size: 1.1rem; }
+.result table { border-collapse: collapse; min-width: min(100%, 30rem); background: var(--body); border-radius: 12px; overflow: hidden; }
+.result th, .result td { padding: .6rem 1.1rem; text-align: right; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.result th { background: var(--tool); }
+.result .missing { color: var(--muted); }
+section.mode form { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .9rem; margin: .8rem 0; }
+section.mode label { display: flex; align-items: center; gap: .45rem; white-space: nowrap; }
+.function { flex: 1 1 15rem; font-size: 1.15rem; }
+section.mode input { background: var(--body); border: 1px solid var(--muted); border-radius: 8px; padding: .55rem .7rem; width: 6.5rem; }
+section.mode .function input { flex: 1; min-width: 0; width: 100%; }
+.first, .second { border-radius: 8px; padding: .6rem .95rem; background: var(--tool); }
+.first { background: var(--equals); color: #17191c; font-weight: 700; }
 .plot { position: relative; background: var(--body); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
 .plot canvas { display: block; width: 100%; height: 24rem; cursor: crosshair; }
 .plot output { position: absolute; top: .7rem; right: .9rem; padding: .2rem .5rem; border-radius: 6px; background: var(--body); font-size: .875rem; font-variant-numeric: tabular-nums; }
@@ -142,14 +159,14 @@ main {
 
 /* Small laptops and tablets: the history goes under the calculator. */
 @media (max-width: 66rem) {
-  header, footer, main { max-width: 48.5rem; }
+  header, footer, nav, .mode { max-width: 48.5rem; }
   main { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-content: start; padding-top: 0; }
   .history ul { max-height: none; }
 }
 
 /* Phones: one set of keys at a time, chosen with the tabs. */
 @media (max-width: 42rem) {
-  header, footer, main { max-width: 27.5rem; }
+  header, footer, nav, .mode { max-width: 27.5rem; }
   .pads { grid-template-columns: minmax(0, 1fr); margin-top: .8rem; }
   .plot canvas { height: 18rem; }
   .tabs { display: grid; grid-template-columns: 1fr 1fr; margin-top: .9rem; padding: 3px; border-radius: 10px; background: var(--tool); }
@@ -158,7 +175,7 @@ main {
   [data-pad="numbers"] .functions, [data-pad="functions"] .numbers { display: none; }
 }
 @media (max-width: 22rem) {
-  header, footer, main { padding-inline: .6rem; }
+  header, footer, nav, .mode { padding-inline: .6rem; }
   .calculator { padding: .75rem; }
   .keys { gap: .4rem; }
 }

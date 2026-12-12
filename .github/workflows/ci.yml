@@ -52,7 +52,7 @@ jobs:
 
       - name: Upload the files to PythonAnywhere
         run: |
-          for file in calculator.py web.py static/index.html static/style.css static/app.js static/graph.js; do
+          for file in *.py static/*; do
             curl --fail --silent --show-error \
               --header "Authorization: Token $TOKEN" \
               --form "content=@$file" \

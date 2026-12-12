@@ -1,6 +1,6 @@
 // The front end of the calculator: the keys, the keyboard, the memory, the theme
 // and the history. Every expression is calculated by the Python API in web.py.
-// The graph is in graph.js.
+// The other modes have their own files.
 const root = document.documentElement;
 const calculator = document.querySelector(".calculator");
 const input = calculator.querySelector("input");
@@ -8,7 +8,7 @@ const answerBox = calculator.querySelector(".answer");
 const historyList = document.querySelector(".history ul");
 const themeButton = document.querySelector(".theme");
 const clearHistoryButton = document.querySelector(".clear");
-const angleButtons = calculator.querySelectorAll(".angle");
+const angleButtons = document.querySelectorAll(".angle");
 const padButtons = calculator.querySelectorAll(".tabs button");
 const memoryLabel = calculator.querySelector(".memory");
 
@@ -233,10 +233,10 @@ historyList.addEventListener("click", (event) => {
   input.focus();
 });
 
-// Keyboard: type anywhere except in the graph, Enter calculates, Escape clears.
+// Keyboard: type anywhere in the Calculate mode, Enter calculates, Escape clears.
 const keyNames = { Enter: ".equals", "=": ".equals", Escape: "[data-action=clear]", Backspace: "[data-action=delete]" };
 document.addEventListener("keydown", (event) => {
-  if (event.ctrlKey || event.metaKey || event.altKey || event.target.closest?.(".graph")) return;
+  if (event.ctrlKey || event.metaKey || event.altKey || calculator.closest(".mode").hidden) return;
   const typing = event.target === input;
   if (!typing && event.target !== document.body && !/^[\d.()+*/%^!=-]$/.test(event.key)) return;
 
