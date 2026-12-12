@@ -71,7 +71,7 @@ The [Software Requirements Specification](docs/SRS.md) describes what the calcul
 ### UML diagrams
 
 Editable Draw.io sources and PNG previews are stored in [`docs/uml/`](docs/uml/).
-Square root reflects the implementation in [PR #24](https://github.com/morabih1/Addition-CI/pull/24), which is pending merge.
+The diagrams cover arithmetic operations, square root, history, and error handling.
 
 #### Use-case diagram
 

@@ -8,7 +8,7 @@
         <mxCell id="2" value="Addition-CI · Class and module structure" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;text;fillColor=none;strokeColor=none;fontSize=24;fontStyle=1;align=left;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="30" y="20" width="1140" height="40" />
         </mxCell>
-        <mxCell id="3" value="Verified: main a343429 + open PR #24 head 2caf49e • square_root is PR-only • 12 Dec 2026" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;text;fillColor=none;strokeColor=none;fontSize=12;align=left;" vertex="1" parent="1">
+        <mxCell id="3" value="Addition-CI • Arithmetic, square root, history, and error handling" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;text;fillColor=none;strokeColor=none;fontSize=12;align=left;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="30" y="65" width="1140" height="35" />
         </mxCell>
         <mxCell id="4" value="calculator.py" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fillColor=none;verticalAlign=top;align=left;fontStyle=1;spacing=12;" vertex="1" parent="1">
@@ -20,7 +20,7 @@
         <mxCell id="6" value="+ history: list[tuple[str, number]]&#10;Initialized as [] in __init__" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;align=left;spacing=12;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="90" y="225" width="400" height="70" />
         </mxCell>
-        <mxCell id="7" value="+ __init__(self)&#10;− _validate(self, a, b)&#10;+ add(self, a, b)&#10;+ subtract(self, a, b)&#10;+ multiply(self, a, b)&#10;+ divide(self, a, b)&#10;+ modulo(self, a, b)&#10;+ power(self, a, b)&#10;+ square_root(self, a)  [PR #24]" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;align=left;spacing=12;" vertex="1" parent="1">
+        <mxCell id="7" value="+ __init__(self)&#10;− _validate(self, a, b)&#10;+ add(self, a, b)&#10;+ subtract(self, a, b)&#10;+ multiply(self, a, b)&#10;+ divide(self, a, b)&#10;+ modulo(self, a, b)&#10;+ power(self, a, b)&#10;+ square_root(self, a)" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;align=left;spacing=12;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="90" y="295" width="400" height="295" />
         </mxCell>
         <mxCell id="8" value="«module functions»&#10;calculator.py" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fontStyle=1;fillColor=#ecfdf5;" vertex="1" parent="1">

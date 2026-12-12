@@ -7,7 +7,7 @@
         <mxCell id="2" parent="1" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;text;fillColor=none;strokeColor=none;fontSize=24;fontStyle=1;align=left;" value="Addition-CI · Use-case diagram" vertex="1">
           <mxGeometry height="40" width="1140" x="30" y="20" as="geometry" />
         </mxCell>
-        <mxCell id="3" parent="1" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;text;fillColor=none;strokeColor=none;fontSize=12;align=left;" value="Verified: main a343429 + open PR #24 head 2caf49e • square_root is PR-only • 12 Dec 2026" vertex="1">
+        <mxCell id="3" parent="1" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;text;fillColor=none;strokeColor=none;fontSize=12;align=left;" value="Addition-CI • Arithmetic, square root, history, and error handling" vertex="1">
           <mxGeometry height="35" width="1140" x="30" y="65" as="geometry" />
         </mxCell>
         <mxCell id="4" parent="1" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fillColor=none;verticalAlign=top;fontStyle=1;align=left;spacing=15;" value="Addition-CI command-line calculator" vertex="1">
@@ -46,7 +46,7 @@
         <mxCell id="15" edge="1" parent="1" source="10" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;dashed=1;" target="6" value="«extend»&#xa;[invalid expression or calculation]">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="16" parent="1" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;shape=note;fillColor=#fffbeb;align=left;spacing=12;" value="Calculation completes with either a result or an error.&#xa;Record step is reached only on success.&#xa;Power: a ^ b. Square root: sqrt a (PR #24)." vertex="1">
+        <mxCell id="16" parent="1" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;shape=note;fillColor=#fffbeb;align=left;spacing=12;" value="Calculation completes with either a result or an error.&#xa;Record step is reached only on success.&#xa;Power: a ^ b. Square root: sqrt a." vertex="1">
           <mxGeometry height="115" width="390" x="710" y="485" as="geometry" />
         </mxCell>
         <mxCell id="17" parent="1" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;shape=note;fillColor=#fffbeb;align=left;spacing=10;" value="History is ordered and session-local; empty history shows a message.&#xa;Failed expressions are excluded. Errors return to the input prompt.&#xa;No database, file persistence, authentication, or separate History class." vertex="1">
