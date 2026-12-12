@@ -74,6 +74,31 @@ function bigNumber(name, value) {
   return line;
 }
 
+function makeMatrix(rows, split = 0) {
+  // Show a matrix. A line is drawn before the column "split", such as in [A | identity].
+  const table = element("table", "", "matrix");
+  for (const row of rows) {
+    const line = table.insertRow();
+    row.forEach((value, column) => line.append(element("td", value, split && column === split ? "split" : "")));
+  }
+  return table;
+}
+
+function makeSteps(steps) {
+  // The steps of a solution, closed until the user opens them.
+  if (!steps?.length) return [];
+  const details = element("details", "", "steps");
+  details.append(element("summary", "Show the steps"));
+  const list = element("ol");
+  for (const { text, matrix, split } of steps) {
+    const item = element("li", text);
+    if (matrix) item.append(makeMatrix(matrix, split));
+    list.append(item);
+  }
+  details.append(list);
+  return [details];
+}
+
 async function showResult(box, task) {
   // Run a task that returns HTML elements, and show them or the error in the box.
   box.setAttribute("aria-busy", "true");

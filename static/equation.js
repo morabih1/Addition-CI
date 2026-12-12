@@ -39,8 +39,8 @@
     const a = [...holder.children].map((line) => [...line.querySelectorAll("input")].map((cell) => cell.value));
     const type = choice.value.startsWith("system") ? "system" : "polynomial";
     showResult(box, async () => {
-      const { solutions } = await callApi("/api/equation", { type, a });
-      return solutions.map(([name, value]) => bigNumber(name, value));
+      const { solutions, steps } = await callApi("/api/equation", { type, a });
+      return [...solutions.map(([name, value]) => bigNumber(name, value)), ...makeSteps(steps)];
     });
   });
 

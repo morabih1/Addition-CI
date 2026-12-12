@@ -41,8 +41,8 @@
         <mxCell id="12" value="«module functions»&#10;calculator.py" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fontStyle=1;fillColor=#ecfdf5;" vertex="1" parent="1">
           <mxGeometry x="1120" y="160" width="320" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="13" value="main(input_func, output)&#10;evaluate_expression(expression, calc)&#10;split_tokens(expression)&#10;function_values(expression, xs, calc)&#10;graph_points(expression, start, end, ...)&#10;function_table(expressions, start, ...)&#10;format_number(value)&#10;format_history(history)&#10;format_exact(number)&#10;read_number(text)&#10;exact(number)&#10;tidy(number)" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;align=left;verticalAlign=top;spacing=10;fillColor=#ecfdf5;" vertex="1" parent="1">
-          <mxGeometry x="1120" y="210" width="320" height="230" as="geometry" />
+        <mxCell id="13" value="main(input_func, output)&#10;evaluate_expression(expression, calc)&#10;split_tokens(expression)&#10;function_values(expression, xs, calc)&#10;graph_points(expression, start, end, ...)&#10;function_table(expressions, start, ...)&#10;format_number(value)&#10;format_history(history)&#10;format_exact(number)&#10;show_exact(number)&#10;read_number(text)&#10;exact(number)&#10;tidy(number)" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;align=left;verticalAlign=top;spacing=10;fillColor=#ecfdf5;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="210" width="320" height="245" as="geometry" />
         </mxCell>
         <mxCell id="14" value="«create»" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
@@ -83,7 +83,7 @@
         <mxCell id="23" value="static/  (runs in the browser)" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fontStyle=1;fillColor=#ecfdf5;" vertex="1" parent="1">
           <mxGeometry x="1080" y="1000" width="360" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="24" value="index.html, style.css&#10;app.js: keys, memory, history, theme&#10;modes.js: mode bar, callApi()&#10;graph.js, table.js, matrix.js,&#10;vector.js, equation.js&#10;sw.js, manifest.webmanifest" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;align=left;verticalAlign=top;spacing=10;fillColor=#ecfdf5;" vertex="1" parent="1">
+        <mxCell id="24" value="index.html, style.css&#10;app.js: keys, memory, history, theme&#10;modes.js: mode bar, callApi(), steps&#10;graph.js, table.js, matrix.js,&#10;vector.js, equation.js&#10;sw.js, manifest.webmanifest" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;align=left;verticalAlign=top;spacing=10;fillColor=#ecfdf5;" vertex="1" parent="1">
           <mxGeometry x="1080" y="1040" width="360" height="125" as="geometry" />
         </mxCell>
         <mxCell id="25" value="JSON over HTTP" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
@@ -95,7 +95,7 @@
         <mxCell id="26" value="matrix.py" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fontStyle=1;fillColor=#ecfdf5;" vertex="1" parent="1">
           <mxGeometry x="120" y="1270" width="330" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="27" value="add, subtract, multiply, transpose,&#10;identity, determinant, inverse, rank,&#10;reduce_rows, shape, check_square" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;align=left;verticalAlign=top;spacing=10;fillColor=#ecfdf5;" vertex="1" parent="1">
+        <mxCell id="27" value="add, subtract, multiply, transpose,&#10;identity, determinant, inverse, rank,&#10;reduce_rows, shape, check_square, bracket" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;align=left;verticalAlign=top;spacing=10;fillColor=#ecfdf5;" vertex="1" parent="1">
           <mxGeometry x="120" y="1310" width="330" height="75" as="geometry" />
         </mxCell>
         <mxCell id="28" value="vector.py" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fontStyle=1;fillColor=#ecfdf5;" vertex="1" parent="1">
@@ -107,7 +107,7 @@
         <mxCell id="30" value="equations.py" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fontStyle=1;fillColor=#ecfdf5;" vertex="1" parent="1">
           <mxGeometry x="1080" y="1270" width="330" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="31" value="solve_quadratic, solve_cubic,&#10;solve_system, format_solution" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;align=left;verticalAlign=top;spacing=10;fillColor=#ecfdf5;" vertex="1" parent="1">
+        <mxCell id="31" value="solve_quadratic, solve_cubic,&#10;solve_system, format_solution,&#10;polynomial, quadratic_steps" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;align=left;verticalAlign=top;spacing=10;fillColor=#ecfdf5;" vertex="1" parent="1">
           <mxGeometry x="1080" y="1310" width="330" height="75" as="geometry" />
         </mxCell>
         <mxCell id="32" value="«use»" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">

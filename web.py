@@ -156,16 +156,19 @@ def api_matrix(data):
         "determinant": matrix.determinant,
         "rank": matrix.rank,
     }
+    explained = {"inverse", "determinant", "rank"}
+    steps = []
     operation = str(data.get("operation"))
     if operation in two_matrices:
         result = two_matrices[operation](read_matrix(data, "a"), read_matrix(data, "b"))
     elif operation in one_matrix:
-        result = one_matrix[operation](read_matrix(data, "a"))
+        a = read_matrix(data, "a")
+        result = one_matrix[operation](a, steps) if operation in explained else one_matrix[operation](a)
     else:
         raise ValueError("Invalid request")
     if isinstance(result, list):
-        return {"matrix": [[format_exact(number) for number in row] for row in result]}
-    return {"number": format_exact(result)}
+        return {"matrix": [[format_exact(number) for number in row] for row in result], "steps": steps}
+    return {"number": format_exact(result), "steps": steps}
 
 
 def api_vector(data):
@@ -199,19 +202,20 @@ def api_vector(data):
 def api_equation(data):
     """Solve a quadratic or cubic equation, or a system of linear equations."""
     rows = read_matrix(data, "a")
+    steps = []
     try:
         if data.get("type") == "system":
             names = ["x", "y", "z", "t"]
-            solutions = [format_exact(number) for number in equations.solve_system(rows)]
+            solutions = [format_exact(number) for number in equations.solve_system(rows, steps)]
         elif data.get("type") == "polynomial" and len(rows) == 1 and len(rows[0]) in (3, 4):
             names = ["x\u2081", "x\u2082", "x\u2083"]
             solve = equations.solve_quadratic if len(rows[0]) == 3 else equations.solve_cubic
-            solutions = [equations.format_solution(number) for number in solve(*rows[0])]
+            solutions = [equations.format_solution(number) for number in solve(*rows[0], steps)]
         else:
             raise ValueError("Invalid request")
     except OverflowError:
         raise ValueError("Number is too large") from None
-    return {"solutions": list(zip(names, solutions))}
+    return {"solutions": list(zip(names, solutions)), "steps": steps}
 
 
 API = {

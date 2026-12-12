@@ -84,6 +84,7 @@ Out of scope for this version:
 - Issue #38 - Update the UML diagrams for the new features
 - Issue #49 - Install the website as an app
 - Issue #50 - Write the technical documentation and the sprint log
+- Issue #54 - Show the steps of a solution
 - Technical documentation: `docs/TECHNICAL.md`. UML diagrams: `docs/uml/`.
 
 ### 1.5 Overview
@@ -127,6 +128,7 @@ Because the core logic is separate from the interfaces, the same operations serv
 | F17 | Calculate with vectors in 2 or 3 dimensions | 2 |
 | F18 | Solve quadratic and cubic equations, and systems of linear equations | 2 |
 | F19 | Install the website as an app on a phone or a computer | 2 |
+| F20 | Show the steps of the solution of equations and matrices | 2 |
 
 ### 2.3 User characteristics
 
@@ -223,6 +225,7 @@ Notes:
 | FR-34 | The web page shall solve quadratic and cubic equations, with complex solutions, and systems of 2, 3 or 4 linear equations. It shall say when a system has no solution or infinitely many. | C | Issue #35 |
 | FR-35 | The user shall be able to install the website as an app. The app shall open without a connection, and shall say that a calculation needs the server. | C | Issue #49 |
 | FR-36 | The website shall have a front end in separate HTML, CSS and JavaScript files, with calculator keys, keyboard input, a light and a dark theme, and a layout for phones. | S | Issue #29 |
+| FR-37 | The website shall show the steps of the solution of an equation, a system, a determinant, an inverse and a rank, when the user asks for them. | C | Issue #54 |
 
 ---
 
@@ -359,7 +362,7 @@ The web page looks like a calculator: a screen with the expression and the resul
 ### UC-07 Solve an equation
 
 - **Actor**: user.
-- **Main success scenario**: the user chooses a quadratic equation, fills `1`, `-5`, `6` and presses Solve; the system shows 2 and 3.
+- **Main success scenario**: the user chooses a quadratic equation, fills `1`, `-5`, `6` and presses Solve; the system shows 2 and 3. The user opens **Show the steps** and reads the discriminant and the formula.
 - **Alternate 1 - complex solutions**: `x^2 + 1 = 0` shows `i` and `-i`.
 - **Alternate 2 - no single solution**: a system of equations has no solution, or infinitely many; the system says which.
 
@@ -404,6 +407,7 @@ The web page looks like a calculator: a screen with the expression and the resul
 | FR-34 | #35 | `tests/test_equations.py`, `tests/test_web.py` |
 | FR-35 | #49 | `tests/test_web.py`, manual test on a phone |
 | FR-36 | #29 | `tests/test_web.py`, manual test on a computer and a phone screen |
+| FR-37 | #54 | `tests/test_steps.py`, `tests/test_web.py` |
 | NFR-02 | #1, #3 | `tests/test_cli.py` (every scenario ends with the calculator still running) |
 | NFR-04 | all | `.github/workflows/ci.yml` (job `test`) |
 | NFR-08 | #36 | `.github/workflows/ci.yml` (job `lint`) |

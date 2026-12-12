@@ -23,17 +23,12 @@
   }
 
   function show(title, answer) {
-    if (answer.number !== undefined) return [bigNumber(title, answer.number)];
+    if (answer.number !== undefined) return [bigNumber(title, answer.number), ...makeSteps(answer.steps)];
     latest = answer.matrix;
-    const table = element("table", "", "matrix");
-    for (const row of latest) {
-      const line = table.insertRow();
-      for (const value of row) line.append(element("td", value));
-    }
     const again = element("button", "Use as A", "second");
     again.type = "button";
     again.addEventListener("click", useAsA);
-    return [element("p", `${title} =`, "big"), table, again];
+    return [element("p", `${title} =`, "big"), makeMatrix(latest), again, ...makeSteps(answer.steps)];
   }
 
   for (const select of section.querySelectorAll("select")) {

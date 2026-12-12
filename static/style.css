@@ -176,6 +176,14 @@ section.mode .equation input { width: 5rem; text-align: center; }
 .result table.matrix { min-width: 0; margin: .4rem 0 1rem; border-radius: 4px; border: solid var(--ink); border-width: 0 2px; }
 .result .matrix td { border: 0; text-align: center; }
 
+.steps { margin-top: 1.3rem; max-width: 46rem; }
+.steps summary { width: fit-content; cursor: pointer; padding: .6rem .95rem; border-radius: 8px; background: var(--tool); }
+.steps ol { margin: 1rem 0 0; padding-left: 1.6rem; line-height: 1.5; overflow-wrap: anywhere; }
+.steps li { margin-bottom: 1rem; padding-left: .3rem; }
+.result .steps table.matrix { display: block; width: fit-content; max-width: 100%; overflow-x: auto; margin: .5rem 0 0; }
+.result .steps td { padding: .35rem .8rem; white-space: nowrap; }
+.result .matrix .split { border-left: 1px solid var(--muted); }
+
 /* Small laptops and tablets: the history goes under the calculator. */
 @media (max-width: 66rem) {
   header, footer, nav, .mode { max-width: 48.5rem; }
