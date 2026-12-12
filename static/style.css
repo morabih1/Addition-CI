@@ -49,7 +49,7 @@ button, input { font: inherit; color: inherit; }
 button { cursor: pointer; border: 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 3px solid #2f7de1; outline-offset: 2px; }
 
-header, footer, main { width: 100%; max-width: 60rem; margin: 0 auto; padding: 1rem 1.25rem; }
+header, footer, main { width: 100%; max-width: 72rem; margin: 0 auto; padding: 1rem 1.25rem; }
 header { display: flex; align-items: center; justify-content: space-between; }
 h1 { font-size: 1.125rem; margin: 0; }
 h2 { font-size: 1rem; margin: 0; }
@@ -60,8 +60,8 @@ footer a { color: inherit; }
 main {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
-  gap: 2.5rem;
+  grid-template-columns: minmax(0, 46rem) minmax(0, 1fr);
+  gap: 2.25rem;
   align-items: start;
   align-content: center;
 }
@@ -72,12 +72,16 @@ main {
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: .75rem 1rem;
-  height: 9.5rem;
+  height: 11rem;
   display: flex;
   flex-direction: column;
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+.status { display: flex; align-items: center; gap: .25rem; font-size: .8rem; }
+.angle { background: none; color: var(--muted); padding: .3rem .55rem; border-radius: 6px; }
+.angle[aria-pressed="true"] { background: var(--ink); color: var(--screen); font-weight: 700; }
+.memory { margin-left: auto; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .screen:focus-within { border-color: var(--muted); }
 .screen input { width: 100%; background: none; border: 0; padding: .25rem 0; text-align: right; font-size: 1.25rem; outline: 0; }
 .screen input::placeholder { color: var(--muted); opacity: 1; }
@@ -87,7 +91,10 @@ main {
 .answer .error { color: var(--error); font-size: 1rem; line-height: 1.35; }
 .busy .answer { opacity: .45; }
 
-.keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; margin-top: 1.1rem; }
+.tabs { display: none; }
+.pads { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin-top: 1.1rem; }
+.keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
+.keys sup { font-size: .68em; line-height: 0; }
 .keys button {
   height: 3.4rem;
   border-radius: 12px;
@@ -100,6 +107,7 @@ main {
 .keys .tool { background: var(--tool); font-size: 1.1rem; }
 .keys .operator { background: var(--operator); color: var(--operator-ink); }
 .keys .equals { background: var(--equals); color: #17191c; font-weight: 700; }
+.functions .tool { font-size: 1.05rem; padding: 0; }
 .keys .wide { grid-column: span 2; }
 .keys button:active, .keys button.pressed { transform: translateY(3px); box-shadow: 0 0 0 var(--edge); }
 @media (hover: hover) { .keys button:hover { filter: brightness(1.06); } [data-theme="light"] .keys button:not(.operator):hover { filter: brightness(.96); } }
@@ -111,14 +119,30 @@ main {
 .history ul { list-style: none; margin: 0; padding: 0; max-height: 28rem; overflow: auto; }
 .history li { border-bottom: 1px solid var(--line); }
 .history li button { width: 100%; text-align: left; background: none; padding: .8rem .25rem; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.history small { color: var(--muted); margin-left: .4rem; }
 .history li button:hover { background: var(--body); }
 .history :focus-visible { outline-offset: -3px; }
 .history .empty { padding: .9rem .25rem; color: var(--muted); border: 0; }
 
-@media (max-width: 46rem) {
-  header, footer, main { max-width: 27.5rem; }
+/* Small laptops and tablets: the history goes under the calculator. */
+@media (max-width: 66rem) {
+  header, footer, main { max-width: 48.5rem; }
   main { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-content: start; padding-top: 0; }
   .history ul { max-height: none; }
 }
-@media (max-width: 22rem) { header, footer, main { padding-inline: .6rem; } .calculator { padding: .75rem; } .keys { gap: .4rem; } }
+
+/* Phones: one set of keys at a time, chosen with the tabs. */
+@media (max-width: 42rem) {
+  header, footer, main { max-width: 27.5rem; }
+  .pads { grid-template-columns: minmax(0, 1fr); margin-top: .8rem; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; margin-top: .9rem; padding: 3px; border-radius: 10px; background: var(--tool); }
+  .tabs button { background: none; padding: .55rem; border-radius: 8px; font-size: .9rem; }
+  .tabs [aria-pressed="true"] { background: var(--body); font-weight: 700; }
+  [data-pad="numbers"] .functions, [data-pad="functions"] .numbers { display: none; }
+}
+@media (max-width: 22rem) {
+  header, footer, main { padding-inline: .6rem; }
+  .calculator { padding: .75rem; }
+  .keys { gap: .4rem; }
+}
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

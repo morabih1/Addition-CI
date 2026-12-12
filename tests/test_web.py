@@ -47,7 +47,7 @@ class TestWebsite(unittest.TestCase):
 
     def test_front_end_files(self):
         files = {
-            "/": ("text/html", "Simple Calculator"),
+            "/": ("text/html", "Scientific Calculator"),
             "/style.css": ("text/css", ".calculator"),
             "/app.js": ("text/javascript", "/api/calculate"),
         }
@@ -80,6 +80,13 @@ class TestWebsite(unittest.TestCase):
                 status, answer = self.calculate(expression)
                 self.assertEqual((status, answer), (200, {"result": result}))
 
+    def test_angle_unit(self):
+        for angle, result in (("deg", "1"), ("rad", "0.89399666360056")):
+            with self.subTest(angle=angle):
+                body = json.dumps({"expression": "sin 90", "angle": angle}).encode("utf-8")
+                _, _, text = self.send("POST", "/api/calculate", body)
+                self.assertEqual(json.loads(text), {"result": result})
+
     def test_errors(self):
         cases = {
             "4 / 0": "Cannot divide by zero",
@@ -94,7 +101,8 @@ class TestWebsite(unittest.TestCase):
                 self.assertEqual(self.calculate(expression), (400, {"error": message}))
 
     def test_wrong_requests_are_refused(self):
-        for body in (b"not json", b"[]", b"{}", b'{"expression": 5}', b"\xff"):
+        for body in (b"not json", b"[]", b"{}", b'{"expression": 5}', b"\xff",
+                     b'{"expression": "1", "angle": "x"}', b'{"expression": "1", "angle": []}'):
             with self.subTest(body=body):
                 status, _, text = self.send("POST", "/api/calculate", body)
                 self.assertEqual((status, json.loads(text)), (400, {"error": "Invalid request"}))

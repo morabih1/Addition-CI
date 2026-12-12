@@ -26,6 +26,7 @@ In scope:
 - A `Calculator` class that performs the arithmetic operations.
 - A command line that reads one expression at a time, prints the result, and keeps running until the user quits.
 - Expressions with several operations and brackets, calculated in the standard order of priority.
+- Scientific functions: trigonometry in degrees or radians, logarithms, roots, factorial, and the constants pi and e.
 - Clear error messages instead of crashes for bad input.
 - A calculation history that the user can display.
 - A web page that offers the same calculator in a browser, deployed automatically by CI.
@@ -35,7 +36,7 @@ Out of scope for this version:
 
 - Storing history between sessions, or saving results to a file or database.
 - User accounts, login, or personal data of any kind.
-- Scientific functions beyond the ones listed in section 3 (trigonometry, logarithms, factorials).
+- Complex numbers, matrices, graphs and equation solving.
 - Variables in expressions.
 
 ### 1.3 Definitions and abbreviations
@@ -100,6 +101,9 @@ Because the core logic is separate from the command line, the same operations se
 | F8 | Calculate a square root, with an error for negative numbers | 2 |
 | F9 | Use the calculator from a web page | 2 |
 | F10 | Deploy the web page live from CI | 2 |
+| F11 | Calculate expressions with several operations and brackets | 2 |
+| F12 | Calculate scientific functions, with angles in degrees or radians | 2 |
+| F13 | Use the web page with calculator keys, the keyboard, a memory and a history, on a computer or a phone | 2 |
 
 ### 2.3 User characteristics
 
@@ -127,8 +131,8 @@ A second kind of user is the developer: a team member who runs the tests, review
 
 - **A1** - The user has Python installed and can open a terminal (Command Prompt on Windows).
 - **A2** - Numbers are typed in plain decimal form; scientific notation such as `1e5` is not accepted.
-- **A3** - The history only has to survive while the program is running. Closing the program clears it.
-- **A4** - Results are shown with up to the precision Python's `float` gives; the calculator does not do decimal rounding.
+- **A3** - The history only has to survive while the program is running, or on the website while the browser tab is open.
+- **A4** - Results are shown with up to the precision Python's `float` gives; but only the first 14 digits are displayed. This hides the small errors of computer arithmetic, so `0.1 + 0.2` is shown as `0.3`.
 - **A5** - GitHub Actions remains available for CI and for the live deployment.
 
 ---
@@ -165,7 +169,10 @@ Notes:
 | FR-12 | The system shall reject any input that does not match that grammar with `Invalid expression. Example: 2 + 3`, and shall keep running. | M | Issue #2 |
 | FR-13 | The system shall reject operands that are not numbers, such as `nan` or `inf`, as invalid expressions. | M | Issue #3 |
 | FR-14 | The system shall reject a result that overflows to infinity with `Number is too large`. | M | Issue #3 |
-| FR-26 | The system shall calculate brackets first, then `sqrt`, then `^` (from right to left), then `*`, `/` and `%` (from left to right), then `+` and `-` (from left to right): `2 * 3 / 2 + 5 - 1` returns `7`. A sign belongs to the value after it, so `-2 ^ 2` returns `4`. | S | Multi-operation expressions |
+| FR-26 | The system shall calculate brackets first, then functions such as `sqrt` and `sin`, then `!`, then `^` (from right to left), then `*`, `/` and `%` (from left to right), then `+` and `-` (from left to right): `2 * 3 / 2 + 5 - 1` returns `7`. A sign belongs to the value after it, so `-2 ^ 2` returns `4`. | S | Multi-operation expressions |
+| FR-27 | The system shall calculate `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `sinh`, `cosh`, `tanh`, `log` (base 10), `ln`, `exp`, `abs`, `cbrt` and the factorial `!`, and shall accept the constants `pi` and `e`: `2 * sin(30) + 5!` returns `121`. | S | Scientific functions |
+| FR-28 | The system shall use degrees at the start, and shall let the user change between degrees and radians for `sin`, `cos`, `tan` and their inverses. | S | Scientific functions |
+| FR-29 | The system shall show a clear error when a function has no result for a number, such as `tan 90`, `log 0`, `asin 2` or `2.5!`. | S | Scientific functions |
 
 ### 3.3 Command-line behaviour
 
@@ -213,7 +220,7 @@ The program is started with `python calculator.py` (or `py calculator.py` on Win
 
 | Item | Specification |
 | --- | --- |
-| Title line | `=== Simple Calculator ===` |
+| Title line | `=== Simple Calculator ===`, then `Angles are in degrees. Type rad or deg to change.` |
 | Prompt | `Enter expression (or h for history, q to quit): ` |
 | Result line | `Result: 2 + 3 = 5` |
 | Error line | `Error: Cannot divide by zero` |
@@ -223,13 +230,19 @@ The program is started with `python calculator.py` (or `py calculator.py` on Win
 Input grammar:
 
 ```
-line       = expression | history | quit ;
+line       = expression | history | angle | quit ;
 expression = term , { ( "+" | "-" ) , term } ;
 term       = power , { ( "*" | "/" | "%" ) , power } ;
 power      = operand , [ "^" , power ] ;
-operand    = [ "+" | "-" ] , ( number | "sqrt" , operand | "(" , expression , ")" ) ;
+operand    = [ "+" | "-" ] , value , { "!" } ;
+value      = number | constant | brackets | function , ( brackets | operand ) ;
+brackets   = "(" , expression , ")" ;
+constant   = "pi" | "e" ;
+function   = "sqrt" | "cbrt" | "sin" | "cos" | "tan" | "asin" | "acos" | "atan"
+           | "sinh" | "cosh" | "tanh" | "log" | "ln" | "exp" | "abs" ;
 number     = digit , { digit } , [ "." , { digit } ] | "." , digit , { digit } ;
 history    = "h" | "H" ;
+angle      = "deg" | "rad" ;
 quit       = "q" | "Q" ;
 ```
 
@@ -243,11 +256,15 @@ quit       = "q" | "Q" ;
 | Modulo by zero | `Cannot divide by zero` | FR-07 |
 | Result overflows to infinity | `Number is too large` | FR-14 |
 | An operand is not a number (programmatic use) | `Both operands must be numbers` (raises `TypeError`) | FR-01..FR-09 |
-| Square root of a negative number | as implemented in Issue #6 | FR-09 |
+| Square root of a negative number | `Cannot calculate square root of a negative number` | FR-09 |
+| Tangent of 90 degrees, 270 degrees, and so on | `Tangent is not defined for this angle` | FR-29 |
+| Inverse sine or cosine outside -1 to 1 | `Inverse sine needs a number from -1 to 1` (or `Inverse cosine`) | FR-29 |
+| Logarithm of zero or a negative number | `Logarithm needs a number above zero` | FR-29 |
+| Factorial of a negative number or a fraction | `Factorial needs a whole number of 0 or more` | FR-29 |
 
 ### 5.3 Web interface
 
-The web page looks like a calculator: a screen with the expression and the result or the error, keys for every digit, operator and bracket, and a list of the latest calculations. The user can press the keys or type on the keyboard. Pressing an operator after a result continues from that result. The page has a light and a dark theme and fits phone screens. The front end is HTML, CSS and JavaScript (`static/`). It sends each expression to the Python back end (`web.py`) as JSON, and the back end does every calculation. It uses the same messages as section 5.2. The address is published in the README once Issue #9 is merged.
+The web page looks like a calculator: a screen with the expression and the result or the error, keys for every digit, operator, bracket and function, memory keys, a switch between degrees and radians, and a list of the latest calculations. The user can press the keys or type on the keyboard. Pressing an operator after a result continues from that result. The page has a light and a dark theme and fits phone screens. The front end is HTML, CSS and JavaScript (`static/`). It sends each expression to the Python back end (`web.py`) as JSON, and the back end does every calculation. It uses the same messages as section 5.2. The address is published in the README once Issue #9 is merged.
 
 ---
 
@@ -297,6 +314,8 @@ The web page looks like a calculator: a screen with the expression and the resul
 | FR-18, FR-19, FR-20 | #7 | `tests/test_history.py` |
 | FR-23, FR-24 | #8 | manual test of the web page, `tests/test_web.py` (Issue #8) |
 | FR-25 | #9 | the deployment workflow run in the Actions tab |
+| FR-26 | Multi-operation expressions | `tests/test_multi_operations.py` |
+| FR-27, FR-28, FR-29 | Scientific functions | `tests/test_scientific.py`, `tests/test_web.py` |
 | NFR-02 | #1, #3 | `tests/test_cli.py` (every scenario ends with the calculator still running) |
 | NFR-04 | all | `.github/workflows/ci.yml` (job `test`) |
 | NFR-07 | all | pull requests on GitHub, each with `Closes #<issue>` |

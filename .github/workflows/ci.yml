@@ -68,5 +68,5 @@ jobs:
       - name: Check that the live page works
         run: |
           curl --fail --silent --show-error --retry 5 --retry-all-errors \
-            --json '{"expression": "2 * 3 / 2 + 5 - 1"}' "https://$SITE/api/calculate" | grep '"result": "7"'
-          curl --fail --silent --show-error "https://$SITE/" | grep "<title>Simple Calculator</title>"
+            --json '{"expression": "2 * sin(30) + 3!"}' "https://$SITE/api/calculate" | grep '"result": "7"'
+          curl --fail --silent --show-error "https://$SITE/" | grep "<title>Scientific Calculator</title>"

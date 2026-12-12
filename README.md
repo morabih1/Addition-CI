@@ -2,7 +2,7 @@
 
 ![Calculator CI](https://github.com/morabih1/Addition-CI/actions/workflows/ci.yml/badge.svg)
 
-A simple calculator for the command line and the browser, built for the CSCI313 Software Engineering project (Phases 1 and 2).
+A scientific calculator for the command line and the browser, built for the CSCI313 Software Engineering project (Phases 1 and 2).
 
 **Live website:** https://amrrabie.pythonanywhere.com
 
@@ -11,10 +11,11 @@ A simple calculator for the command line and the browser, built for the CSCI313 
 - A `Calculator` class with `add()`, `subtract()`, `multiply()`, `divide()`, `modulo()`, `power()` and `square_root()`
 - Type a full expression such as `2 + 3`, `10 / 4`, `6 * 7`, `10 % 3`, `2 ^ 3` or `sqrt 9`
 - Put several operations in one expression, with brackets: `2 * 3 / 2 + 5 - 1` or `2 * (3 + 4)`
+- Scientific functions, with angles in degrees or radians: `2 * sin(30) + 5!`
 - Supports `+`, `-`, `*`, `/`, `%`, `^` and `sqrt`; invalid expressions and invalid calculations show clear errors
 - Keeps a history of the calculations you have made: type **h** to see them
 - Keeps running until you choose **q** to quit
-- A web page with the same operations, error messages and history, calculator keys, keyboard input, a light and a dark theme, and a layout for phones
+- A web page with the same operations, error messages and history, calculator and function keys, memory keys, keyboard input, a light and a dark theme, and a layout for phones
 - Unit tests for every operation, expression input and the web page, run automatically by GitHub Actions
 
 ## Requirements
@@ -31,6 +32,7 @@ Example session:
 
 ```
 === Simple Calculator ===
+Angles are in degrees. Type rad or deg to change.
 
 Enter expression (or h for history, q to quit): 2 + 3
 Result: 2 + 3 = 5
@@ -54,12 +56,27 @@ Only successful calculations are added to the history, so a failed expression do
 
 ### Order of operations
 
-1. Brackets, then `sqrt`
-2. `^`, from right to left
-3. `*`, `/` and `%`, from left to right
-4. `+` and `-`, from left to right
+1. Brackets
+2. Functions such as `sqrt` and `sin`, then `!`
+3. `^`, from right to left
+4. `*`, `/` and `%`, from left to right
+5. `+` and `-`, from left to right
 
-A sign belongs to the value after it, so `-2 ^ 2` is `4`. The expression is read by the `ExpressionParser` class, one method for each level. It does not use Python's `eval()`, so typed text can never run as code.
+A sign belongs to the value after it, so `-2 ^ 2` is `4`. The expression is read by the `ExpressionParser` class, one method for each level. The functions themselves are methods of the `Calculator` class. The parser does not use Python's `eval()`, so typed text can never run as code.
+
+### Functions and constants
+
+| Write | Meaning |
+| --- | --- |
+| `sin`, `cos`, `tan` | Trigonometry |
+| `asin`, `acos`, `atan` | Inverse trigonometry |
+| `sinh`, `cosh`, `tanh` | Hyperbolic functions |
+| `log`, `ln`, `exp` | Logarithm to base 10, logarithm to base e, e raised to a power |
+| `sqrt`, `cbrt`, `abs` | Square root, cube root, absolute value |
+| `5!` | Factorial |
+| `pi`, `e` | Constants |
+
+Angles are in degrees. On the command line type `rad` or `deg` to change, on the website use the RAD and DEG buttons.
 
 ## Run the web page
 
@@ -83,7 +100,7 @@ The front end is HTML, CSS and JavaScript in `static/`. It runs in the browser a
 
 | Request | What it does |
 | --- | --- |
-| `POST /api/calculate` with `{"expression": "2 + 3"}` | Returns `{"result": "5"}`, or `{"error": "..."}` with status 400 |
+| `POST /api/calculate` with `{"expression": "sin 30", "angle": "deg"}` | Returns `{"result": "0.5"}`, or `{"error": "..."}` with status 400 |
 
 The history of the website is kept in the browser tab (`sessionStorage`), so each visitor has their own.
 
@@ -111,6 +128,7 @@ python -m unittest discover -s tests -v
 | `tests/test_cli.py` | Scenario tests for expression input (system / use-case testing) |
 | `tests/test_expression.py` | Tests for expression parsing, including invalid and too-large numbers |
 | `tests/test_multi_operations.py` | Tests for several operations, their order, and brackets |
+| `tests/test_scientific.py` | Tests for the functions, the constants, the angle units and the display |
 | `tests/test_web.py` | Tests for the website: the front end files and the API |
 | `docs/SRS.md` | Software Requirements Specification for the calculator |
 | `.github/workflows/ci.yml` | GitHub Actions workflow that runs all tests |
