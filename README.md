@@ -172,7 +172,7 @@ The [Software Requirements Specification](docs/SRS.md) describes what the calcul
 ### UML diagrams
 
 Editable Draw.io sources and PNG previews are stored in [`docs/uml/`](docs/uml/).
-The diagrams cover arithmetic operations, square root, history, and error handling.
+The diagrams cover the command line, the website with all its modes, the history, and error handling.
 
 #### Use-case diagram
 
@@ -182,7 +182,7 @@ The diagrams cover arithmetic operations, square root, history, and error handli
 
 #### Sequence diagram
 
-[Edit both pages in Draw.io](docs/uml/sequence.drawio)
+[Edit the three pages in Draw.io](docs/uml/sequence.drawio)
 
 Expression evaluation:
 
@@ -191,6 +191,10 @@ Expression evaluation:
 Session, history, and exit:
 
 ![Session and history sequence](docs/uml/sequence-history.png)
+
+Website request:
+
+![Website request sequence](docs/uml/sequence-web.png)
 
 #### Class diagram
 

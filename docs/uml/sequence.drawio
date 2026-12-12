@@ -1,260 +1,508 @@
 <?xml version='1.0' encoding='utf-8'?>
-<mxfile host="app.diagrams.net" agent="Codex" version="24.7.17">
+<mxfile host="app.diagrams.net">
   <diagram id="Expression-evaluation" name="Expression evaluation">
-    <mxGraphModel dx="1300" dy="1500" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="1500" math="0" shadow="0">
+    <mxGraphModel dx="1380" dy="1080" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1380" pageHeight="1080" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="2" value="Addition-CI · Expression evaluation" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;text;fillColor=none;strokeColor=none;fontSize=24;fontStyle=1;align=left;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="30" y="20" width="1240" height="40" />
+          <mxGeometry x="30" y="20" width="1320" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="3" value="Addition-CI • Arithmetic, square root, history, and error handling" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;text;fillColor=none;strokeColor=none;fontSize=12;align=left;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="30" y="65" width="1240" height="35" />
+        <mxCell id="3" value="Command line: 2 * sin(30) + 5!" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;text;fillColor=none;strokeColor=none;fontSize=12;align=left;" vertex="1" parent="1">
+          <mxGeometry x="30" y="60" width="1320" height="30" as="geometry" />
         </mxCell>
         <mxCell id="4" value="User" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="10" y="115" width="200" height="65" />
+          <mxGeometry x="25" y="110" width="190" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="5" value="" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;dashed=1;endArrow=none;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="110" y="180" />
-            <mxPoint as="targetPoint" x="110" y="1415" />
+        <mxCell id="5" value="" style="html=0;fontSize=12;endArrow=none;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="120" y="170" as="sourcePoint" />
+            <mxPoint x="120" y="1040" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="6" value="«function»&#10;main" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="290" y="115" width="200" height="65" />
+          <mxGeometry x="275" y="110" width="190" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="7" value="" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;dashed=1;endArrow=none;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="390" y="180" />
-            <mxPoint as="targetPoint" x="390" y="1415" />
+        <mxCell id="7" value="" style="html=0;fontSize=12;endArrow=none;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="370" y="170" as="sourcePoint" />
+            <mxPoint x="370" y="1040" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="8" value="«function»&#10;evaluate_expression" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="650" y="115" width="200" height="65" />
+          <mxGeometry x="555" y="110" width="190" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="9" value="" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;dashed=1;endArrow=none;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="750" y="180" />
-            <mxPoint as="targetPoint" x="750" y="1415" />
+        <mxCell id="9" value="" style="html=0;fontSize=12;endArrow=none;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="650" y="170" as="sourcePoint" />
+            <mxPoint x="650" y="1040" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="10" value="calc: Calculator" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1040" y="115" width="200" height="65" />
+        <mxCell id="10" value="parser:&#10;ExpressionParser" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="855" y="110" width="190" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="11" value="" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;dashed=1;endArrow=none;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="1140" y="180" />
-            <mxPoint as="targetPoint" x="1140" y="1415" />
+        <mxCell id="11" value="" style="html=0;fontSize=12;endArrow=none;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="950" y="170" as="sourcePoint" />
+            <mxPoint x="950" y="1040" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="12" value="expression (e.g. 2 ^ 3 or sqrt 9)" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="110" y="215" />
-            <mxPoint as="targetPoint" x="390" y="215" />
+        <mxCell id="12" value="calc: Calculator" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1145" y="110" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="" style="html=0;fontSize=12;endArrow=none;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1240" y="170" as="sourcePoint" />
+            <mxPoint x="1240" y="1040" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="13" value="evaluate_expression(expression, calc)" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="390" y="265" />
-            <mxPoint as="targetPoint" x="750" y="265" />
+        <mxCell id="14" value="2 * sin(30) + 5!" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="120" y="210" as="sourcePoint" />
+            <mxPoint x="370" y="210" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="14" value="Parse sqrt first; otherwise match a binary expression.&#10;Convert operands to float. Invalid syntax → ValueError." style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;shape=note;fillColor=#fffbeb;align=left;spacing=10;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="430" y="305" width="650" height="65" />
-        </mxCell>
-        <mxCell id="15" value="alt" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fillColor=none;align=left;verticalAlign=top;fontStyle=1;spacing=8;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="450" y="400" width="780" height="570" />
-        </mxCell>
-        <mxCell id="16" value="[sqrt syntax matches]" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;text;strokeColor=none;fillColor=none;align=left;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="470" y="430" width="400" height="30" />
-        </mxCell>
-        <mxCell id="17" value="square_root(a)" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="750" y="490" />
-            <mxPoint as="targetPoint" x="1140" y="490" />
+        <mxCell id="15" value="evaluate_expression(expression, calc)" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="370" y="250" as="sourcePoint" />
+            <mxPoint x="650" y="250" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="18" value="result / ValueError" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;dashed=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="1140" y="545" />
-            <mxPoint as="targetPoint" x="750" y="545" />
+        <mxCell id="16" value="" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="650" y="276" as="sourcePoint" />
+            <mxPoint x="650" y="292" as="targetPoint" />
+            <Array as="points"><mxPoint x="680" y="276" /><mxPoint x="680" y="292" /></Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="19" value="Negative operand → ValueError. Reject non-finite result." style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;shape=note;fillColor=#fffbeb;align=left;spacing=10;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="430" y="575" width="650" height="50" />
+        <mxCell id="17" value="split_tokens(expression)" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;text;fillColor=none;strokeColor=none;fontSize=12;align=left;" vertex="1" parent="1">
+          <mxGeometry x="686" y="272" width="190" height="24" as="geometry" />
         </mxCell>
-        <mxCell id="20" value="" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;dashed=1;endArrow=none;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="450" y="650" />
-            <mxPoint as="targetPoint" x="1230" y="650" />
+        <mxCell id="18" value="ExpressionParser(tokens, calc)" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="650" y="320" as="sourcePoint" />
+            <mxPoint x="950" y="320" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="21" value="[binary syntax matches]" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;text;strokeColor=none;fillColor=none;align=left;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="470" y="665" width="400" height="30" />
-        </mxCell>
-        <mxCell id="22" value="add/subtract/multiply/divide/modulo/power(a, b)" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="750" y="730" />
-            <mxPoint as="targetPoint" x="1140" y="730" />
+        <mxCell id="19" value="parse()" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="650" y="360" as="sourcePoint" />
+            <mxPoint x="950" y="360" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="23" value="result / exception" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;dashed=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="1140" y="790" />
-            <mxPoint as="targetPoint" x="750" y="790" />
+        <mxCell id="20" value="loop  [for each operation, strongest first]" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fillColor=none;verticalAlign=top;align=left;fontStyle=1;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="740" y="390" width="600" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="sine(30)" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="950" y="440" as="sourcePoint" />
+            <mxPoint x="1240" y="440" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="24" value="Translate ZeroDivisionError / OverflowError → ValueError.&#10;Reject complex or non-finite results.&#10;Division/modulo by zero → ValueError from Calculator." style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;shape=note;fillColor=#fffbeb;align=left;spacing=10;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="430" y="825" width="650" height="100" />
-        </mxCell>
-        <mxCell id="25" value="alt" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fillColor=none;align=left;verticalAlign=top;fontStyle=1;spacing=8;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="240" y="1000" width="990" height="355" />
-        </mxCell>
-        <mxCell id="26" value="[success] history.append((expression.strip(), result))" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="750" y="1060" />
-            <mxPoint as="targetPoint" x="1140" y="1060" />
+        <mxCell id="22" value="0.5" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1240" y="465" as="sourcePoint" />
+            <mxPoint x="950" y="465" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="27" value="result" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;dashed=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="750" y="1110" />
-            <mxPoint as="targetPoint" x="390" y="1110" />
+        <mxCell id="23" value="multiply(2, 0.5), then factorial(5)" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="950" y="500" as="sourcePoint" />
+            <mxPoint x="1240" y="500" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="28" value="Result: expression = format_number(result)" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;dashed=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="390" y="1160" />
-            <mxPoint as="targetPoint" x="110" y="1160" />
+        <mxCell id="24" value="1, then 120" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1240" y="525" as="sourcePoint" />
+            <mxPoint x="950" y="525" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="29" value="" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;dashed=1;endArrow=none;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="240" y="1205" />
-            <mxPoint as="targetPoint" x="1230" y="1205" />
+        <mxCell id="25" value="add(1, 120)" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="950" y="555" as="sourcePoint" />
+            <mxPoint x="1240" y="555" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="30" value="[failure] ValueError; no history append" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;dashed=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="750" y="1250" />
-            <mxPoint as="targetPoint" x="390" y="1250" />
+        <mxCell id="26" value="121" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1240" y="580" as="sourcePoint" />
+            <mxPoint x="950" y="580" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="31" value="Error: message" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;dashed=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="390" y="1310" />
-            <mxPoint as="targetPoint" x="110" y="1310" />
+        <mxCell id="27" value="alt  [the expression has a result]" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fillColor=none;verticalAlign=top;align=left;fontStyle=1;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="630" width="1300" height="380" as="geometry" />
+        </mxCell>
+        <mxCell id="28" value="121" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="950" y="680" as="sourcePoint" />
+            <mxPoint x="650" y="680" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="32" value="main continues the input loop after success or ValueError. Arithmetic methods do not append history." style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;text;fillColor=none;strokeColor=none;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="170" y="1430" width="1030" height="40" />
+        <mxCell id="29" value="history.append((expression, 121))" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="650" y="715" as="sourcePoint" />
+            <mxPoint x="1240" y="715" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="30" value="121" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="650" y="750" as="sourcePoint" />
+            <mxPoint x="370" y="750" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="31" value="Result: 2 * sin(30) + 5! = 121" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="370" y="785" as="sourcePoint" />
+            <mxPoint x="120" y="785" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="32" value="" style="html=0;fontSize=12;endArrow=none;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="820" as="sourcePoint" />
+            <mxPoint x="1340" y="820" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="33" value="[invalid expression, or no result such as 5 / 0]" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;text;fillColor=none;strokeColor=none;align=left;" vertex="1" parent="1">
+          <mxGeometry x="50" y="825" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="34" value="ValueError" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="950" y="880" as="sourcePoint" />
+            <mxPoint x="650" y="880" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="35" value="ValueError; nothing is added to the history" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="650" y="915" as="sourcePoint" />
+            <mxPoint x="370" y="915" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="36" value="Error: message" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="370" y="950" as="sourcePoint" />
+            <mxPoint x="120" y="950" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="37" value="main then asks for the next expression." style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;text;fillColor=none;strokeColor=none;align=left;" vertex="1" parent="1">
+          <mxGeometry x="400" y="965" width="400" height="30" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
   <diagram id="Session-and-history" name="Session and history">
-    <mxGraphModel dx="1300" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1240" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="960" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="2" value="Addition-CI · Session, history, and exit" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;text;fillColor=none;strokeColor=none;fontSize=24;fontStyle=1;align=left;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="30" y="20" width="1240" height="40" />
+          <mxGeometry x="30" y="20" width="1180" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="3" value="Addition-CI • Arithmetic, square root, history, and error handling" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;text;fillColor=none;strokeColor=none;fontSize=12;align=left;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="30" y="65" width="1240" height="35" />
+        <mxCell id="3" value="Command line: the commands h, deg, rad and q" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;text;fillColor=none;strokeColor=none;fontSize=12;align=left;" vertex="1" parent="1">
+          <mxGeometry x="30" y="60" width="1180" height="30" as="geometry" />
         </mxCell>
         <mxCell id="4" value="User" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="10" y="115" width="200" height="65" />
+          <mxGeometry x="25" y="110" width="190" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="5" value="" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;dashed=1;endArrow=none;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="110" y="180" />
-            <mxPoint as="targetPoint" x="110" y="1000" />
+        <mxCell id="5" value="" style="html=0;fontSize=12;endArrow=none;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="120" y="170" as="sourcePoint" />
+            <mxPoint x="120" y="900" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="6" value="«function»&#10;main" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="290" y="115" width="200" height="65" />
+          <mxGeometry x="325" y="110" width="190" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="7" value="" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;dashed=1;endArrow=none;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="390" y="180" />
-            <mxPoint as="targetPoint" x="390" y="1000" />
+        <mxCell id="7" value="" style="html=0;fontSize=12;endArrow=none;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="170" as="sourcePoint" />
+            <mxPoint x="420" y="900" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="8" value="«function»&#10;format_history" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="650" y="115" width="200" height="65" />
+          <mxGeometry x="665" y="110" width="190" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="9" value="" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;dashed=1;endArrow=none;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="750" y="180" />
-            <mxPoint as="targetPoint" x="750" y="1000" />
+        <mxCell id="9" value="" style="html=0;fontSize=12;endArrow=none;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="760" y="170" as="sourcePoint" />
+            <mxPoint x="760" y="900" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="10" value="calc: Calculator" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="1040" y="115" width="200" height="65" />
+          <mxGeometry x="1005" y="110" width="190" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="11" value="" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;dashed=1;endArrow=none;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="1140" y="180" />
-            <mxPoint as="targetPoint" x="1140" y="1000" />
+        <mxCell id="11" value="" style="html=0;fontSize=12;endArrow=none;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1100" y="170" as="sourcePoint" />
+            <mxPoint x="1100" y="900" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="12" value="Calculator() → history = []" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="390" y="220" />
-            <mxPoint as="targetPoint" x="1140" y="220" />
+        <mxCell id="12" value="Calculator()" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="210" as="sourcePoint" />
+            <mxPoint x="1100" y="210" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="13" value="loop [until q / Q or input interruption]" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fillColor=none;align=left;verticalAlign=top;fontStyle=1;spacing=10;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="25" y="260" width="1240" height="690" />
+        <mxCell id="13" value="loop  [until q, Ctrl+C or the end of the input]" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fillColor=none;verticalAlign=top;align=left;fontStyle=1;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="20" y="240" width="1200" height="560" as="geometry" />
         </mxCell>
-        <mxCell id="14" value="input_func(prompt); strip input" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="390" y="320" />
-            <mxPoint as="targetPoint" x="110" y="320" />
+        <mxCell id="14" value="input_func(prompt)" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="290" as="sourcePoint" />
+            <mxPoint x="120" y="290" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="15" value="h / H" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="110" y="375" />
-            <mxPoint as="targetPoint" x="390" y="375" />
+        <mxCell id="15" value="alt  [h]" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fillColor=none;verticalAlign=top;align=left;fontStyle=1;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="310" width="1160" height="470" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="h" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="120" y="350" as="sourcePoint" />
+            <mxPoint x="420" y="350" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="16" value="format_history(calc.history)" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="390" y="430" />
-            <mxPoint as="targetPoint" x="750" y="430" />
+        <mxCell id="17" value="format_history(calc.history)" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="380" as="sourcePoint" />
+            <mxPoint x="760" y="380" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="17" value="Empty list → No calculations yet.&#10;Otherwise enumerate stored tuples in order; format_number(result).&#10;Read only: no history entry is added for h." style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;shape=note;fillColor=#fffbeb;align=left;spacing=10;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="430" y="475" width="650" height="100" />
-        </mxCell>
-        <mxCell id="18" value="formatted history string" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;dashed=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="750" y="620" />
-            <mxPoint as="targetPoint" x="390" y="620" />
+        <mxCell id="18" value='the list, or "No calculations yet."' style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="760" y="415" as="sourcePoint" />
+            <mxPoint x="420" y="415" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="19" value="output(history text); continue" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;dashed=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="390" y="680" />
-            <mxPoint as="targetPoint" x="110" y="680" />
+        <mxCell id="19" value="output(history text)" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="445" as="sourcePoint" />
+            <mxPoint x="120" y="445" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="20" value="q / Q" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="110" y="755" />
-            <mxPoint as="targetPoint" x="390" y="755" />
+        <mxCell id="20" value="" style="html=0;fontSize=12;endArrow=none;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="470" as="sourcePoint" />
+            <mxPoint x="1200" y="470" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="21" value="output(Goodbye!); return" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;dashed=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
-          <mxGeometry as="geometry" relative="1">
-            <mxPoint as="sourcePoint" x="390" y="815" />
-            <mxPoint as="targetPoint" x="110" y="815" />
+        <mxCell id="21" value="[deg or rad]" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;text;fillColor=none;strokeColor=none;align=left;" vertex="1" parent="1">
+          <mxGeometry x="50" y="475" width="200" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="22" value="rad" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="120" y="520" as="sourcePoint" />
+            <mxPoint x="420" y="520" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="22" value="Other input: evaluate_expression flow on page 1.&#10;KeyboardInterrupt / EOFError propagates to the module entry-point handler, which prints Goodbye.&#10;History is in memory and is reset for each new main() invocation." style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;shape=note;fillColor=#fffbeb;align=left;spacing=10;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="80" y="975" width="1140" height="90" />
+        <mxCell id="23" value='angle_unit = "rad"' style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="550" as="sourcePoint" />
+            <mxPoint x="1100" y="550" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="24" value="Angles are now in radians." style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="580" as="sourcePoint" />
+            <mxPoint x="120" y="580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="25" value="" style="html=0;fontSize=12;endArrow=none;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="605" as="sourcePoint" />
+            <mxPoint x="1200" y="605" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="26" value="[q]" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;text;fillColor=none;strokeColor=none;align=left;" vertex="1" parent="1">
+          <mxGeometry x="50" y="610" width="200" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="27" value="q" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="120" y="650" as="sourcePoint" />
+            <mxPoint x="420" y="650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="28" value="Goodbye!" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="680" as="sourcePoint" />
+            <mxPoint x="120" y="680" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="29" value="" style="html=0;fontSize=12;endArrow=none;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="705" as="sourcePoint" />
+            <mxPoint x="1200" y="705" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="30" value='[anything else]  See the page "Expression evaluation".' style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;text;fillColor=none;strokeColor=none;align=left;" vertex="1" parent="1">
+          <mxGeometry x="50" y="715" width="600" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="31" value="The history and the angle unit stay in memory until the program ends.&#10;Ctrl+C and the end of the input also print Goodbye!" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;shape=note;size=20;fillColor=#fffbeb;align=left;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="480" y="825" width="560" height="65" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="Website-request" name="Website request">
+    <mxGraphModel dx="1400" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="Addition-CI · Website request" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;text;fillColor=none;strokeColor=none;fontSize=24;fontStyle=1;align=left;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1340" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="The front end sends JSON to the Python API. Example: the inverse of a matrix" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;text;fillColor=none;strokeColor=none;fontSize=12;align=left;" vertex="1" parent="1">
+          <mxGeometry x="30" y="60" width="1340" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="User" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="25" y="110" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="" style="html=0;fontSize=12;endArrow=none;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="120" y="170" as="sourcePoint" />
+            <mxPoint x="120" y="960" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6" value="matrix.js&#10;(browser)" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="305" y="110" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="" style="html=0;fontSize=12;endArrow=none;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="400" y="170" as="sourcePoint" />
+            <mxPoint x="400" y="960" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8" value="«function»&#10;web.application" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="605" y="110" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="" style="html=0;fontSize=12;endArrow=none;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="700" y="170" as="sourcePoint" />
+            <mxPoint x="700" y="960" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="10" value="«function»&#10;api_matrix" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="905" y="110" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="" style="html=0;fontSize=12;endArrow=none;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1000" y="170" as="sourcePoint" />
+            <mxPoint x="1000" y="960" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="12" value="«module»&#10;matrix.py" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1175" y="110" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="" style="html=0;fontSize=12;endArrow=none;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1270" y="170" as="sourcePoint" />
+            <mxPoint x="1270" y="960" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="14" value="press A⁻¹" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="120" y="210" as="sourcePoint" />
+            <mxPoint x="400" y="210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="15" value='POST /api/matrix&#10;{"operation": "inverse", "a": [...]}' style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="400" y="260" as="sourcePoint" />
+            <mxPoint x="700" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="16" value="" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="700" y="290" as="sourcePoint" />
+            <mxPoint x="700" y="306" as="targetPoint" />
+            <Array as="points"><mxPoint x="730" y="290" /><mxPoint x="730" y="306" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="17" value="read_json(environ)" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;text;fillColor=none;strokeColor=none;fontSize=12;align=left;" vertex="1" parent="1">
+          <mxGeometry x="736" y="286" width="190" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="API[path](data)" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="700" y="340" as="sourcePoint" />
+            <mxPoint x="1000" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="19" value="" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1000" y="370" as="sourcePoint" />
+            <mxPoint x="1000" y="386" as="targetPoint" />
+            <Array as="points"><mxPoint x="1030" y="370" /><mxPoint x="1030" y="386" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="20" value='read_matrix(data, "a")' style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;text;fillColor=none;strokeColor=none;fontSize=12;align=left;" vertex="1" parent="1">
+          <mxGeometry x="1036" y="366" width="190" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="inverse(a)" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1000" y="420" as="sourcePoint" />
+            <mxPoint x="1270" y="420" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="22" value="alt  [the matrix has an inverse]" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;fillColor=none;verticalAlign=top;align=left;fontStyle=1;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="450" width="1330" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="23" value="rows of fractions" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1270" y="500" as="sourcePoint" />
+            <mxPoint x="1000" y="500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="24" value='{"matrix": [...]}' style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1000" y="540" as="sourcePoint" />
+            <mxPoint x="700" y="540" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="25" value="200 OK, JSON" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="700" y="580" as="sourcePoint" />
+            <mxPoint x="400" y="580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="26" value="show the matrix" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="400" y="620" as="sourcePoint" />
+            <mxPoint x="120" y="620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="27" value="" style="html=0;fontSize=12;endArrow=none;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="655" as="sourcePoint" />
+            <mxPoint x="1370" y="655" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="28" value="[wrong input, or the determinant is 0]" style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;text;fillColor=none;strokeColor=none;align=left;" vertex="1" parent="1">
+          <mxGeometry x="50" y="660" width="400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="29" value="ValueError" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1270" y="720" as="sourcePoint" />
+            <mxPoint x="1000" y="720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="30" value="ValueError" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1000" y="755" as="sourcePoint" />
+            <mxPoint x="700" y="755" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="31" value='400 Bad Request, {"error": message}' style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="700" y="790" as="sourcePoint" />
+            <mxPoint x="400" y="790" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="32" value="show the error" style="html=0;fontSize=12;endArrow=open;endFill=0;strokeColor=#475569;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="400" y="825" as="sourcePoint" />
+            <mxPoint x="120" y="825" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="33" value="Every mode works the same way: /api/calculate, /api/graph, /api/table, /api/matrix, /api/vector and /api/equation&#10;each have one function in web.py." style="whiteSpace=wrap;html=0;fontSize=14;strokeColor=#475569;fillColor=#eff6ff;shape=note;size=20;fillColor=#fffbeb;align=left;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="300" y="890" width="850" height="60" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
