@@ -14,7 +14,7 @@ A simple calculator for the command line and the browser, built for the CSCI313 
 - Supports `+`, `-`, `*`, `/`, `%`, `^` and `sqrt`; invalid expressions and invalid calculations show clear errors
 - Keeps a history of the calculations you have made: type **h** to see them
 - Keeps running until you choose **q** to quit
-- A web page with the same operations, error messages and history
+- A web page with the same operations, error messages and history, calculator keys, keyboard input, a light and a dark theme, and a layout for phones
 - Unit tests for every operation, expression input and the web page, run automatically by GitHub Actions
 
 ## Requirements
@@ -67,7 +67,25 @@ A sign belongs to the value after it, so `-2 ^ 2` is `4`. The expression is read
 python web.py
 ```
 
-Then open http://127.0.0.1:8000 in a browser. Each visitor has their own history, which keeps the last 10 calculations.
+Then open http://127.0.0.1:8000 in a browser.
+
+| Key | What it does |
+| --- | --- |
+| `Enter` or `=` | Calculates the expression |
+| `Esc` | Clears the screen |
+| An operator after a result | Continues from that result |
+
+Click a calculation in the history to use it again.
+
+### Front end and back end
+
+The front end is HTML, CSS and JavaScript in `static/`. It runs in the browser and shows the calculator. The back end is Python in `web.py`. It does every calculation with the same `evaluate_expression()` as the command line. They talk in JSON:
+
+| Request | What it does |
+| --- | --- |
+| `POST /api/calculate` with `{"expression": "2 + 3"}` | Returns `{"result": "5"}`, or `{"error": "..."}` with status 400 |
+
+The history of the website is kept in the browser tab (`sessionStorage`), so each visitor has their own.
 
 ## Run the tests
 
@@ -80,8 +98,10 @@ python -m unittest discover -s tests -v
 | Path | What it contains |
 | --- | --- |
 | `calculator.py` | The `Calculator` class, the `ExpressionParser` class and the command line |
-| `web.py` | The web page's server, which uses the same `evaluate_expression()` as the command line |
-| `page.html` | The HTML of the web page |
+| `web.py` | The back end of the website: sends the front end files and answers the calculator API |
+| `static/index.html` | Front end: the structure of the page (HTML) |
+| `static/style.css` | Front end: the design, the themes and the phone layout (CSS) |
+| `static/app.js` | Front end: the keys, the keyboard, and the calls to the API (JavaScript) |
 | `tests/test_add.py` | Tests for `add` |
 | `tests/test_subtract.py` | Tests for `subtract` |
 | `tests/test_multiply.py` | Tests for `multiply` |
@@ -91,7 +111,7 @@ python -m unittest discover -s tests -v
 | `tests/test_cli.py` | Scenario tests for expression input (system / use-case testing) |
 | `tests/test_expression.py` | Tests for expression parsing, including invalid and too-large numbers |
 | `tests/test_multi_operations.py` | Tests for several operations, their order, and brackets |
-| `tests/test_web.py` | Tests for the web page |
+| `tests/test_web.py` | Tests for the website: the front end files and the API |
 | `docs/SRS.md` | Software Requirements Specification for the calculator |
 | `.github/workflows/ci.yml` | GitHub Actions workflow that runs all tests |
 
