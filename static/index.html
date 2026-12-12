@@ -17,6 +17,7 @@
     })();
   </script>
   <script src="/app.js" defer></script>
+  <script src="/graph.js" defer></script>
 </head>
 <body>
   <header>
@@ -114,6 +115,23 @@
         <button type="button" class="clear">Clear history</button>
       </div>
       <ul></ul>
+    </section>
+
+    <section class="graph" aria-labelledby="graph-title">
+      <h2 id="graph-title">Graph</h2>
+      <form>
+        <label class="function">y = <input name="expression" value="sin(x)" maxlength="100" aria-label="Function of x"
+               autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+        <label>x from <input name="start" type="number" step="any" required></label>
+        <label>to <input name="end" type="number" step="any" required></label>
+        <button class="draw">Draw</button>
+        <button type="button" data-zoom="0.5">Zoom in</button>
+        <button type="button" data-zoom="2">Zoom out</button>
+      </form>
+      <div class="plot">
+        <canvas role="img"></canvas>
+        <output></output>
+      </div>
     </section>
   </main>
 

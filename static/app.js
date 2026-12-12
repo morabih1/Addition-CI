@@ -1,5 +1,6 @@
 // The front end of the calculator: the keys, the keyboard, the memory, the theme
 // and the history. Every expression is calculated by the Python API in web.py.
+// The graph is in graph.js.
 const root = document.documentElement;
 const calculator = document.querySelector(".calculator");
 const input = calculator.querySelector("input");
@@ -30,6 +31,7 @@ themeButton.addEventListener("click", () => {
   root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
   try { localStorage.setItem("theme", root.dataset.theme); } catch { /* storage is blocked */ }
   showTheme();
+  document.dispatchEvent(new Event("themechange"));
 });
 showTheme();
 
@@ -44,6 +46,7 @@ let angle = "deg";
 
 function setAngle(unit) {
   angle = unit;
+  document.dispatchEvent(new CustomEvent("anglechange", { detail: unit }));
   for (const button of angleButtons) button.setAttribute("aria-pressed", String(button.dataset.unit === unit));
 }
 for (const button of angleButtons) button.addEventListener("click", () => setAngle(button.dataset.unit));
@@ -230,10 +233,10 @@ historyList.addEventListener("click", (event) => {
   input.focus();
 });
 
-// Keyboard: type anywhere, Enter calculates, Escape clears.
+// Keyboard: type anywhere except in the graph, Enter calculates, Escape clears.
 const keyNames = { Enter: ".equals", "=": ".equals", Escape: "[data-action=clear]", Backspace: "[data-action=delete]" };
 document.addEventListener("keydown", (event) => {
-  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.ctrlKey || event.metaKey || event.altKey || event.target.closest?.(".graph")) return;
   const typing = event.target === input;
   if (!typing && event.target !== document.body && !/^[\d.()+*/%^!=-]$/.test(event.key)) return;
 

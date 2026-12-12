@@ -50,6 +50,7 @@ class TestWebsite(unittest.TestCase):
             "/": ("text/html", "Scientific Calculator"),
             "/style.css": ("text/css", ".calculator"),
             "/app.js": ("text/javascript", "/api/calculate"),
+            "/graph.js": ("text/javascript", "/api/graph"),
         }
         for path, (content_type, text) in files.items():
             with self.subTest(path=path):
@@ -99,6 +100,33 @@ class TestWebsite(unittest.TestCase):
         for expression, message in cases.items():
             with self.subTest(expression=expression[:20]):
                 self.assertEqual(self.calculate(expression), (400, {"error": message}))
+
+    def graph(self, **request):
+        """Ask the API for the points of a graph. Return the status and the answer."""
+        status, _, text = self.send("POST", "/api/graph", json.dumps(request).encode("utf-8"))
+        return status, json.loads(text)
+
+    def test_graph(self):
+        status, answer = self.graph(expression="x ^ 2", start=-10, end=10)
+        self.assertEqual(status, 200)
+        self.assertEqual(answer["points"][0], [-10, 100])
+        self.assertEqual(answer["points"][-1], [10, 100])
+
+    def test_graph_errors(self):
+        wrong_range = "The range of x must start before it ends"
+        cases = [
+            ("x +", -1, 1, "Invalid expression. Example: sin(x)"),
+            ("x", 5, 5, wrong_range),
+            ("x", 5, 1, wrong_range),
+            ("x", 0, 10 ** 9, "The range of x is too large"),
+            ("x", "a", 1, "Invalid request"),
+            ("x", None, 1, "Invalid request"),
+            ("x", float("nan"), 1, "Invalid request"),
+        ]
+        for expression, start, end, message in cases:
+            with self.subTest(expression=expression, start=start, end=end):
+                answer = self.graph(expression=expression, start=start, end=end)
+                self.assertEqual(answer, (400, {"error": message}))
 
     def test_wrong_requests_are_refused(self):
         for body in (b"not json", b"[]", b"{}", b'{"expression": 5}', b"\xff",
