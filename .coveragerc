@@ -1,0 +1,9 @@
+# Settings for coverage, which measures how much of the code the tests run.
+[run]
+branch = True
+source = .
+omit = tests/*
+
+[report]
+# The test job fails below this number.
+fail_under = 90

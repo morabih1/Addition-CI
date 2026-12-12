@@ -1,6 +1,8 @@
 # Python Calculator
 
-![Calculator CI](https://github.com/morabih1/Addition-CI/actions/workflows/ci.yml/badge.svg)
+[![Calculator CI](https://github.com/morabih1/Addition-CI/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/morabih1/Addition-CI/actions/workflows/ci.yml)
+[![Coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/morabih1/Addition-CI/badges/coverage.json)](https://github.com/morabih1/Addition-CI/actions/workflows/ci.yml)
+[![Website](https://img.shields.io/website?url=https%3A%2F%2Famrrabie.pythonanywhere.com&label=live%20website)](https://amrrabie.pythonanywhere.com)
 
 A scientific and engineering calculator for the command line and the browser, built for the CSCI313 Software Engineering project (Phases 1 and 2).
 
@@ -192,12 +194,13 @@ Session, history, and exit:
 
 ## Continuous integration
 
-Every push and every pull request triggers the **Calculator CI** workflow (`.github/workflows/ci.yml`). It has four jobs:
+Every push and every pull request triggers the **Calculator CI** workflow (`.github/workflows/ci.yml`). It has five jobs:
 
-1. **test** sets up Python 3.12 and runs all unit tests.
+1. **test** sets up Python 3.12 and runs all unit tests. It also measures the coverage, which is how much of the code the tests run, and fails below 90%.
 2. **lint** checks the Python code with Ruff (rules in `ruff.toml`) and the syntax of the JavaScript.
 3. **demo** runs only if `test` passes, and runs the calculator with sample input to show it works end to end.
-4. **deploy** runs only on `main`, after the other jobs pass, and publishes the web page to PythonAnywhere, then checks that the live page works.
+4. **badge** runs only on `main`, and saves the coverage number for the badge at the top of this page.
+5. **deploy** runs only on `main`, after `test`, `lint` and `demo` pass, and publishes the web page to PythonAnywhere, then checks that the live page works.
 
 Because all tests run again on every change, this also acts as regression testing. A pull request should only be merged when `test`, `lint` and `demo` are green.
 
